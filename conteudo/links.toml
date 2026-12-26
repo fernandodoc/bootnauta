@@ -1,0 +1,155 @@
+# Links da comunidade. Para acrescentar, copie um bloco [[grupo.link]].
+# idioma: "pt" ou "en"
+
+[[grupo]]
+nome = "Aprender do zero"
+[[grupo.link]]
+nome = "Guia Foca Linux"
+url = "https://www.guiafoca.org/"
+idioma = "pt"
+texto = "O guia clássico em português, do iniciante à segurança. Confira a data da edição, pois parte dos exemplos é antiga."
+[[grupo.link]]
+nome = "LPI Learning"
+url = "https://learning.lpi.org/pt/"
+idioma = "pt"
+texto = "Lições gratuitas de quem faz as provas da LPI."
+[[grupo.link]]
+nome = "Cisco Networking Academy"
+url = "https://www.netacad.com/"
+idioma = "pt"
+texto = "Cursos gratuitos com terminal no navegador. Procure por Linux Essentials."
+[[grupo.link]]
+nome = "Escola Virtual da Fundação Bradesco"
+url = "https://www.ev.org.br/"
+idioma = "pt"
+texto = "Cursos gratuitos de tecnologia, com certificado de conclusão."
+[[grupo.link]]
+nome = "Linux Journey"
+url = "https://labex.io/linuxjourney"
+idioma = "en"
+texto = "Trilha curta e ilustrada, hoje hospedada no LabEx."
+[[grupo.link]]
+nome = "LinuxCommand.org"
+url = "https://linuxcommand.org/"
+idioma = "en"
+texto = "Tutorial e livro gratuito sobre a linha de comando."
+
+[[grupo]]
+nome = "Praticar"
+[[grupo.link]]
+nome = "OverTheWire: Bandit"
+url = "https://overthewire.org/wargames/bandit/"
+idioma = "en"
+texto = "Um jogo: cada comando certo revela a senha da próxima fase."
+[[grupo.link]]
+nome = "explainshell"
+url = "https://explainshell.com/"
+idioma = "en"
+texto = "Cole um comando e veja o que cada pedaço faz."
+[[grupo.link]]
+nome = "tldr pages"
+url = "https://tldr.sh/"
+idioma = "en"
+texto = "Manuais resumidos em exemplos."
+[[grupo.link]]
+nome = "ShellCheck"
+url = "https://www.shellcheck.net/"
+idioma = "en"
+texto = "Um corretor ortográfico para scripts."
+
+[[grupo]]
+nome = "Documentação oficial"
+[[grupo.link]]
+nome = "Manual do Administrador Debian"
+url = "https://www.debian.org/doc/manuals/debian-handbook/index.pt-br.html"
+idioma = "pt"
+texto = "Livro completo e gratuito sobre o Debian."
+[[grupo.link]]
+nome = "Manpages do Debian"
+url = "https://manpages.debian.org/"
+idioma = "en"
+texto = "Os manuais dos comandos, para ler no navegador."
+[[grupo.link]]
+nome = "ArchWiki"
+url = "https://wiki.archlinux.org/"
+idioma = "en"
+texto = "Uma das melhores documentações de Linux, útil em qualquer distribuição."
+[[grupo.link]]
+nome = "Documentação do kernel"
+url = "https://docs.kernel.org/"
+idioma = "en"
+texto = "Direto da fonte, para quem quer ir fundo."
+[[grupo.link]]
+nome = "Projeto GNU"
+url = "https://www.gnu.org/home.pt-br.html"
+idioma = "pt"
+texto = "A filosofia do software livre e os manuais das ferramentas."
+
+[[grupo]]
+nome = "Comunidade e notícias"
+[[grupo.link]]
+nome = "Viva o Linux"
+url = "https://www.vivaolinux.com.br/"
+idioma = "pt"
+texto = "Fórum, artigos e dicas da comunidade brasileira."
+[[grupo.link]]
+nome = "Diolinux"
+url = "https://diolinux.com.br/"
+idioma = "pt"
+texto = "Notícias e vídeos em linguagem acessível."
+[[grupo.link]]
+nome = "LINUXtips"
+url = "https://linuxtips.io/"
+idioma = "pt"
+texto = "Conteúdo brasileiro voltado a servidores e DevOps."
+[[grupo.link]]
+nome = "r/linux4noobs"
+url = "https://www.reddit.com/r/linux4noobs/"
+idioma = "en"
+texto = "Um lugar onde pergunta de iniciante é bem-vinda."
+[[grupo.link]]
+nome = "LWN.net"
+url = "https://lwn.net/"
+idioma = "en"
+texto = "Reportagens profundas sobre o kernel."
+[[grupo.link]]
+nome = "DistroWatch"
+url = "https://distrowatch.com/"
+idioma = "en"
+texto = "Acompanha lançamentos de centenas de distribuições."
+
+[[grupo]]
+nome = "Segurança"
+[[grupo.link]]
+nome = "Avisos de segurança do Debian"
+url = "https://www.debian.org/security/"
+idioma = "en"
+texto = "As correções publicadas para o Debian."
+[[grupo.link]]
+nome = "CIS Benchmarks"
+url = "https://www.cisecurity.org/cis-benchmarks"
+idioma = "en"
+texto = "Listas de verificação para deixar um sistema mais protegido."
+[[grupo.link]]
+nome = "Lynis"
+url = "https://cisofy.com/lynis/"
+idioma = "en"
+texto = "A ferramenta que faz o check-up do sistema."
+
+[[grupo]]
+nome = "Certificações"
+[[grupo.link]]
+nome = "LPI"
+url = "https://www.lpi.org/pt-br/"
+idioma = "pt"
+texto = "Linux Essentials e LPIC, válidas para qualquer distribuição."
+[[grupo.link]]
+nome = "Linux Foundation"
+url = "https://training.linuxfoundation.org/"
+idioma = "en"
+texto = "LFCS e provas de Kubernetes, feitas na prática."
+[[grupo.link]]
+nome = "Red Hat"
+url = "https://www.redhat.com/en/services/training-and-certification"
+idioma = "en"
+texto = "RHCSA e RHCE, muito valorizadas em grandes empresas."

@@ -1,0 +1,286 @@
+# Linha do tempo e pessoas. Os marcos aparecem na ordem deste arquivo.
+# era: maquinas, unix, liberdade, linux, mundo
+
+[[marco]]
+ano = "1837"
+era = "maquinas"
+titulo = "Uma máquina que calcula sozinha, no papel"
+texto = "Charles Babbage descreve a Máquina Analítica, com memória e unidade de cálculo separadas. Nunca ficou pronta, mas a ideia é a mesma dos computadores de hoje."
+
+[[marco]]
+ano = "1843"
+era = "maquinas"
+titulo = "O primeiro programa publicado"
+texto = "Ada Lovelace publica notas sobre a máquina de Babbage, com um passo a passo para ela calcular uma sequência de números. É como escrever a receita antes de existir o fogão."
+
+[[marco]]
+ano = "1936"
+era = "maquinas"
+titulo = "Turing define o que um computador pode fazer"
+texto = "Alan Turing imagina uma máquina simples, capaz de seguir qualquer lista de instruções. A computação ganha sua base teórica."
+
+[[marco]]
+ano = "1946"
+era = "maquinas"
+titulo = "O ENIAC é apresentado"
+texto = "Ocupava uma sala inteira e pesava cerca de 30 toneladas. Para trocar de tarefa, era preciso mudar cabos e chaves. Seis mulheres faziam essa programação."
+
+[[marco]]
+ano = "1947"
+era = "maquinas"
+titulo = "Nasce o transistor"
+texto = "Nos Laboratórios Bell, um interruptor minúsculo e sem partes móveis começa a substituir as válvulas, que esquentavam e queimavam como lâmpadas."
+
+[[marco]]
+ano = "1952"
+era = "maquinas"
+titulo = "Grace Hopper e o compilador"
+texto = "Seu sistema A-0 traduz instruções para a língua da máquina. É o começo do caminho até programar com palavras."
+
+[[marco]]
+ano = "1969"
+era = "unix"
+titulo = "Unix, a Lua e a internet"
+texto = "Ken Thompson e Dennis Ritchie começam o Unix nos Laboratórios Bell. No mesmo ano, a Apollo 11 pousa na Lua, e a ARPANET, avó da internet, envia a primeira mensagem."
+
+[[marco]]
+ano = "1971"
+era = "unix"
+titulo = "Um processador em um único chip"
+texto = "A Intel lança o 4004. O que antes ocupava armários passa a caber na ponta do dedo."
+
+[[marco]]
+ano = "1973"
+era = "unix"
+titulo = "O Unix é reescrito em C"
+texto = "Com a linguagem criada por Ritchie, o sistema pode ser levado a máquinas diferentes. É como trocar um texto em dialeto por um em idioma que todos leem."
+
+[[marco]]
+ano = "1983"
+era = "liberdade"
+titulo = "Projeto GNU"
+texto = "Richard Stallman anuncia a criação de um sistema completo que qualquer pessoa possa usar, estudar, mudar e compartilhar."
+
+[[marco]]
+ano = "1987"
+era = "liberdade"
+titulo = "MINIX, um sistema para aprender"
+texto = "Andrew Tanenbaum publica um pequeno sistema parecido com o Unix para ensinar seus alunos. Um dos leitores do livro seria Linus Torvalds."
+
+[[marco]]
+ano = "1989"
+era = "liberdade"
+titulo = "A licença GPL e o Bash"
+texto = "A GPL garante que quem recebe um programa livre também possa passá-lo adiante livre. No mesmo ano sai o Bash, o shell que você provavelmente usa."
+
+[[marco]]
+ano = "1991"
+era = "linux"
+titulo = "“Só um hobby, nada grande”"
+texto = "Em 25 de agosto, o estudante finlandês Linus Torvalds avisa em um grupo de discussão que está fazendo um sistema por passatempo. Em setembro sai a versão 0.01."
+
+[[marco]]
+ano = "1992"
+era = "linux"
+titulo = "O Linux adota a GPL"
+texto = "O kernel de Linus se junta às ferramentas do GNU. Faltava o motor de um lado e o carro do outro: agora o conjunto anda."
+
+[[marco]]
+ano = "1993"
+era = "linux"
+titulo = "Slackware e Debian"
+texto = "Surgem as duas distribuições mais antigas ainda ativas. Patrick Volkerding cria a Slackware, e Ian Murdock, o Debian."
+
+[[marco]]
+ano = "1994"
+era = "linux"
+titulo = "Linux 1.0"
+texto = "A primeira versão considerada pronta para uso sai em março. No mesmo ano aparece a primeira edição do Red Hat Linux."
+
+[[marco]]
+ano = "1995"
+era = "linux"
+titulo = "O Brasil entra na órbita"
+texto = "A Conectiva é fundada em Curitiba e cria uma das primeiras distribuições da América Latina."
+
+[[marco]]
+ano = "1996"
+era = "linux"
+titulo = "Tux e KDE"
+texto = "Larry Ewing desenha o pinguim que vira mascote do Linux. Matthias Ettrich anuncia o KDE, para dar ao sistema uma aparência amigável."
+
+[[marco]]
+ano = "1997"
+era = "linux"
+titulo = "Começa o GNOME"
+texto = "Miguel de Icaza e Federico Mena iniciam um ambiente gráfico feito só com software livre. É o que o Debian sugere até hoje."
+
+[[marco]]
+ano = "1999"
+era = "linux"
+titulo = "Guia Foca Linux"
+texto = "Gleydson Mazioli da Silva começa a publicar, em português, o guia que formaria gerações de usuários brasileiros."
+
+[[marco]]
+ano = "2004"
+era = "mundo"
+titulo = "Ubuntu"
+texto = "Baseado no Debian e com instalação simples, leva o Linux para muito mais computadores pessoais."
+
+[[marco]]
+ano = "2005"
+era = "mundo"
+titulo = "Git"
+texto = "Linus cria uma ferramenta para organizar o trabalho de milhares de pessoas no kernel. Hoje quase todo programador usa. No mesmo ano, a Conectiva se une à francesa Mandrake e forma a Mandriva."
+
+[[marco]]
+ano = "2007"
+era = "mundo"
+titulo = "Android é anunciado"
+texto = "O sistema de celulares do Google usa o kernel Linux. O primeiro aparelho chega às lojas em 2008."
+
+[[marco]]
+ano = "2012"
+era = "mundo"
+titulo = "Raspberry Pi"
+texto = "Um computador do tamanho de um cartão, barato e com Linux, entra em escolas e oficinas."
+
+[[marco]]
+ano = "2013"
+era = "mundo"
+titulo = "Docker e os contêineres"
+texto = "Programas passam a viajar em caixas padronizadas, que funcionam igual em qualquer servidor Linux, como os contêineres dos navios."
+
+[[marco]]
+ano = "2017"
+era = "mundo"
+titulo = "Os 500 maiores supercomputadores"
+texto = "Na lista TOP500 de novembro, todas as máquinas usam Linux."
+
+[[marco]]
+ano = "2019"
+era = "mundo"
+titulo = "IBM compra a Red Hat"
+texto = "O negócio de cerca de 34 bilhões de dólares mostra o valor de uma empresa feita com software livre. A Microsoft, antiga rival, anuncia o WSL 2, com um kernel Linux dentro do Windows."
+
+[[marco]]
+ano = "2021"
+era = "mundo"
+titulo = "Linux voa em Marte"
+texto = "O helicóptero Ingenuity faz, em 19 de abril, o primeiro voo motorizado e controlado em outro planeta. O computador de bordo roda Linux."
+
+[[marco]]
+ano = "2022"
+era = "mundo"
+titulo = "Rust no kernel e Linux nos jogos"
+texto = "O kernel 6.1 ganha suporte inicial à linguagem Rust, que evita erros comuns de memória. O console portátil Steam Deck chega com SteamOS, baseado em Linux."
+
+[[marco]]
+ano = "2024"
+era = "mundo"
+titulo = "O susto do xz"
+texto = "Andres Freund nota meio segundo de atraso em seus acessos e descobre uma porta secreta plantada em um programa muito usado. O código aberto permitiu achá-la antes que se espalhasse."
+
+[[marco]]
+ano = "2025"
+era = "mundo"
+titulo = "Debian 13 “trixie”"
+texto = "A nova versão estável sai em 9 de agosto."
+
+[[marco]]
+ano = "2026"
+era = "mundo"
+titulo = "Linux 7"
+texto = "O kernel chega à versão 7.0 em 12 de abril e fecha o ano na 7.4. O Ubuntu 26.04 LTS sai em abril, e o GNOME 51, em setembro."
+
+# ------------------------------------------------------------ Pessoas
+
+[[pessoa]]
+nome = "Ada Lovelace"
+vida = "1815–1852"
+feito = "Publicou o primeiro programa"
+texto = "Percebeu que uma máquina de calcular poderia trabalhar também com música e símbolos, não só com números."
+
+[[pessoa]]
+nome = "Alan Turing"
+vida = "1912–1954"
+feito = "Deu a base teórica da computação"
+texto = "Também ajudou a decifrar as mensagens nazistas na Segunda Guerra."
+
+[[pessoa]]
+nome = "As programadoras do ENIAC"
+vida = "1946"
+feito = "Programaram o ENIAC"
+texto = "Kay McNulty, Betty Jennings, Betty Snyder, Marlyn Wescoff, Fran Bilas e Ruth Lichterman. Ficaram décadas sem reconhecimento."
+
+[[pessoa]]
+nome = "Grace Hopper"
+vida = "1906–1992"
+feito = "Abriu caminho para linguagens de programação legíveis"
+texto = "Defendeu que se programasse com palavras, e influenciou a criação da linguagem COBOL."
+
+[[pessoa]]
+nome = "Margaret Hamilton"
+vida = ""
+feito = "Liderou o software de voo da Apollo"
+texto = "O programa de sua equipe soube priorizar o essencial quando o computador ficou sobrecarregado, minutos antes do pouso na Lua."
+
+[[pessoa]]
+nome = "Ken Thompson"
+vida = ""
+feito = "Criou o Unix com Dennis Ritchie"
+texto = "Defendia programas pequenos, que fazem uma coisa só e bem feita. É por isso que existem tantos comandos curtos."
+
+[[pessoa]]
+nome = "Dennis Ritchie"
+vida = "1941–2011"
+feito = "Criou a linguagem C"
+texto = "A maior parte do kernel Linux é escrita nela até hoje."
+
+[[pessoa]]
+nome = "Richard Stallman"
+vida = ""
+feito = "Fundou o projeto GNU"
+texto = "Escreveu a licença GPL, que mantém livre o que nasceu livre."
+
+[[pessoa]]
+nome = "Andrew Tanenbaum"
+vida = ""
+feito = "Criou o MINIX"
+texto = "Seu livro ensinou Linus. Em 1992, os dois tiveram um debate famoso sobre como um kernel deve ser feito."
+
+[[pessoa]]
+nome = "Linus Torvalds"
+vida = ""
+feito = "Criou o Linux e o Git"
+texto = "Ainda hoje coordena o desenvolvimento do kernel e anuncia cada versão."
+
+[[pessoa]]
+nome = "Ian Murdock"
+vida = "1973–2015"
+feito = "Fundou o Debian"
+texto = "O nome junta Debra, sua namorada na época, e Ian."
+
+[[pessoa]]
+nome = "Patrick Volkerding"
+vida = ""
+feito = "Criou a Slackware"
+texto = "Mantém a distribuição desde 1993."
+
+[[pessoa]]
+nome = "Greg Kroah-Hartman"
+vida = ""
+feito = "Mantém as versões estáveis do kernel"
+texto = "É por ele que passam as correções que chegam ao seu computador entre uma versão e outra."
+
+[[pessoa]]
+nome = "Marcelo Tosatti"
+vida = ""
+feito = "Brasileiro que manteve o kernel 2.4"
+texto = "Assumiu a tarefa em 2001, ainda com 18 anos, trabalhando na Conectiva."
+
+[[pessoa]]
+nome = "Gleydson Mazioli da Silva"
+vida = ""
+feito = "Escreveu o Guia Foca Linux"
+texto = "Referência em português, com licença que permite copiar e adaptar."

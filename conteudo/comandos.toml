@@ -1,0 +1,586 @@
+# Um bloco [[comando]] para cada comando.
+# nivel: basico, intermediario, avancado ou seguranca
+# busca: outras palavras que alguém digitaria para achar o comando (opcional)
+# Use aspas simples nos exemplos: assim nenhum símbolo precisa de tratamento especial.
+
+# ---------------------------------------------------------------- BÁSICO
+
+[[comando]]
+nome = "pwd"
+busca = "onde estou caminho local"
+nivel = "basico"
+significa = "print working directory"
+faz = "Mostra em que pasta você está."
+analogia = "É a plaquinha “você está aqui” do mapa do shopping."
+exemplos = [['pwd', 'Responde algo como /home/ana, a sua pasta pessoal']]
+
+[[comando]]
+nome = "ls"
+busca = "listar ver mostrar arquivos conteúdo"
+nivel = "basico"
+significa = "list"
+faz = "Lista o que existe na pasta."
+analogia = "É acender a luz do quarto e olhar o que tem dentro."
+exemplos = [['ls', 'Lista simples'], ['ls -l', 'Com detalhes: tamanho, data e dono'], ['ls -la', 'Inclui os arquivos ocultos, que começam com ponto']]
+
+[[comando]]
+nome = "cd"
+busca = "entrar navegar mudar trocar diretório abrir pasta"
+nivel = "basico"
+significa = "change directory"
+faz = "Entra em outra pasta."
+analogia = "É andar de um cômodo da casa para outro."
+exemplos = [['cd Documentos', 'Entra na pasta Documentos'], ['cd ..', 'Volta uma pasta'], ['cd', 'Volta para a sua pasta pessoal']]
+
+[[comando]]
+nome = "mkdir"
+busca = "criar nova pasta diretório"
+nivel = "basico"
+significa = "make directory"
+faz = "Cria uma pasta."
+analogia = "É pegar uma caixa vazia e escrever um nome nela."
+exemplos = [['mkdir fotos', 'Cria a pasta fotos'], ['mkdir -p viagens/2026/praia', 'Cria o caminho inteiro de uma vez']]
+
+[[comando]]
+nome = "touch"
+busca = "criar novo arquivo"
+nivel = "basico"
+significa = "tocar"
+faz = "Cria um arquivo vazio, ou renova a data de um que já existe."
+analogia = "É colocar uma folha em branco na mesa."
+exemplos = [['touch lista.txt', 'Cria lista.txt vazio']]
+
+[[comando]]
+nome = "echo"
+busca = "escrever texto gravar"
+nivel = "basico"
+significa = "eco"
+faz = "Repete na tela o texto que você escreveu."
+analogia = "É gritar numa caverna e ouvir a própria voz. Com o sinal > você grava a voz em vez de ouvi-la."
+exemplos = [['echo "Olá"', 'Mostra Olá na tela'], ['echo "leite" > compras.txt', 'Grava o texto no arquivo'], ['echo "pão" >> compras.txt', 'Acrescenta no fim, sem apagar']]
+cuidado = "Um > só apaga o que havia no arquivo. Para acrescentar, use >>."
+
+[[comando]]
+nome = "cat"
+busca = "ler ver abrir arquivo"
+nivel = "basico"
+significa = "concatenate"
+faz = "Mostra o conteúdo de um arquivo."
+analogia = "É desdobrar um bilhete e ler tudo de uma vez."
+exemplos = [['cat compras.txt', 'Mostra o arquivo inteiro']]
+
+[[comando]]
+nome = "less"
+busca = "ler abrir arquivo grande"
+nivel = "basico"
+significa = "trocadilho com o antigo comando more"
+faz = "Abre um arquivo longo para ler aos poucos."
+analogia = "É ler um livro virando as páginas, em vez de espalhar todas no chão."
+exemplos = [['less /etc/services', 'Abre o arquivo. Use as setas para andar, / para buscar e q para sair']]
+
+[[comando]]
+nome = "cp"
+busca = "copiar duplicar"
+nivel = "basico"
+significa = "copy"
+faz = "Copia arquivos e pastas."
+analogia = "É tirar xerox: o original fica onde estava."
+exemplos = [['cp foto.jpg copia.jpg', 'Copia um arquivo'], ['cp -r fotos reserva', 'Copia uma pasta com tudo dentro']]
+cuidado = "Se o destino já existir, ele é substituído sem aviso. Com cp -i, o comando pergunta antes."
+
+[[comando]]
+nome = "mv"
+busca = "mover renomear mudar nome"
+nivel = "basico"
+significa = "move"
+faz = "Move ou renomeia."
+analogia = "É mudar um objeto de gaveta. Se a gaveta for a mesma, você só troca a etiqueta."
+exemplos = [['mv foto.jpg fotos/', 'Move para a pasta fotos'], ['mv velho.txt novo.txt', 'Renomeia']]
+cuidado = "Também substitui sem avisar. Com mv -i, ele pergunta antes."
+
+[[comando]]
+nome = "rm"
+busca = "apagar excluir deletar remover"
+nivel = "basico"
+significa = "remove"
+faz = "Apaga arquivos e pastas."
+analogia = "É um triturador de papel, não uma lixeira: não dá para buscar de volta."
+exemplos = [['rm rascunho.txt', 'Apaga um arquivo'], ['rm -i *.txt', 'Pergunta antes de apagar cada um'], ['rm -r pasta-velha', 'Apaga a pasta e tudo dentro']]
+cuidado = "Não existe desfazer. Rode ls antes, para conferir o que será apagado."
+
+[[comando]]
+nome = "man"
+busca = "ajuda documentação"
+nivel = "basico"
+significa = "manual"
+faz = "Abre o manual de um comando."
+analogia = "É o livrinho que vem com o eletrodoméstico, só que esse está sempre à mão."
+exemplos = [['man ls', 'Abre o manual do ls. Aperte q para sair'], ['ls --help', 'Um resumo rápido, sem abrir o manual']]
+
+[[comando]]
+nome = "nano"
+busca = "editar escrever alterar texto"
+nivel = "basico"
+significa = "nome do editor"
+faz = "Edita textos dentro do terminal."
+analogia = "É o bloco de notas do terminal."
+exemplos = [['nano lista.txt', 'Abre o arquivo. Ctrl+O salva e Ctrl+X sai']]
+
+[[comando]]
+nome = "head e tail"
+busca = "primeiras últimas linhas"
+nivel = "basico"
+significa = "cabeça e cauda"
+faz = "Mostram só o começo ou só o fim de um arquivo."
+analogia = "É ler a primeira ou a última página de um livro."
+exemplos = [['head -n 5 lista.txt', 'As cinco primeiras linhas'], ['tail -n 5 lista.txt', 'As cinco últimas'], ['tail -f registro.log', 'Acompanha o arquivo crescer. Ctrl+C para']]
+
+[[comando]]
+nome = "whoami"
+busca = "quem sou usuário"
+nivel = "basico"
+significa = "who am I"
+faz = "Mostra com qual usuário você está."
+analogia = "É olhar o próprio crachá."
+exemplos = [['whoami', 'Responde o nome do seu usuário']]
+
+[[comando]]
+nome = "history"
+busca = "comandos anteriores passado"
+nivel = "basico"
+significa = "histórico"
+faz = "Lista os comandos que você já digitou."
+analogia = "É o extrato da conta: tudo o que você fez, em ordem."
+exemplos = [['history', 'Mostra a lista numerada'], ['!42', 'Repete o comando de número 42']]
+cuidado = "Não digite senhas dentro de comandos: elas ficam guardadas aqui."
+
+[[comando]]
+nome = "clear"
+busca = "apagar tela"
+nivel = "basico"
+significa = "limpar"
+faz = "Limpa a tela."
+analogia = "É passar o apagador na lousa. Os arquivos continuam intactos."
+exemplos = [['clear', 'Limpa. O atalho Ctrl+L faz o mesmo']]
+
+# --------------------------------------------------------- INTERMEDIÁRIO
+
+[[comando]]
+nome = "sudo"
+busca = "administrador root permissão"
+nivel = "intermediario"
+significa = "superuser do"
+faz = "Executa um comando com poderes de administrador."
+analogia = "É pedir a chave-mestra ao zelador para abrir uma porta só, e devolver em seguida."
+exemplos = [['sudo apt update', 'Roda o apt como administrador']]
+cuidado = "Com sudo, o sistema obedece até ordens que o quebram. Entenda o comando antes de usar."
+
+[[comando]]
+nome = "apt"
+busca = "instalar desinstalar programa aplicativo atualizar"
+nivel = "intermediario"
+significa = "advanced package tool"
+faz = "Instala, atualiza e remove programas no Debian, no Ubuntu e no Mint."
+analogia = "É a loja de aplicativos do celular, só que por escrito."
+exemplos = [['sudo apt update', 'Atualiza a lista do que existe na loja'], ['sudo apt upgrade', 'Atualiza os programas instalados'], ['sudo apt install vlc', 'Instala o VLC'], ['apt search editor', 'Procura programas']]
+
+[[comando]]
+nome = "|"
+busca = "combinar juntar comandos"
+nivel = "intermediario"
+significa = "pipe, ou cano"
+faz = "Entrega o resultado de um comando para o próximo."
+analogia = "É a esteira da fábrica: uma máquina termina a parte dela e passa a peça adiante."
+exemplos = [['ls /etc | less', 'Lê a lista aos poucos'], ['history | grep apt', 'Só os comandos em que aparece apt']]
+
+[[comando]]
+nome = "grep"
+busca = "procurar buscar pesquisar texto palavra"
+nivel = "intermediario"
+significa = "global regular expression print"
+faz = "Encontra linhas que contêm um texto."
+analogia = "É o marca-texto que corre a página inteira e destaca só o que você pediu."
+exemplos = [['grep "erro" registro.log', 'Linhas com a palavra erro'], ['grep -ri "wifi" /etc', 'Busca em todas as pastas, sem ligar para maiúsculas']]
+
+[[comando]]
+nome = "find"
+busca = "buscar encontrar localizar"
+nivel = "intermediario"
+significa = "encontrar"
+faz = "Procura arquivos por nome, tamanho ou data."
+analogia = "É mandar um ajudante revirar a casa atrás das chaves."
+exemplos = [['find . -name "*.jpg"', 'Todas as fotos JPG a partir daqui'], ['find . -size +100M', 'Arquivos com mais de 100 MB'], ['find . -mtime -7', 'O que mudou nos últimos sete dias']]
+
+[[comando]]
+nome = "chmod"
+busca = "permissão permissões acesso"
+nivel = "intermediario"
+significa = "change mode"
+faz = "Define quem pode ler, alterar ou executar um arquivo."
+analogia = "É decidir quem tem a chave de cada porta: você, a família ou qualquer visitante."
+exemplos = [['chmod +x script.sh', 'Permite executar o script'], ['chmod 644 carta.txt', 'Você altera, os outros só leem'], ['chmod 600 diario.txt', 'Só você lê e altera']]
+cuidado = "Evite chmod 777: ele dá todas as chaves a todo mundo."
+
+[[comando]]
+nome = "chown"
+busca = "dono proprietário"
+nivel = "intermediario"
+significa = "change owner"
+faz = "Troca o dono de um arquivo."
+analogia = "É passar a escritura da casa para outro nome."
+exemplos = [['sudo chown ana:ana foto.jpg', 'Ana passa a ser a dona, e o grupo também muda']]
+
+[[comando]]
+nome = "ps"
+busca = "programas abertos processos"
+nivel = "intermediario"
+significa = "process status"
+faz = "Mostra os programas em execução."
+analogia = "É a lista de presença: quem está trabalhando neste momento."
+exemplos = [['ps aux', 'Todos os processos, com detalhes'], ['ps aux | grep firefox', 'Só os do Firefox']]
+
+[[comando]]
+nome = "top"
+busca = "lento memória ram cpu desempenho monitorar"
+nivel = "intermediario"
+significa = "os que estão no topo"
+faz = "Mostra ao vivo quem mais usa processador e memória."
+analogia = "É o painel do carro, com os ponteiros se mexendo."
+exemplos = [['top', 'Abre o painel. Aperte q para sair']]
+
+[[comando]]
+nome = "kill"
+busca = "fechar travado encerrar matar"
+nivel = "intermediario"
+significa = "matar"
+faz = "Pede que um programa termine."
+analogia = "É avisar que o bar vai fechar. Com -9, é cortar a luz na hora."
+exemplos = [['kill 1234', 'Pede ao processo 1234 que feche direito'], ['kill -9 1234', 'Encerra à força']]
+cuidado = "Use -9 só se o pedido educado não funcionar: o programa perde o que não salvou."
+
+[[comando]]
+nome = "tar"
+busca = "compactar zipar descompactar extrair backup"
+nivel = "intermediario"
+significa = "tape archive"
+faz = "Junta vários arquivos em um pacote só."
+analogia = "É fazer a mala: tudo num volume só, e espremido se você quiser."
+exemplos = [['tar -czf backup.tar.gz fotos/', 'Cria e comprime o pacote'], ['tar -tzf backup.tar.gz', 'Espia o conteúdo sem abrir'], ['tar -xzf backup.tar.gz', 'Desfaz a mala']]
+
+[[comando]]
+nome = "df"
+busca = "espaço disco cheio"
+nivel = "intermediario"
+significa = "disk free"
+faz = "Mostra quanto espaço sobra em cada disco."
+analogia = "É ver quantas prateleiras ainda estão vazias na despensa."
+exemplos = [['df -h', 'Em unidades fáceis de ler, como GB']]
+
+[[comando]]
+nome = "du"
+busca = "espaço tamanho disco cheio"
+nivel = "intermediario"
+significa = "disk usage"
+faz = "Mostra quanto cada pasta ocupa."
+analogia = "É pesar cada mala para achar a culpada pelo excesso."
+exemplos = [['du -sh *', 'O tamanho de cada item daqui'], ['du -sh * | sort -h', 'Do menor para o maior']]
+
+[[comando]]
+nome = "ln"
+busca = "criar atalho link"
+nivel = "intermediario"
+significa = "link"
+faz = "Cria um atalho para um arquivo ou uma pasta."
+analogia = "É uma placa que diz “a cozinha é por ali”."
+exemplos = [['ln -s /var/log registros', 'Cria o atalho registros, que leva a /var/log']]
+
+[[comando]]
+nome = "wc"
+busca = "contar"
+nivel = "intermediario"
+significa = "word count"
+faz = "Conta linhas, palavras e letras."
+analogia = "É o contador do editor de textos."
+exemplos = [['wc -l lista.txt', 'Quantas linhas tem'], ['ls | wc -l', 'Quantos itens há na pasta']]
+
+[[comando]]
+nome = "sort e uniq"
+busca = "ordenar repetidas duplicadas"
+nivel = "intermediario"
+significa = "ordenar e único"
+faz = "Colocam linhas em ordem e juntam as repetidas."
+analogia = "É arrumar as cartas do baralho e depois tirar as duplicadas."
+exemplos = [['sort nomes.txt', 'Ordem alfabética'], ['sort nomes.txt | uniq -c', 'Conta quantas vezes cada nome aparece']]
+
+[[comando]]
+nome = "curl"
+busca = "baixar download internet"
+nivel = "intermediario"
+significa = "client URL"
+faz = "Busca algo em um endereço da internet."
+analogia = "É mandar um motoboy buscar um pacote no endereço que você deu."
+exemplos = [['curl -I https://www.debian.org', 'Só o cabeçalho da resposta'], ['curl -O https://exemplo.org/arquivo.pdf', 'Baixa com o nome original']]
+cuidado = "Desconfie de receitas do tipo curl ... | sudo bash: elas executam na hora um texto que você não leu."
+
+[[comando]]
+nome = "ssh"
+busca = "acesso remoto servidor conectar"
+nivel = "intermediario"
+significa = "secure shell"
+faz = "Abre o terminal de outro computador, com a conversa embaralhada para quem espiar."
+analogia = "É um túnel particular até a sala de controle de outra estação."
+exemplos = [['ssh ana@192.168.0.10', 'Entra no computador como ana'], ['exit', 'Volta para o seu']]
+
+# -------------------------------------------------------------- AVANÇADO
+
+[[comando]]
+nome = "systemctl"
+busca = "iniciar parar serviço"
+nivel = "avancado"
+significa = "system control"
+faz = "Liga, desliga e consulta serviços do sistema."
+analogia = "É o quadro de disjuntores do prédio: cada chave controla um serviço."
+exemplos = [['systemctl status ssh', 'Como está o serviço'], ['sudo systemctl restart ssh', 'Reinicia'], ['sudo systemctl enable --now ssh', 'Liga agora e em toda inicialização']]
+
+[[comando]]
+nome = "journalctl"
+busca = "erros logs registro"
+nivel = "avancado"
+significa = "journal control"
+faz = "Lê o diário do sistema."
+analogia = "É a caixa-preta do avião: quando algo falha, a resposta costuma estar lá."
+exemplos = [['journalctl -b -p err', 'Só os erros desde que o computador ligou'], ['journalctl -u ssh -f', 'Acompanha um serviço ao vivo']]
+
+[[comando]]
+nome = "sed"
+busca = "substituir trocar"
+nivel = "avancado"
+significa = "stream editor"
+faz = "Troca textos em massa."
+analogia = "É o localizar e substituir, em quantos arquivos você quiser."
+exemplos = [["sed 's/azul/verde/g' cores.txt", 'Mostra o texto trocado, sem alterar o arquivo'], ["sed -i.bak 's/azul/verde/g' cores.txt", 'Altera o arquivo e guarda uma cópia .bak']]
+
+[[comando]]
+nome = "awk"
+busca = "somar colunas"
+nivel = "avancado"
+significa = "iniciais de Aho, Weinberger e Kernighan"
+faz = "Trabalha com colunas de um texto."
+analogia = "É uma planilha sem tela: você diz a coluna e a conta."
+exemplos = [["df -h | awk '{print $1, $5}'", 'Só a primeira e a quinta coluna'], ["awk '{s+=$1} END {print s}' valores.txt", 'Soma a primeira coluna']]
+
+[[comando]]
+nome = "xargs"
+nivel = "avancado"
+significa = "extended arguments"
+faz = "Transforma uma lista em argumentos de outro comando."
+analogia = "É alguém que lê a lista de convidados e entrega um crachá a cada um."
+exemplos = [['find . -name "*.log" -print0 | xargs -0 gzip', 'Comprime todos os .log, mesmo com espaço no nome']]
+
+[[comando]]
+nome = "rsync"
+busca = "copiar backup"
+nivel = "avancado"
+significa = "remote sync"
+faz = "Sincroniza pastas, copiando só o que mudou."
+analogia = "É atualizar a segunda via de um álbum colando só as fotos novas."
+exemplos = [['rsync -av --dry-run fotos/ /mnt/backup/fotos/', 'Ensaio: mostra o que faria'], ['rsync -av fotos/ /mnt/backup/fotos/', 'Copia de verdade']]
+cuidado = "Com --delete, ele apaga no destino o que não existe na origem. Ensaie antes com --dry-run."
+
+[[comando]]
+nome = "crontab"
+busca = "agendar automatizar tarefa horário"
+nivel = "avancado"
+significa = "tabela do cron, de chronos, tempo"
+faz = "Agenda comandos para rodar sozinhos."
+analogia = "É o despertador que, em vez de tocar, faz a tarefa."
+exemplos = [['crontab -e', 'Edita a agenda'], ['crontab -l', 'Mostra a agenda'], ['0 3 * * 1 /home/ana/backup.sh', 'Uma linha da agenda: toda segunda, às 3h']]
+
+[[comando]]
+nome = "ip"
+busca = "internet endereço"
+nivel = "avancado"
+significa = "internet protocol"
+faz = "Mostra e ajusta a rede."
+analogia = "É consultar o endereço da casa e o caminho até a avenida."
+exemplos = [['ip a', 'Endereços de cada placa de rede'], ['ip r', 'Por onde os dados saem']]
+
+[[comando]]
+nome = "ss"
+busca = "portas conexões internet"
+nivel = "avancado"
+significa = "socket statistics"
+faz = "Mostra as conexões de rede abertas."
+analogia = "É percorrer o prédio vendo quais portas estão abertas e quem as abriu."
+exemplos = [['sudo ss -tulpn', 'Programas esperando conexão, e em qual porta']]
+
+[[comando]]
+nome = "lsblk"
+busca = "disco pendrive hd"
+nivel = "avancado"
+significa = "list block devices"
+faz = "Lista discos e partições."
+analogia = "É a planta do terreno, com os lotes desenhados."
+exemplos = [['lsblk -f', 'Inclui o tipo de formatação de cada parte']]
+
+[[comando]]
+nome = "mount"
+busca = "pendrive hd disco"
+nivel = "avancado"
+significa = "montar"
+faz = "Encaixa um disco em uma pasta para você acessar."
+analogia = "É acoplar um módulo à estação espacial: só depois disso a escotilha abre."
+exemplos = [['sudo mount /dev/sdb1 /mnt', 'O pendrive aparece dentro de /mnt'], ['sudo umount /mnt', 'Desacopla com segurança']]
+
+[[comando]]
+nome = "dmesg"
+busca = "usb pendrive erros"
+nivel = "avancado"
+significa = "diagnostic messages"
+faz = "Mostra os recados do kernel sobre o hardware."
+analogia = "É ouvir o mecânico falando enquanto examina o motor."
+exemplos = [['sudo dmesg -T | tail', 'Os últimos recados, com hora. Bom logo depois de plugar algo']]
+
+[[comando]]
+nome = "strace"
+nivel = "avancado"
+significa = "system call trace"
+faz = "Registra cada pedido que um programa faz ao kernel."
+analogia = "É colocar uma escuta entre o garçom e a cozinha."
+exemplos = [['strace -e trace=openat ls', 'Quais arquivos o ls abre']]
+
+[[comando]]
+nome = "tmux"
+busca = "várias janelas dividir"
+nivel = "avancado"
+significa = "terminal multiplexer"
+faz = "Mantém vários terminais abertos, mesmo se a conexão cair."
+analogia = "É deixar a sala montada: você sai, volta amanhã e tudo está no lugar."
+exemplos = [['tmux new -s estudo', 'Cria uma sessão. Ctrl+B e depois D sai sem fechar'], ['tmux attach -t estudo', 'Volta para ela']]
+
+[[comando]]
+nome = "for"
+busca = "repetir automatizar script"
+nivel = "avancado"
+significa = "para cada"
+faz = "Repete uma ação para cada item de uma lista."
+analogia = "É um carimbo passando folha por folha da pilha."
+exemplos = [['for f in *.txt; do echo "Arquivo: $f"; done', 'Mostra o nome de cada .txt']]
+
+# ------------------------------------------------------------- SEGURANÇA
+
+[[comando]]
+nome = "passwd"
+busca = "trocar mudar senha"
+nivel = "seguranca"
+significa = "password"
+faz = "Troca a sua senha."
+analogia = "É trocar o segredo do cofre."
+exemplos = [['passwd', 'Pede a senha atual e a nova. Nada aparece enquanto você digita']]
+
+[[comando]]
+nome = "apt upgrade"
+nivel = "seguranca"
+significa = "atualizar pacotes"
+faz = "Instala as correções de segurança publicadas pela distribuição."
+analogia = "É consertar a fechadura assim que o fabricante avisa do defeito."
+exemplos = [['sudo apt update && sudo apt upgrade', 'Atualiza tudo'], ['sudo apt install unattended-upgrades', 'Instala o pacote que cuida das correções automáticas']]
+
+[[comando]]
+nome = "ufw"
+busca = "firewall bloquear porta"
+nivel = "seguranca"
+significa = "uncomplicated firewall"
+faz = "Controla quais conexões podem entrar."
+analogia = "É o porteiro com a lista: quem não está nela não passa."
+exemplos = [['sudo ufw allow OpenSSH', 'Libera o acesso por SSH'], ['sudo ufw enable', 'Liga o porteiro'], ['sudo ufw status verbose', 'Mostra as regras']]
+cuidado = "Em um servidor remoto, libere o SSH antes de ligar, ou você tranca a si mesmo do lado de fora. No Debian, instale antes com sudo apt install ufw."
+
+[[comando]]
+nome = "ssh-keygen"
+busca = "chave servidor"
+nivel = "seguranca"
+significa = "SSH key generator"
+faz = "Cria um par de chaves para entrar em servidores sem senha."
+analogia = "Você distribui cadeados iguais e guarda a única chave que os abre."
+exemplos = [['ssh-keygen -t ed25519', 'Cria o par de chaves'], ['ssh-copy-id ana@servidor', 'Instala o seu cadeado no servidor']]
+cuidado = "O arquivo sem .pub é a chave secreta. Nunca envie esse para ninguém."
+
+[[comando]]
+nome = "sha256sum"
+busca = "verificar download íntegro"
+nivel = "seguranca"
+significa = "soma SHA-256"
+faz = "Calcula a impressão digital de um arquivo."
+analogia = "É conferir o lacre da embalagem: se mudou uma vírgula, o lacre é outro."
+exemplos = [['sha256sum debian.iso', 'Compare com o valor publicado no site oficial']]
+
+[[comando]]
+nome = "gpg"
+busca = "criptografar esconder senha"
+nivel = "seguranca"
+significa = "GNU privacy guard"
+faz = "Criptografa arquivos e confere assinaturas."
+analogia = "É uma carta em código, com um selo que só o remetente sabe fazer."
+exemplos = [['gpg -c diario.txt', 'Cria diario.txt.gpg, protegido por senha'], ['gpg diario.txt.gpg', 'Abre de volta']]
+cuidado = "O arquivo original continua lá. E, sem a senha, ninguém recupera o conteúdo."
+
+[[comando]]
+nome = "last"
+busca = "acesso login entrou"
+nivel = "seguranca"
+significa = "últimos"
+faz = "Mostra quem entrou no sistema e quando."
+analogia = "É o livro de visitas da portaria."
+exemplos = [['last -n 10', 'Os dez últimos acessos']]
+cuidado = "No Debian 13, ele vem no pacote wtmpdb: sudo apt install wtmpdb."
+
+[[comando]]
+nome = "visudo"
+nivel = "seguranca"
+significa = "editar o sudoers"
+faz = "Edita com segurança a lista de quem pode usar o sudo."
+analogia = "É mexer na lista da chave-mestra com um fiscal que recusa erro de escrita."
+exemplos = [['sudo visudo', 'Abre o arquivo e confere antes de salvar'], ['sudo -l', 'Mostra o que você pode fazer com sudo']]
+
+[[comando]]
+nome = "umask"
+nivel = "seguranca"
+significa = "user mask"
+faz = "Define as permissões dos arquivos que você ainda vai criar."
+analogia = "É escolher se as próximas portas já saem da fábrica trancadas."
+exemplos = [['umask', 'Mostra o valor atual'], ['umask 077', 'Daqui em diante, nesta sessão, só você acessa os arquivos novos']]
+
+[[comando]]
+nome = "find -perm"
+nivel = "seguranca"
+significa = "buscar por permissão"
+faz = "Acha arquivos com permissões perigosas."
+analogia = "É a ronda noturna testando as maçanetas."
+exemplos = [['find ~ -type f -perm -o+w', 'Arquivos seus que qualquer um pode alterar'], ['sudo find / -xdev -perm -4000', 'Programas que rodam com o poder do dono']]
+
+[[comando]]
+nome = "fail2ban-client"
+nivel = "seguranca"
+significa = "falhou, foi banido"
+faz = "Bloqueia por um tempo quem erra a senha muitas vezes."
+analogia = "É o segurança que barra quem tentou a porta cinco vezes com a chave errada."
+exemplos = [['sudo apt install fail2ban', 'Instala'], ['sudo fail2ban-client status', 'Mostra as proteções ativas']]
+
+[[comando]]
+nome = "aa-status"
+nivel = "seguranca"
+significa = "AppArmor status"
+faz = "Mostra quais programas rodam dentro de limites definidos."
+analogia = "É ver quais visitantes têm crachá que só abre um andar."
+exemplos = [['sudo aa-status', 'Lista os programas confinados']]
+
+[[comando]]
+nome = "lynis"
+busca = "auditoria verificar segurança"
+nivel = "seguranca"
+significa = "nome da ferramenta"
+faz = "Examina o seu sistema e sugere melhorias."
+analogia = "É um check-up médico: aponta o que cuidar, mas não opera ninguém."
+exemplos = [['sudo apt install lynis', 'Instala'], ['sudo lynis audit system', 'Faz o exame e mostra as sugestões']]
+cuidado = "Examine só computadores seus ou que você tem autorização para testar."

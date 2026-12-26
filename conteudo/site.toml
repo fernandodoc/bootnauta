@@ -1,0 +1,13 @@
+# Configurações gerais do site.
+
+nome = "Terminal Estelar"
+descricao = "Aprenda Linux do zero, com comparações simples, uma máquina em 3D, comandos explicados e a história de quem construiu tudo isso."
+
+# Preencha quando tiver o endereço definitivo, sem barra no final.
+# Exemplo: url = "https://terminalestelar.com.br"
+# Só com isso preenchido o gerador cria sitemap.xml, feed.xml e os endereços oficiais das páginas.
+url = "https://fernandodoc.github.io/terminal-estelar"
+
+# Opcionais: aparecem na página de atualizações, no convite para contribuir.
+repositorio = "https://github.com/fernandodoc/terminal-estelar"
+contato = ""

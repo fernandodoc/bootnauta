@@ -1,0 +1,466 @@
+"""Gera o site Terminal Estelar na pasta publico/.
+
+    python gerar.py            gera o site
+    python gerar.py --servir   gera e abre em http://localhost:8000
+
+Só usa o que já vem no Python 3.11 ou mais novo.
+"""
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+import tomllib
+import unicodedata
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
+from html import escape
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent
+CONTEUDO, RECURSOS, SAIDA = RAIZ / "conteudo", RAIZ / "recursos", RAIZ / "publico"
+MARCA = ".gerado-por-gerar-py"
+MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
+NIVEIS = {
+    "basico": ("Básico", "Lançamento", "Andar pelas pastas, ler e criar arquivos. Comece por aqui."),
+    "intermediario": ("Intermediário", "Órbita", "Instalar programas, buscar, dar permissões e combinar comandos."),
+    "avancado": ("Avançado", "Espaço profundo", "Serviços, automação, redes e diagnóstico."),
+    "seguranca": ("Segurança", "Escudos", "Proteger contas, conexões e arquivos."),
+}
+ERAS = {
+    "maquinas": "As primeiras máquinas",
+    "unix": "A era Unix",
+    "liberdade": "A busca por liberdade",
+    "linux": "Nasce o Linux",
+    "mundo": "Linux em toda parte",
+}
+MENU = [
+    ("maquina", "máquina", "A máquina em 3D: do hardware aos aplicativos"),
+    ("comandos", "comandos", "Comandos em quatro níveis, com comparações"),
+    ("historia", "história", "Quem construiu tudo isso, e quando"),
+    ("distros", "distros", "Qual escolher, onde o Linux é usado e prazos de suporte"),
+    ("glossario", "glossário", "Palavras difíceis em linguagem simples"),
+    ("links", "links", "Os melhores sites da comunidade"),
+    ("atualizacoes", "atualizações", "O que mudou por aqui"),
+]
+
+
+def ler(nome):
+    try:
+        with open(CONTEUDO / nome, "rb") as f:
+            return tomllib.load(f)
+    except tomllib.TOMLDecodeError as erro:
+        raise SystemExit(f"Erro de escrita em conteudo/{nome}: {erro}")
+
+
+def rico(texto):
+    """Escapa o texto e aceita `código` e **negrito**."""
+    t = escape(texto)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+
+
+def apelido(texto):
+    t = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-") or "pipe"
+
+
+def data(d, curta=False):
+    if isinstance(d, str):
+        d = date.fromisoformat(d)
+    return f"{MESES[d.month - 1]} de {d.year}" if curta else f"{d.day} {MESES[d.month - 1]} {d.year}"
+
+
+def tempo(d, curta=False):
+    iso = d if isinstance(d, str) else d.isoformat()
+    return f'<time datetime="{iso}">{data(d, curta)}</time>'
+
+
+def bloco_json(id_, dados):
+    texto = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return f'<script type="application/json" id="{id_}">{texto}</script>'
+
+
+class Site:
+    def __init__(self):
+        self.cfg = ler("site.toml")
+        self.url = (os.environ.get("SITE_URL") or self.cfg["url"]).rstrip("/")
+        self.comandos = ler("comandos.toml")["comando"]
+        self.maquina = ler("maquina.toml")
+        self.historia = ler("historia.toml")
+        self.distros = ler("distros.toml")
+        self.termos = sorted(ler("glossario.toml")["termo"], key=lambda t: apelido(t["nome"]))
+        self.links = ler("links.toml")["grupo"]
+        self.diario = sorted(ler("atualizacoes.toml")["atualizacao"], key=lambda a: a["data"], reverse=True)
+        self.versoes = json.loads((CONTEUDO / "versoes.json").read_text("utf-8"))
+        self.paginas = []
+        self.validar()
+
+    def validar(self):
+        for c in self.comandos:
+            if c["nivel"] not in NIVEIS:
+                raise SystemExit(f"Comando {c['nome']}: nível desconhecido “{c['nivel']}”.")
+        for m in self.historia["marco"]:
+            if m["era"] not in ERAS:
+                raise SystemExit(f"Marco {m['titulo']}: era desconhecida “{m['era']}”.")
+        validas = {m[0] for m in MENU} | {f"comandos/{n}" for n in NIVEIS}
+        for a in self.diario:
+            for p in a["paginas"]:
+                if p not in validas:
+                    raise SystemExit(f"Atualização “{a['titulo']}”: página desconhecida “{p}”.")
+
+    def atualizado(self, caminho):
+        if caminho in ("", "atualizacoes"):
+            return self.diario[0]["data"]
+        return next((a["data"] for a in self.diario if caminho in a["paginas"]), self.diario[-1]["data"])
+
+    # ---------------------------------------------------------- estrutura
+
+    def preparar(self):
+        if SAIDA.exists():
+            if not (SAIDA / MARCA).exists():
+                raise SystemExit(f"A pasta {SAIDA} não foi criada por este gerador. Mova-a antes de continuar.")
+            for item in SAIDA.iterdir():
+                shutil.rmtree(item) if item.is_dir() else item.unlink()
+        SAIDA.mkdir(exist_ok=True)
+        (SAIDA / MARCA).touch()
+        (SAIDA / "recursos").mkdir()
+        self.arquivos = {}
+        for f in sorted(RECURSOS.iterdir()):
+            conteudo = f.read_bytes()
+            nome = f.name
+            if f.suffix in (".css", ".js"):  # nome muda com o conteúdo: o navegador pode guardar para sempre
+                nome = f"{f.stem}.{hashlib.sha256(conteudo).hexdigest()[:8]}{f.suffix}"
+            (SAIDA / "recursos" / nome).write_bytes(conteudo)
+            self.arquivos[f.name] = nome
+
+    def pagina(self, caminho, titulo, descricao, corpo, scripts=(), h1=None, abre="", classe=""):
+        fundo = "../" * (caminho.count("/") + 1) if caminho else "./"
+        rec = lambda n: f"{fundo}recursos/{self.arquivos[n]}"
+        nome = self.cfg["nome"]
+        titulo_aba = f"{titulo} | {nome}" if caminho else titulo
+        endereco = f"{self.url}/{caminho + '/' if caminho else ''}" if self.url else ""
+        atual = self.atualizado(caminho)
+        secao = caminho.split("/")[0]
+        nav = "".join(
+            f'<li><a href="{fundo}{m[0]}/"{" aria-current=page" if m[0] == secao else ""}>{m[1]}</a></li>' for m in MENU
+        )
+        seo = ""
+        if endereco:
+            seo = (
+                f'<link rel="canonical" href="{endereco}"><meta property="og:url" content="{endereco}">'
+                f'<meta property="og:image" content="{self.url}/recursos/cartao.png">'
+                f'<link rel="alternate" type="application/rss+xml" title="{nome}" href="{fundo}feed.xml">'
+            )
+            dados = {"@context": "https://schema.org", "@type": "WebSite", "name": nome, "url": endereco,
+                     "inLanguage": "pt-BR", "description": descricao}
+            if caminho:
+                partes, itens = caminho.split("/"), []
+                for i, _ in enumerate(partes):
+                    rotulo = titulo if i == len(partes) - 1 else "Comandos"
+                    itens.append({"@type": "ListItem", "position": i + 2, "name": rotulo,
+                                  "item": f"{self.url}/{'/'.join(partes[:i + 1])}/"})
+                dados = {"@context": "https://schema.org", "@graph": [
+                    {"@type": "WebPage", "name": titulo, "url": endereco, "inLanguage": "pt-BR",
+                     "description": descricao, "dateModified": atual.isoformat()},
+                    {"@type": "BreadcrumbList", "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": nome, "item": f"{self.url}/"}, *itens]}]}
+            seo += '<script type="application/ld+json">' + json.dumps(dados, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+        topo = ""
+        if h1:
+            trilha, acumulado = [f'<a href="{fundo}">~</a>'], ""
+            for i, p in enumerate(caminho.split("/")):
+                acumulado += p + "/"
+                ultimo = i == caminho.count("/")
+                trilha.append(f'<span aria-current="page">{p}</span>' if ultimo else f'<a href="{fundo}{acumulado}">{p}</a>')
+            topo = (
+                f'<div class="abertura"><nav class="trilha" aria-label="Você está em">{"<span>/</span>".join(trilha)}</nav>'
+                f'<h1>{escape(h1)}</h1><p class="lide">{rico(abre)}</p>'
+                f'<p class="quando">Atualizado em {tempo(atual)}</p></div>'
+            )
+        html = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>{escape(titulo_aba)}</title>
+<meta name="description" content="{escape(descricao)}">
+<meta name="theme-color" content="#071a26">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{nome}">
+<meta property="og:locale" content="pt_BR"><meta property="og:title" content="{escape(titulo_aba)}">
+<meta property="og:description" content="{escape(descricao)}"><meta name="twitter:card" content="summary_large_image">
+{seo}
+<link rel="icon" href="{fundo}recursos/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{rec('estilo.css')}">
+<script src="{rec('ceu.js')}" defer></script>
+<script src="{rec('site.js')}" defer></script>
+{''.join(f'<script src="{rec(s)}" defer></script>' for s in scripts)}
+</head>
+<body class="{classe or 'interna'}">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<canvas id="ceu" aria-hidden="true"></canvas>
+<header class="topo">
+<a class="marca" href="{fundo}"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="14.5" ry="5.5" transform="rotate(-28 16 16)"/><path d="M11 11l5 5-5 5M17.500 21h5"/></svg>{nome}</a>
+<nav aria-label="Principal"><ul>{nav}</ul></nav>
+</header>
+<main id="conteudo">
+{topo}{corpo}
+</main>
+<footer class="rodape">
+<p>{nome} é um projeto independente de estudo. Linux é marca registrada de Linus Torvalds.</p>
+<p>Achou um erro ou um link quebrado? Veja <a href="{fundo}atualizacoes/">o diário do site</a>. Última mudança: {tempo(self.diario[0]["data"])}.</p>
+</footer>
+</body>
+</html>
+"""
+        destino = SAIDA / caminho
+        destino.mkdir(parents=True, exist_ok=True)
+        (destino / "index.html").write_text(html, "utf-8", newline="\n")
+        self.paginas.append((caminho, atual))
+
+    # ------------------------------------------------------------ páginas
+
+    def inicio(self):
+        linhas = "".join(
+            f'<li><a href="{c}/"><span class="dir">{c}/</span><span class="oque">{escape(d)}</span>'
+            f"{tempo(self.atualizado(c))}</a></li>"
+            for c, n, d in MENU
+        )
+        arvore = {c: {"d": d} for c, _, d in MENU}
+        arvore["comandos"]["filhos"] = list(NIVEIS)
+        manual = {c["nome"]: [c["faz"], c["analogia"], c["exemplos"][0][0]] for c in self.comandos}
+        corpo = f"""<section class="heroi">
+<div class="chamada"><h1>O espaço parece complicado até alguém explicar. Linux também.</h1>
+<p class="lide">Este terminal funciona. Digite o comando da missão, aperte Enter e veja o que acontece. Nada aqui mexe no seu computador.</p></div>
+<div class="console" id="console">
+<div class="missao" aria-live="polite"><p id="missao-texto">Missão 1 de 7: descubra em que pasta você está. Digite <code>pwd</code>.</p><progress id="missao-barra" max="7" value="0" aria-label="Missões concluídas"></progress></div>
+<div class="saida" id="saida" role="log" aria-label="Saída do terminal" tabindex="0"><p>Bem-vindo a bordo. Digite <b>ajuda</b> para ver o que este terminal entende.</p></div>
+<form class="entrada" id="entrada"><label for="linha" id="prompt">visitante@estelar:~$</label><input id="linha" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">Enter</button></form>
+<div class="teclas" id="teclas" aria-label="Atalhos"></div>
+</div>
+</section>
+<section class="faixa"><h2>Para onde você quer ir?</h2>
+<p>É assim que o comando <code>ls -l</code> mostra uma pasta: o nome e a data da última mudança.</p>
+<ul class="listagem">{linhas}</ul></section>
+<section class="faixa rota"><h2>Uma rota para quem nunca usou Linux</h2>
+<ol>
+<li><h3><a href="maquina/">Entenda a máquina</a></h3><p>Veja em 3D onde o Linux entra e o que é kernel, shell e GNOME.</p></li>
+<li><h3><a href="distros/">Escolha uma distribuição</a></h3><p>Teste em uma máquina virtual, sem tocar no sistema que você já tem.</p></li>
+<li><h3><a href="comandos/basico/">Aprenda os comandos básicos</a></h3><p>Com {sum(c["nivel"] == "basico" for c in self.comandos)} deles, você já anda pelo sistema com segurança.</p></li>
+<li><h3><a href="links/">Encontre a comunidade</a></h3><p>Todo mundo já foi iniciante. Pergunte, e depois ajude o próximo.</p></li>
+</ol></section>
+<section class="faixa"><h2>Mudanças recentes</h2>{self.lista_diario(self.diario[:3], "")}
+<p><a href="atualizacoes/">Ver todas as mudanças</a></p></section>
+{bloco_json("dados-terminal", {"pastas": arvore, "manual": manual})}"""
+        self.pagina("", f"{self.cfg['nome']}: aprenda Linux do zero, com comparações simples", self.cfg["descricao"],
+                    corpo, ["terminal.js"], classe="inicio")
+
+    def lista_diario(self, itens, fundo):
+        nomes = {m[0]: m[1] for m in MENU} | {f"comandos/{n}": f"comandos/{n}" for n in NIVEIS}
+        saida = ""
+        for a in itens:
+            pag = ", ".join(f'<a href="{fundo}{p}/">{nomes[p]}</a>' for p in a["paginas"])
+            saida += (f'<li>{tempo(a["data"])}<div><h3>{escape(a["titulo"])}</h3><p>{rico(a["texto"])}</p>'
+                      f'<p class="onde">Páginas: {pag}</p></div></li>')
+        return f'<ol class="diario">{saida}</ol>'
+
+    def pag_maquina(self):
+        m = self.maquina
+        def fichas(lista, prefixo):
+            return "".join(
+                f'<div class="ficha" id="{prefixo}-{c["id"]}"><h3>{escape(c["nome"])}</h3><div><p>{rico(c["papel"])}</p>'
+                f'<p class="analogia">{rico(c["analogia"])}</p>'
+                + (f'<p>{rico(c["detalhe"])}</p>' if c.get("detalhe") else "") + "</div></div>" for c in lista)
+        viagens = "".join(
+            f'<details><summary>{escape(v["nome"])}</summary><ol>'
+            + "".join(f"<li>{rico(t)}</li>" for _, t in v["passos"]) + "</ol></details>" for v in m["viagem"])
+        linhas = "".join(
+            f'<tr><th scope="row">{escape(d["nome"])}</th><td data-r="Ideia">{escape(d["ideia"])}</td>'
+            f'<td data-r="Programas">{escape(d["pacotes"])}</td><td data-r="Visual">{escape(d["gnome"])}</td></tr>' for d in m["distro"])
+        ricos = json.loads(json.dumps(m))
+        for v in ricos["viagem"]:
+            v["passos"] = [[p, rico(t)] for p, t in v["passos"]]
+        corpo = f"""<section class="simulador" id="simulador" hidden>
+<div class="modos" role="group" aria-label="O que mostrar"></div>
+<div class="cena"><canvas id="cena" tabindex="0" role="img" aria-label="Modelo 3D da máquina. Use as setas para girar. A mesma informação está em texto abaixo."></canvas><div class="rotulos"></div>
+<p class="dica">Arraste para girar. Toque em uma peça para conhecê-la.</p></div>
+<div class="painel" aria-live="polite"></div>
+</section>
+<section class="faixa"><h2>As camadas, de baixo para cima</h2>
+<p>Pense em um restaurante. Cada camada do computador faz o papel de alguém ou de algum lugar dele.</p>{fichas(m["camada"], "camada")}</section>
+<section class="faixa"><h2>As peças do computador</h2>{fichas(m["peca"], "peca")}</section>
+<section class="faixa"><h2>O caminho de uma ação</h2><p>Abra cada uma para acompanhar o pedido, da sua mão até a tela.</p>{viagens}</section>
+<section class="faixa"><h2>O que muda entre as distribuições</h2>
+<p>O kernel é o mesmo projeto em todas. O que muda é o que vem em volta, como redes de restaurante que usam o mesmo modelo de cozinha.</p>
+<table class="tabela"><thead><tr><th scope="col">Distribuição</th><th scope="col">Ideia</th><th scope="col">Instala programas com</th><th scope="col">Visual que vem com ela</th></tr></thead><tbody>{linhas}</tbody></table>
+<p><a href="../distros/">Compare e escolha a sua</a></p></section>
+{bloco_json("dados-maquina", ricos)}"""
+        self.pagina("maquina", "Como o computador funciona, em 3D",
+                    "Explore em 3D o que é hardware, kernel, Linux, shell, GNOME e distribuição, com a comparação de um restaurante.",
+                    corpo, ["maquina.js"], "O que acontece dentro da máquina",
+                    "Gire o modelo, separe as camadas e siga um comando do teclado até o disco. Linux é uma dessas camadas, e aqui você descobre qual.")
+
+    def pag_comandos(self):
+        blocos = ""
+        for n, (rotulo, etapa, desc) in NIVEIS.items():
+            itens = "".join(
+                f'<li data-busca="{escape((c["nome"] + " " + c["faz"] + " " + c["significa"] + " " + c.get("busca", "")).lower())}"><a href="{n}/#{apelido(c["nome"])}">'
+                f'<code>{escape(c["nome"])}</code><span>{escape(c["faz"])}</span></a></li>'
+                for c in self.comandos if c["nivel"] == n)
+            blocos += (f'<section class="nivel {n}"><h2><a href="{n}/">{rotulo}</a></h2><p>{desc}</p><ul class="indice">{itens}</ul></section>')
+        corpo = f"""<div class="busca"><label for="filtro">O que você quer fazer?</label><input type="search" id="filtro" placeholder="copiar, senha, rede" autocomplete="off"><p id="contagem" role="status"></p></div>
+{blocos}"""
+        self.pagina("comandos", "Comandos Linux explicados para leigos",
+                    f"{len(self.comandos)} comandos Linux em quatro níveis, do básico à segurança, com exemplos e comparações do dia a dia.",
+                    corpo, h1="Comandos, do primeiro passo aos escudos",
+                    abre="A cor indica o nível. Procure pelo que você quer fazer, mesmo sem saber o nome do comando.")
+        ordem = list(NIVEIS)
+        for i, (n, (rotulo, etapa, desc)) in enumerate(NIVEIS.items()):
+            lista = [c for c in self.comandos if c["nivel"] == n]
+            itens = ""
+            for c in lista:
+                exemplos = "".join(f"<dt><code>{escape(a)}</code></dt><dd>{rico(b)}</dd>" for a, b in c["exemplos"])
+                cuidado = f'<p class="cuidado"><strong>Cuidado.</strong> {rico(c["cuidado"])}</p>' if c.get("cuidado") else ""
+                itens += (f'<article class="comando" id="{apelido(c["nome"])}"><header><h2>{escape(c["nome"])}</h2>'
+                          f'<p>{escape(c["significa"])}</p></header><div><p class="faz">{rico(c["faz"])}</p>'
+                          f'<p class="analogia">{rico(c["analogia"])}</p><dl class="exemplos">{exemplos}</dl>{cuidado}</div></article>')
+            atalhos = "".join(f'<li><a href="#{apelido(c["nome"])}">{escape(c["nome"])}</a></li>' for c in lista)
+            seguinte = ""
+            if i + 1 < len(ordem):
+                p = ordem[i + 1]
+                seguinte = f'<p class="seguinte">Terminou? Siga para <a href="../{p}/">{NIVEIS[p][0].lower()}</a>.</p>'
+            dica = ("Só teste em computadores seus ou com autorização. " if n == "seguranca" else "")
+            self.pagina(f"comandos/{n}", f"Comandos Linux: {rotulo.lower()}",
+                        f"{rotulo}: {', '.join(c['nome'] for c in lista[:8])} e outros comandos Linux, com exemplos prontos e comparações simples.",
+                        f'<div class="{n}"><ul class="atalhos" aria-label="Comandos desta página">{atalhos}</ul>{itens}{seguinte}</div>',
+                        h1=f"{etapa}: comandos de nível {rotulo.lower()}" if n != "seguranca" else "Escudos: comandos de segurança",
+                        abre=desc + " " + dica + "Os exemplos valem para Debian, Ubuntu e Mint.")
+
+    def pag_historia(self):
+        corpo_marcos = ""
+        for era, nome in ERAS.items():
+            itens = "".join(
+                f'<li><time datetime="{m["ano"]}">{m["ano"]}</time><div><h3>{escape(m["titulo"])}</h3><p>{rico(m["texto"])}</p></div></li>'
+                for m in self.historia["marco"] if m["era"] == era)
+            corpo_marcos += f'<section class="era" id="{era}"><h2>{nome}</h2><ol>{itens}</ol></section>'
+        pessoas = "".join(
+            f'<li><h3>{escape(p["nome"])}</h3>' + (f'<p class="vida">{p["vida"]}</p>' if p["vida"] else "")
+            + f'<p class="feito">{escape(p["feito"])}</p><p>{rico(p["texto"])}</p></li>' for p in self.historia["pessoa"])
+        atalhos = "".join(f'<li><a href="#{e}">{n}</a></li>' for e, n in ERAS.items()) + '<li><a href="#pessoas">Pessoas</a></li>'
+        self.pagina("historia", "História do computador e do Linux: linha do tempo",
+                    "De Ada Lovelace e do ENIAC ao Linux em Marte: a linha do tempo da computação e as pessoas que a construíram.",
+                    f'<ul class="atalhos" aria-label="Partes da página">{atalhos}</ul><div class="tempo">{corpo_marcos}</div>'
+                    f'<section class="faixa" id="pessoas"><h2>Quem abriu o caminho</h2><ul class="pessoas">{pessoas}</ul></section>',
+                    h1="Da engrenagem ao espaço",
+                    abre="Nenhum gênio fez isso sozinho. Cada pessoa aqui subiu no ombro da anterior, de uma máquina que nunca saiu do papel até um helicóptero em Marte.")
+
+    def pag_distros(self):
+        d, hoje = self.distros, date.today().isoformat()
+        escolhas = "".join(f'<li><p class="perfil">{escape(e["perfil"])}</p><h3><a href="{e["link"]}" rel="noopener">{escape(e["distro"])}</a></h3><p>{rico(e["porque"])}</p></li>' for e in d["escolha"])
+        usos = "".join(f'<dt>{escape(u["onde"])}</dt><dd>{rico(u["texto"])}</dd>' for u in d["uso"])
+        desk = "".join(f'<tr><th scope="row"><a href="{k["link"]}" rel="noopener">{escape(k["nome"])}</a></th><td data-r="Como é">{escape(k["ideia"])}</td><td data-r="Para quem">{escape(k["para"])}</td><td data-r="Peso">{escape(k["peso"])}</td></tr>' for k in d["desktop"])
+        emp = "".join(f'<dt><a href="{k["link"]}" rel="noopener">{escape(k["nome"])}</a></dt><dd>{rico(k["texto"])}</dd>' for k in d["empresa"])
+        fim = "".join(f'<li><h3>{escape(k["nome"])}</h3><p class="vida">{escape(k["quando"])}</p><p>{rico(k["texto"])}</p><p>Hoje: {escape(k["depois"])}.</p></li>' for k in d["fim"])
+        linhas = ""
+        for s in self.versoes["sistemas"].values():
+            for i, v in enumerate(s["versoes"]):
+                eol = v["fim"]
+                if isinstance(eol, str):
+                    estado, texto, prazo = ("fim", "Encerrada", tempo(eol)) if eol < hoje else ("ok", "Com correções", tempo(eol))
+                else:
+                    estado, texto, prazo = ("fim", "Encerrada", "") if eol else ("ok", "Com correções", "Sem data anunciada")
+                rotulo = f'{s["nome"]} {v["versao"]}{" LTS" if v["lts"] else ""}'
+                ultima = v["ultima"] if v["ultima"] != v["versao"] else "–"
+                linhas += (f'<tr{" class=primeira" if i == 0 else ""}><th scope="row">{escape(rotulo)}</th><td data-r="Lançada">{tempo(v["lancamento"]) if v["lancamento"] else "–"}</td>'
+                           f'<td data-r="Edição mais nova">{escape(ultima)}</td><td data-r="Correções até">{prazo}</td>'
+                           f'<td data-r="Situação"><span class="estado {estado}"{f" data-fim={eol}" if isinstance(eol, str) else ""}>{texto}</span></td></tr>')
+        corpo = f"""<ul class="atalhos" aria-label="Partes da página"><li><a href="#escolher">Escolher</a></li><li><a href="#usos">Onde é usado</a></li><li><a href="#desktops">Desktops</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#prazos">Versões e prazos</a></li><li><a href="#encerradas">Encerradas</a></li></ul>
+<section class="faixa" id="escolher"><h2>Qual combina com você?</h2><ul class="escolhas">{escolhas}</ul></section>
+<section class="faixa" id="usos"><h2>Onde o Linux é usado</h2><dl class="pares">{usos}</dl></section>
+<section class="faixa" id="desktops"><h2>Ambientes gráficos</h2><p>É o painel do carro. Você pode trocar sem trocar o motor.</p>
+<table class="tabela"><thead><tr><th scope="col">Nome</th><th scope="col">Como é</th><th scope="col">Para quem</th><th scope="col">Peso</th></tr></thead><tbody>{desk}</tbody></table></section>
+<section class="faixa" id="empresas"><h2>Nas empresas</h2><p>Aqui importa ter suporte por muitos anos e alguém para chamar quando algo falha.</p><dl class="pares">{emp}</dl></section>
+<section class="faixa" id="prazos"><h2>Versões e prazos</h2><p>Sistema tem validade, como remédio. Depois do prazo, ele ainda liga, mas para de receber correções de segurança gratuitas.</p>
+<table class="tabela versoes"><thead><tr><th scope="col">Versão</th><th scope="col">Lançada</th><th scope="col">Edição mais nova</th><th scope="col">Correções até</th><th scope="col">Situação</th></tr></thead><tbody>{linhas}</tbody></table>
+<p class="onde">Dados de <a href="https://endoflife.date/" rel="noopener">endoflife.date</a>, consultados em {tempo(self.versoes["consultado"])}. No Debian, o prazo inclui a equipe de suporte estendido (LTS). Suporte pago pode ir além.</p></section>
+<section class="faixa" id="encerradas"><h2>Estrelas que se apagaram</h2><p>Se um tutorial mandar instalar uma destas, ele está desatualizado.</p><ul class="pessoas">{fim}</ul></section>"""
+        self.pagina("distros", "Distribuições Linux: qual escolher e prazos de suporte",
+                    "Qual distribuição Linux escolher, onde o Linux é usado, ambientes gráficos, opções para empresas, prazos de suporte e projetos encerrados.",
+                    corpo, h1="Distribuições: muitos planetas, um mesmo sol",
+                    abre="O sol é o kernel Linux. Cada distribuição é um planeta com clima próprio, e você pode visitar vários antes de escolher onde morar.")
+
+    def pag_glossario(self):
+        itens = "".join(f'<div class="ficha" id="{apelido(t["nome"])}"><h2>{escape(t["nome"])}</h2><div><p>{rico(t["texto"])}</p><p class="analogia">{rico(t["analogia"])}</p></div></div>' for t in self.termos)
+        self.pagina("glossario", "Glossário Linux em linguagem simples",
+                    "Kernel, shell, root, distribuição, contêiner e outros termos do Linux explicados com comparações do dia a dia.",
+                    itens, h1="Palavras difíceis, sem complicação",
+                    abre="Cada termo traz o que é e uma comparação. Se a comparação bastar, siga em frente.")
+
+    def pag_links(self):
+        corpo = ""
+        for g in self.links:
+            itens = "".join(f'<li><h3><a href="{l["url"]}" rel="noopener"{" hreflang=en" if l["idioma"] == "en" else ""}>{escape(l["nome"])}</a></h3><p>{rico(l["texto"])}</p><p class="idioma">{"Em inglês" if l["idioma"] == "en" else "Em português"}</p></li>' for l in g["link"])
+            corpo += f'<section class="faixa" id="{apelido(g["nome"])}"><h2>{escape(g["nome"])}</h2><ul class="elos">{itens}</ul></section>'
+        self.pagina("links", "Melhores sites para aprender Linux",
+                    "Sites de referência para aprender Linux: guias em português, prática no navegador, documentação, comunidade, segurança e certificações.",
+                    corpo, h1="Outras estações que valem a visita",
+                    abre="Sites que são referência na comunidade. Os que estão em português vêm marcados.")
+
+    def pag_atualizacoes(self):
+        convite = ""
+        if self.cfg.get("repositorio") or self.cfg.get("contato"):
+            vias = []
+            if self.cfg.get("repositorio"):
+                vias.append(f'pelo <a href="{escape(self.cfg["repositorio"])}" rel="noopener">repositório do projeto</a>')
+            if self.cfg.get("contato"):
+                vias.append(f'por <a href="{escape(self.cfg["contato"])}">mensagem</a>')
+            convite = f'<section class="faixa"><h2>Quer ajudar?</h2><p>Mande correções, comparações melhores e links novos {" ou ".join(vias)}.</p></section>'
+        feed = '<p><a href="../feed.xml">Acompanhe por RSS</a></p>' if self.url else ""
+        self.pagina("atualizacoes", "Atualizações do site", "O que mudou no Terminal Estelar, com data e páginas afetadas.",
+                    self.lista_diario(self.diario, "../") + feed + convite, h1="Diário de bordo",
+                    abre="Tudo o que mudou no site, do mais novo para o mais antigo.")
+
+    def extras(self):
+        base = self.url + "/" if self.url else "/"
+        (SAIDA / "404.html").write_text(f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Página não encontrada | {self.cfg["nome"]}</title><style>body{{background:#071a26;color:#e4eef0;font:1.1rem/1.6 ui-monospace,Consolas,monospace;margin:0;min-height:100vh;display:grid;place-content:center;padding:1.5rem}}a{{color:#7fd6cf}}h1{{font-size:1.5rem}}</style></head><body><h1>cd: este lugar não existe no mapa</h1><p>O endereço pode ter mudado ou ter sido digitado errado.</p><p><a href="{base}">Voltar para o início</a></p></body></html>""", "utf-8")
+        robots = "User-agent: *\nAllow: /\n"
+        if self.url:
+            robots += f"Sitemap: {self.url}/sitemap.xml\n"
+            urls = "".join(f"<url><loc>{self.url}/{c + '/' if c else ''}</loc><lastmod>{d.isoformat()}</lastmod></url>" for c, d in self.paginas)
+            (SAIDA / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', "utf-8")
+            itens = ""
+            for a in self.diario[:20]:
+                quando = format_datetime(datetime(a["data"].year, a["data"].month, a["data"].day, 12, tzinfo=timezone.utc))
+                guid = f'{a["data"].isoformat()}-{apelido(a["titulo"])}'
+                itens += f'<item><title>{escape(a["titulo"])}</title><link>{self.url}/atualizacoes/</link><guid isPermaLink="false">{guid}</guid><pubDate>{quando}</pubDate><description>{escape(a["texto"])}</description></item>'
+            (SAIDA / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{self.cfg["nome"]}</title><link>{self.url}/</link><description>{escape(self.cfg["descricao"])}</description><language>pt-BR</language>{itens}</channel></rss>', "utf-8")
+        (SAIDA / "robots.txt").write_text(robots, "utf-8")
+
+    def gerar(self):
+        self.preparar()
+        for pagina in (self.inicio, self.pag_maquina, self.pag_comandos, self.pag_historia, self.pag_distros,
+                       self.pag_glossario, self.pag_links, self.pag_atualizacoes, self.extras):
+            pagina()
+        print(f"{len(self.paginas)} páginas geradas em {SAIDA}")
+        if not self.url:
+            print("Aviso: preencha url em conteudo/site.toml antes de publicar, para criar sitemap, RSS e endereços oficiais.")
+
+
+def servir(porta=8000):
+    from functools import partial
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+    SimpleHTTPRequestHandler.extensions_map[".js"] = "text/javascript"
+    print(f"Abra http://localhost:{porta} (Ctrl+C para parar)", flush=True)
+    ThreadingHTTPServer(("127.0.0.1", porta), partial(SimpleHTTPRequestHandler, directory=str(SAIDA))).serve_forever()
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    Site().gerar()
+    if "--servir" in sys.argv:
+        try:
+            servir()
+        except KeyboardInterrupt:
+            pass

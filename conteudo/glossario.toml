@@ -1,0 +1,111 @@
+# Glossário. A ordem alfabética é feita pelo gerador.
+
+[[termo]]
+nome = "Arquivo oculto"
+texto = "Arquivo cujo nome começa com ponto, como `.bashrc`. Não aparece no `ls` comum."
+analogia = "É a gaveta de baixo: não está trancada, só fora da vista."
+
+[[termo]]
+nome = "Bash"
+texto = "O shell mais comum no Linux. É ele que lê e executa o que você digita."
+analogia = "É um garçom específico, com nome e jeito próprios. Zsh e Fish são outros."
+
+[[termo]]
+nome = "Boot"
+texto = "O processo de ligar a máquina até o sistema ficar pronto."
+analogia = "É a contagem regressiva e a decolagem."
+
+[[termo]]
+nome = "Código aberto"
+texto = "Programa cujo código qualquer um pode ler e, conforme a licença, mudar e distribuir."
+analogia = "É um prato que vem com a receita."
+
+[[termo]]
+nome = "Contêiner"
+texto = "Um programa empacotado com tudo de que precisa, isolado dos demais."
+analogia = "É uma marmita completa: abre em qualquer lugar e não depende da cozinha de lá."
+
+[[termo]]
+nome = "Distribuição"
+texto = "O kernel Linux reunido com ferramentas, programas e um jeito de instalar tudo."
+analogia = "O kernel é o motor. Cada distribuição é um carro montado em volta dele."
+
+[[termo]]
+nome = "Driver"
+texto = "Parte do sistema que sabe conversar com uma peça específica."
+analogia = "É o intérprete entre o gerente e um funcionário que só fala outro idioma."
+
+[[termo]]
+nome = "GNOME"
+texto = "Um ambiente gráfico: janelas, menus e ícones."
+analogia = "É o painel e os bancos do carro. O motor continua o mesmo."
+
+[[termo]]
+nome = "ISO"
+texto = "Arquivo que é a cópia exata de um disco de instalação."
+analogia = "É a foto completa de um CD, pronta para virar outro CD ou um pendrive."
+
+[[termo]]
+nome = "Kernel"
+texto = "O núcleo do sistema, que controla as peças e divide o trabalho."
+analogia = "É o gerente da cozinha."
+
+[[termo]]
+nome = "LTS"
+texto = "Sigla de suporte de longo prazo. Versão que recebe correções por mais anos."
+analogia = "É o produto com garantia estendida."
+
+[[termo]]
+nome = "Máquina virtual"
+texto = "Um computador simulado dentro do seu, com sistema próprio."
+analogia = "É um aquário na sala: outro mundo, separado, dentro da sua casa. Bom para treinar sem risco."
+
+[[termo]]
+nome = "Pacote"
+texto = "Um programa pronto para instalar, com a lista do que ele precisa para funcionar."
+analogia = "É o móvel na caixa, com os parafusos incluídos."
+
+[[termo]]
+nome = "Partição"
+texto = "Uma divisão do disco, tratada como se fosse um disco separado."
+analogia = "É a parede que divide um salão em duas salas."
+
+[[termo]]
+nome = "Permissão"
+texto = "Regra que diz quem pode ler, alterar ou executar um arquivo."
+analogia = "É saber quem tem a chave de cada porta."
+
+[[termo]]
+nome = "Processo"
+texto = "Um programa em execução."
+analogia = "A receita é o programa. O bolo no forno é o processo."
+
+[[termo]]
+nome = "Repositório"
+texto = "Depósito de onde a distribuição busca programas conferidos."
+analogia = "É o estoque da loja oficial."
+
+[[termo]]
+nome = "Root"
+texto = "O usuário que pode tudo no sistema."
+analogia = "É o dono do prédio. Por segurança, no dia a dia você usa o crachá comum."
+
+[[termo]]
+nome = "Shell"
+texto = "O programa que interpreta os seus comandos."
+analogia = "É o garçom que leva o pedido à cozinha."
+
+[[termo]]
+nome = "Software livre"
+texto = "Programa que dá a liberdade de usar, estudar, mudar e compartilhar."
+analogia = "Livre de liberdade, não de preço: você pode até pagar por ele, mas ninguém tranca a receita."
+
+[[termo]]
+nome = "Terminal"
+texto = "A janela onde você digita comandos. O shell trabalha dentro dela."
+analogia = "O terminal é o balcão. O shell é quem atende."
+
+[[termo]]
+nome = "WSL"
+texto = "Recurso do Windows que roda Linux dentro dele."
+analogia = "É um quarto de hóspedes para o Linux na casa do Windows."

@@ -1,0 +1,161 @@
+# Textos da página da máquina em 3D. A comparação é sempre a mesma: um restaurante.
+# Os "id" ligam cada texto à peça do modelo 3D. Mude os textos à vontade, mas não os ids.
+
+# ---- Camadas do sistema, de baixo para cima
+[[camada]]
+id = "hardware"
+nome = "Hardware"
+papel = "As peças físicas: o que você pode tocar."
+analogia = "É a cozinha do restaurante: fogão, bancada, geladeira. Sem alguém no comando, fica parada."
+detalhe = "Processador, memória, disco, tela e teclado são hardware. Sozinhos, eles não sabem o que fazer: precisam de instruções, que chegam pelo software."
+
+[[camada]]
+id = "kernel"
+nome = "Kernel Linux"
+papel = "O núcleo que comanda as peças e divide o trabalho entre os programas."
+analogia = "É o gerente da cozinha. Ninguém mexe no fogão sem passar por ele, e é ele quem evita que dois pedidos usem a mesma boca."
+detalhe = "A rigor, Linux é só esta camada. O kernel decide qual programa usa o processador, quanto de memória cada um recebe e como conversar com cada peça. Os tradutores para cada modelo de peça se chamam drivers."
+
+[[camada]]
+id = "base"
+nome = "Shell e ferramentas"
+papel = "Quem recebe o que você digita e os utensílios básicos do sistema."
+analogia = "O shell é o garçom: anota o pedido por escrito, leva à cozinha e traz a resposta."
+detalhe = "O shell mais comum é o Bash. Comandos como ls e cp são pequenos programas, muitos deles do projeto GNU. Por isso tanta gente diz GNU/Linux."
+
+[[camada]]
+id = "pacotes"
+nome = "Gerenciador de pacotes"
+papel = "Instala, atualiza e remove programas."
+analogia = "É o fornecedor de confiança: entrega o ingrediente certo, com lacre, e leva embora o que venceu."
+detalhe = "No Debian e no Ubuntu é o apt; no Fedora, o dnf; no Arch, o pacman. Os programas vêm de repositórios, que são depósitos mantidos pela distribuição."
+
+[[camada]]
+id = "gnome"
+nome = "Ambiente gráfico"
+papel = "As janelas, os ícones, os menus e o papel de parede."
+analogia = "É o salão com cardápio de fotos: você aponta em vez de escrever. A cozinha atrás é a mesma."
+detalhe = "GNOME é um ambiente gráfico. KDE Plasma e Xfce são outros. Dá para trocar de ambiente sem trocar de sistema, e servidores costumam não ter nenhum."
+
+[[camada]]
+id = "apps"
+nome = "Aplicativos"
+papel = "Os programas que você usa: navegador, música, textos."
+analogia = "São os pratos servidos. É por eles que o cliente veio."
+detalhe = "Um aplicativo nunca toca o hardware direto. Para salvar um arquivo ou tocar um som, ele pede ao kernel."
+
+# ---- Peças do computador
+[[peca]]
+id = "placa"
+nome = "Placa-mãe"
+papel = "Liga todas as peças entre si."
+analogia = "São os corredores da cozinha: tudo o que vai de um lugar a outro passa por eles."
+
+[[peca]]
+id = "cpu"
+nome = "Processador (CPU)"
+papel = "Executa as instruções, uma após a outra, bilhões por segundo."
+analogia = "É o cozinheiro. Vários núcleos são vários cozinheiros."
+
+[[peca]]
+id = "ram"
+nome = "Memória RAM"
+papel = "Guarda o que está em uso agora. Apaga ao desligar."
+analogia = "É a bancada: quanto maior, mais pratos em preparo. No fim do dia, ela é limpa."
+
+[[peca]]
+id = "ssd"
+nome = "Armazenamento (SSD ou HD)"
+papel = "Guarda tudo, mesmo desligado."
+analogia = "É a despensa: cabe muito mais que na bancada, mas buscar lá demora mais."
+
+[[peca]]
+id = "gpu"
+nome = "Placa de vídeo (GPU)"
+papel = "Faz milhares de contas simples ao mesmo tempo, como desenhar a tela."
+analogia = "É uma equipe enorme de confeiteiros, cada um pintando um pontinho do bolo."
+
+[[peca]]
+id = "rede"
+nome = "Placa de rede"
+papel = "Envia e recebe dados da rede e da internet."
+analogia = "É a porta de entregas."
+
+[[peca]]
+id = "fonte"
+nome = "Fonte de energia"
+papel = "Transforma a energia da tomada na que as peças usam."
+analogia = "É o gás e a luz da cozinha."
+
+# ---- Viagens: o caminho de uma ação pelas camadas
+[[viagem]]
+id = "ls"
+nome = "Digitar ls"
+passos = [
+  ["apps", "Você digita `ls` no aplicativo de terminal e aperta Enter."],
+  ["base", "O shell lê a palavra, descobre que `ls` é um programa e pede ao kernel que o execute."],
+  ["kernel", "O kernel cria um processo para o `ls`. O programa então pergunta: o que há nesta pasta?"],
+  ["hardware", "Se a resposta não estiver na memória, o kernel manda o disco buscar."],
+  ["kernel", "O kernel recebe os dados e entrega ao `ls`, que organiza os nomes."],
+  ["apps", "A lista aparece no terminal. Tudo isso leva uma fração de segundo."],
+]
+
+[[viagem]]
+id = "ligar"
+nome = "Ligar o computador"
+passos = [
+  ["hardware", "A energia chega. Um pequeno programa gravado na placa-mãe, o firmware, testa as peças."],
+  ["hardware", "O firmware acha no disco o carregador de boot. No Debian, costuma ser o GRUB."],
+  ["kernel", "O GRUB coloca o kernel na memória. Ele reconhece as peças e assume o comando."],
+  ["base", "O kernel inicia o primeiro programa, o systemd, que liga os serviços: rede, som, impressora."],
+  ["gnome", "O systemd chama a tela de login. Você entra, e o GNOME monta a área de trabalho."],
+  ["apps", "Tudo pronto: agora você abre os seus programas."],
+]
+
+[[viagem]]
+id = "clique"
+nome = "Abrir uma foto com o mouse"
+passos = [
+  ["hardware", "O mouse avisa: houve um clique duplo nesta posição."],
+  ["kernel", "O driver do mouse traduz o sinal, e o kernel repassa ao ambiente gráfico."],
+  ["gnome", "O GNOME sabe que ali há um ícone de foto, e chama o visualizador de imagens."],
+  ["apps", "O visualizador abre e pede o arquivo ao kernel."],
+  ["kernel", "O kernel confere se você tem permissão para ler o arquivo. Se tiver, busca."],
+  ["hardware", "O disco entrega os dados, e a placa de vídeo desenha a foto na tela."],
+]
+
+# ---- Distribuições: o que muda de uma para outra
+[[distro]]
+id = "debian"
+nome = "Debian"
+pacotes = "apt, com pacotes .deb"
+gnome = "GNOME como sugestão; outros na instalação"
+ideia = "Estabilidade acima de tudo. É feita por voluntários do mundo todo."
+
+[[distro]]
+id = "ubuntu"
+nome = "Ubuntu"
+pacotes = "apt e snap"
+gnome = "GNOME personalizado"
+ideia = "Nasceu do Debian para ser fácil de instalar e usar."
+
+[[distro]]
+id = "mint"
+nome = "Linux Mint"
+pacotes = "apt e Flatpak"
+gnome = "Cinnamon, parecido com o Windows"
+ideia = "Conforto para quem está chegando do Windows."
+
+[[distro]]
+id = "fedora"
+nome = "Fedora"
+pacotes = "dnf, com pacotes .rpm, e Flatpak"
+gnome = "GNOME quase sem alterações"
+ideia = "Traz as novidades cedo. É apoiada pela Red Hat."
+
+[[distro]]
+id = "arch"
+nome = "Arch Linux"
+pacotes = "pacman"
+gnome = "Nenhum: você escolhe e monta"
+ideia = "Você constrói o sistema peça por peça. Não tem versões: atualiza sempre."

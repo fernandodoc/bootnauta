@@ -1,0 +1,155 @@
+# Distribuições, usos, ambientes gráficos e descontinuadas.
+# A tabela de versões e prazos NÃO fica aqui: ela vem de versoes.json,
+# atualizado pelo comando: python atualizar_versoes.py
+
+[[escolha]]
+perfil = "Nunca usei Linux"
+distro = "Linux Mint"
+porque = "O menu e a barra lembram o Windows, e quase tudo já vem pronto."
+link = "https://linuxmint.com/"
+
+[[escolha]]
+perfil = "Quero estudar a sério"
+distro = "Debian"
+porque = "É estável, bem documentado e serve de base para muitas outras. O que você aprende aqui vale no Ubuntu e no Mint."
+link = "https://www.debian.org/"
+
+[[escolha]]
+perfil = "Quero o que mais gente usa e ensina"
+distro = "Ubuntu"
+porque = "É fácil achar tutoriais, e as versões LTS recebem correções por anos."
+link = "https://ubuntu.com/"
+
+[[escolha]]
+perfil = "Quero novidades sem complicar"
+distro = "Fedora"
+porque = "Traz versões recentes dos programas. É um bom treino para quem mira o mundo Red Hat."
+link = "https://fedoraproject.org/"
+
+[[escolha]]
+perfil = "Quero montar peça por peça"
+distro = "Arch Linux"
+porque = "Você instala só o que quiser e aprende cada etapa. Não é o melhor começo, mas é ótima escola."
+link = "https://archlinux.org/"
+
+[[uso]]
+onde = "Servidores e nuvem"
+texto = "Boa parte dos sites e aplicativos que você usa responde a partir de máquinas com Linux."
+
+[[uso]]
+onde = "Celulares"
+texto = "O Android usa o kernel Linux. Talvez você já use Linux todos os dias sem saber."
+
+[[uso]]
+onde = "Supercomputadores"
+texto = "Desde a lista TOP500 de novembro de 2017, o Linux domina as máquinas mais rápidas do mundo."
+
+[[uso]]
+onde = "Espaço"
+texto = "O helicóptero Ingenuity voou em Marte com Linux a bordo."
+
+[[uso]]
+onde = "Casa"
+texto = "Roteadores, TVs e outros aparelhos conectados costumam ter um Linux discreto por dentro."
+
+[[uso]]
+onde = "Jogos"
+texto = "O Steam Deck roda SteamOS, baseado em Arch Linux."
+
+[[uso]]
+onde = "Computadores pessoais"
+texto = "Aqui é minoria, mas funciona para estudar, trabalhar, navegar e jogar, e dá vida nova a máquinas antigas."
+
+[[desktop]]
+nome = "GNOME"
+ideia = "Limpo e com poucos botões. Você abre tudo pela tecla Super."
+para = "Quem gosta de foco"
+peso = "Médio a pesado"
+link = "https://www.gnome.org/"
+
+[[desktop]]
+nome = "KDE Plasma"
+ideia = "Lembra o Windows e deixa mudar quase tudo."
+para = "Quem gosta de personalizar"
+peso = "Médio"
+link = "https://kde.org/pt-br/"
+
+[[desktop]]
+nome = "Xfce"
+ideia = "Simples, clássico e econômico."
+para = "Computadores antigos e máquinas virtuais"
+peso = "Leve"
+link = "https://www.xfce.org/"
+
+[[desktop]]
+nome = "Cinnamon"
+ideia = "Menu e barra tradicionais. É a cara do Linux Mint."
+para = "Quem vem do Windows"
+peso = "Médio"
+link = "https://linuxmint.com/"
+
+[[empresa]]
+nome = "Red Hat Enterprise Linux"
+texto = "Assinatura com suporte e certificações. É muito pedida em vagas de grandes empresas."
+link = "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"
+
+[[empresa]]
+nome = "SUSE Linux Enterprise"
+texto = "Forte na Europa e em ambientes com SAP."
+link = "https://www.suse.com/products/server/"
+
+[[empresa]]
+nome = "Ubuntu LTS"
+texto = "Popular na nuvem. O suporte ampliado é vendido como Ubuntu Pro."
+link = "https://ubuntu.com/"
+
+[[empresa]]
+nome = "AlmaLinux"
+texto = "Gratuita e compatível com a Red Hat. Surgiu quando o CentOS Linux acabou."
+link = "https://almalinux.org/"
+
+[[empresa]]
+nome = "Rocky Linux"
+texto = "Mesma proposta, iniciada por um dos fundadores do CentOS."
+link = "https://rockylinux.org/"
+
+[[empresa]]
+nome = "Debian"
+texto = "Sem empresa dona e sem custo de licença. Base de muitos servidores."
+link = "https://www.debian.org/"
+
+[[fim]]
+nome = "Clear Linux"
+quando = "Julho de 2025"
+texto = "A Intel encerrou o projeto e as correções de segurança de uma só vez."
+depois = "Migrar para uma distribuição mantida"
+
+[[fim]]
+nome = "Scientific Linux"
+quando = "Junho de 2024"
+texto = "Era usada em laboratórios como o Fermilab."
+depois = "AlmaLinux ou Rocky Linux"
+
+[[fim]]
+nome = "CentOS Linux"
+quando = "Dezembro de 2021 (versão 8) e junho de 2024 (versão 7)"
+texto = "Era a cópia gratuita da Red Hat. A empresa passou a investir no CentOS Stream, que recebe as mudanças antes da Red Hat, e não depois."
+depois = "AlmaLinux, Rocky Linux ou CentOS Stream"
+
+[[fim]]
+nome = "CoreOS Container Linux"
+quando = "Maio de 2020"
+texto = "Era um sistema mínimo, feito para rodar contêineres."
+depois = "Fedora CoreOS ou Flatcar"
+
+[[fim]]
+nome = "Mandriva e Conectiva"
+quando = "2015 e 2005"
+texto = "A brasileira Conectiva se uniu à Mandrake e virou Mandriva, empresa que fechou em 2015."
+depois = "OpenMandriva e Mageia nasceram dela"
+
+[[fim]]
+nome = "Kurumin"
+quando = "2008"
+texto = "Criada por Carlos Morimoto, rodava direto do CD e apresentou o Linux a muitos brasileiros."
+depois = "Linux Mint ou Debian"

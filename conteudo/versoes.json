@@ -1,0 +1,303 @@
+{
+ "consultado": "2026-12-26",
+ "sistemas": {
+  "debian": {
+   "nome": "Debian",
+   "versoes": [
+    {
+     "versao": "13",
+     "ultima": "13.8",
+     "lancamento": "2025-08-09",
+     "fim": "2030-06-30",
+     "lts": false
+    },
+    {
+     "versao": "12",
+     "ultima": "12.15",
+     "lancamento": "2023-06-10",
+     "fim": "2028-06-30",
+     "lts": false
+    },
+    {
+     "versao": "11",
+     "ultima": "11.11",
+     "lancamento": "2021-08-14",
+     "fim": "2026-08-31",
+     "lts": false
+    }
+   ]
+  },
+  "ubuntu": {
+   "nome": "Ubuntu",
+   "versoes": [
+    {
+     "versao": "26.10",
+     "ultima": "26.10",
+     "lancamento": "2026-10-15",
+     "fim": "2027-07-15",
+     "lts": false
+    },
+    {
+     "versao": "26.04",
+     "ultima": "26.04.1",
+     "lancamento": "2026-04-23",
+     "fim": "2031-05-29",
+     "lts": true
+    },
+    {
+     "versao": "25.10",
+     "ultima": "25.10",
+     "lancamento": "2025-10-09",
+     "fim": "2026-07-09",
+     "lts": false
+    },
+    {
+     "versao": "25.04",
+     "ultima": "25.04",
+     "lancamento": "2025-04-17",
+     "fim": "2026-01-15",
+     "lts": false
+    },
+    {
+     "versao": "24.10",
+     "ultima": "24.10",
+     "lancamento": "2024-10-10",
+     "fim": "2025-07-10",
+     "lts": false
+    },
+    {
+     "versao": "24.04",
+     "ultima": "24.04.5",
+     "lancamento": "2024-04-25",
+     "fim": "2029-05-31",
+     "lts": true
+    }
+   ]
+  },
+  "linuxmint": {
+   "nome": "Linux Mint",
+   "versoes": [
+    {
+     "versao": "27",
+     "ultima": "27",
+     "lancamento": "2026-12-18",
+     "fim": "2031-04-30",
+     "lts": false
+    },
+    {
+     "versao": "22.3",
+     "ultima": "22.3",
+     "lancamento": "2026-01-11",
+     "fim": "2029-04-30",
+     "lts": false
+    }
+   ]
+  },
+  "fedora": {
+   "nome": "Fedora",
+   "versoes": [
+    {
+     "versao": "45",
+     "ultima": "45",
+     "lancamento": "2026-11-03",
+     "fim": "2027-12-08",
+     "lts": false
+    },
+    {
+     "versao": "44",
+     "ultima": "44",
+     "lancamento": "2026-04-28",
+     "fim": "2027-06-02",
+     "lts": false
+    },
+    {
+     "versao": "43",
+     "ultima": "43",
+     "lancamento": "2025-10-28",
+     "fim": "2026-12-02",
+     "lts": false
+    }
+   ]
+  },
+  "opensuse": {
+   "nome": "openSUSE Leap",
+   "versoes": [
+    {
+     "versao": "16.1",
+     "ultima": "16.1",
+     "lancamento": "2026-11-03",
+     "fim": "2028-11-30",
+     "lts": false
+    },
+    {
+     "versao": "16.0",
+     "ultima": "16.0",
+     "lancamento": "2025-10-01",
+     "fim": "2027-10-31",
+     "lts": false
+    },
+    {
+     "versao": "15.6",
+     "ultima": "15.6",
+     "lancamento": "2024-06-12",
+     "fim": "2026-04-30",
+     "lts": false
+    }
+   ]
+  },
+  "rhel": {
+   "nome": "Red Hat Enterprise Linux",
+   "versoes": [
+    {
+     "versao": "10",
+     "ultima": "10.3",
+     "lancamento": "2025-05-20",
+     "fim": "2035-05-31",
+     "lts": false
+    },
+    {
+     "versao": "9",
+     "ultima": "9.9",
+     "lancamento": "2022-05-18",
+     "fim": "2032-05-31",
+     "lts": false
+    },
+    {
+     "versao": "8",
+     "ultima": "8.10",
+     "lancamento": "2019-05-07",
+     "fim": "2029-05-31",
+     "lts": false
+    }
+   ]
+  },
+  "almalinux": {
+   "nome": "AlmaLinux",
+   "versoes": [
+    {
+     "versao": "10",
+     "ultima": "10.3",
+     "lancamento": "2025-05-27",
+     "fim": "2035-05-31",
+     "lts": false
+    },
+    {
+     "versao": "9",
+     "ultima": "9.9",
+     "lancamento": "2022-05-26",
+     "fim": "2032-05-31",
+     "lts": false
+    },
+    {
+     "versao": "8",
+     "ultima": "8.10",
+     "lancamento": "2021-03-30",
+     "fim": "2029-05-31",
+     "lts": false
+    }
+   ]
+  },
+  "rocky-linux": {
+   "nome": "Rocky Linux",
+   "versoes": [
+    {
+     "versao": "10",
+     "ultima": "10.3",
+     "lancamento": "2025-06-11",
+     "fim": "2035-05-31",
+     "lts": false
+    },
+    {
+     "versao": "9",
+     "ultima": "9.9",
+     "lancamento": "2022-07-14",
+     "fim": "2032-05-31",
+     "lts": false
+    },
+    {
+     "versao": "8",
+     "ultima": "8.10",
+     "lancamento": "2021-05-01",
+     "fim": "2029-05-31",
+     "lts": false
+    }
+   ]
+  },
+  "centos": {
+   "nome": "CentOS Linux",
+   "versoes": [
+    {
+     "versao": "8",
+     "ultima": "8 (2111)",
+     "lancamento": "2019-09-24",
+     "fim": "2021-12-31",
+     "lts": false
+    },
+    {
+     "versao": "7",
+     "ultima": "7 (2009)",
+     "lancamento": "2014-07-07",
+     "fim": "2024-06-30",
+     "lts": false
+    }
+   ]
+  },
+  "alpine-linux": {
+   "nome": "Alpine Linux",
+   "versoes": [
+    {
+     "versao": "3.25",
+     "ultima": "3.25.1",
+     "lancamento": "2026-12-03",
+     "fim": "2028-11-01",
+     "lts": false
+    },
+    {
+     "versao": "3.24",
+     "ultima": "3.24.4",
+     "lancamento": "2026-06-09",
+     "fim": "2028-06-01",
+     "lts": false
+    }
+   ]
+  },
+  "linux": {
+   "nome": "Kernel Linux",
+   "versoes": [
+    {
+     "versao": "7.4",
+     "ultima": "7.4",
+     "lancamento": "2026-12-20",
+     "fim": false,
+     "lts": false
+    },
+    {
+     "versao": "7.3",
+     "ultima": "7.3.11",
+     "lancamento": "2026-10-18",
+     "fim": "2028-10-31",
+     "lts": false
+    }
+   ]
+  },
+  "kde-plasma": {
+   "nome": "KDE Plasma",
+   "versoes": [
+    {
+     "versao": "6.8",
+     "ultima": "6.8.4",
+     "lancamento": "2026-10-14",
+     "fim": false,
+     "lts": false
+    },
+    {
+     "versao": "6.7",
+     "ultima": "6.7.6",
+     "lancamento": "2026-06-16",
+     "fim": "2026-10-14",
+     "lts": false
+    }
+   ]
+  }
+ }
+}

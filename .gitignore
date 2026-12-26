@@ -1,0 +1,14 @@
+# Site pronto: é gerado de novo a cada publicação
+/publico/
+
+# Arquivos temporários do Python
+__pycache__/
+*.pyc
+
+# Arquivos do sistema e de editores
+Thumbs.db
+.DS_Store
+*~
+
+# Nunca envie senhas ou chaves
+.env

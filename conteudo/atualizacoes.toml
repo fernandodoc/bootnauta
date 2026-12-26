@@ -1,0 +1,10 @@
+# Diário do site. A entrada mais nova fica em cima.
+# "paginas" diz quais páginas mudaram: a data de "Atualizado em" delas vem daqui.
+# Nomes válidos: maquina, comandos, comandos/basico, comandos/intermediario,
+# comandos/avancado, comandos/seguranca, historia, distros, glossario, links
+
+[[atualizacao]]
+data = 2026-12-26
+titulo = "Lançamento do Terminal Estelar"
+texto = "Primeira versão no ar: terminal com missões, máquina em 3D, comandos em quatro níveis, história, distribuições, glossário e links da comunidade."
+paginas = ["maquina", "comandos", "comandos/basico", "comandos/intermediario", "comandos/avancado", "comandos/seguranca", "historia", "distros", "glossario", "links"]
