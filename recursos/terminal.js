@@ -109,7 +109,7 @@
       return '';
     },
     man(a) {
-      const chave = a[0] && (tem(manual, a[0]) ? a[0] : Object.keys(manual).find(k => k.split(' ').includes(a[0])));
+      const chave = a[0] && (tem(manual, a[0]) ? a[0] : Object.keys(manual).find(k => k.split(/[ ,]+/).includes(a[0])));
       if (!chave) erro(a[0] ? `man: não há manual para “${a[0]}” aqui` : 'man: diga o comando. Exemplo: man ls');
       const [faz, analogia, ex] = manual[chave];
       return `${chave}: ${faz}\n${analogia}\nExemplo: ${ex}`;

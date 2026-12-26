@@ -33,8 +33,8 @@ Abra http://localhost:8000. Para parar, aperte Ctrl+C.
 ```toml
 [[atualizacao]]
 data = 2027-01-15
-titulo = "Novo comando: tree"
-texto = "Entrou o tree, que desenha as pastas em forma de árvore."
+titulo = "Novo comando: cowsay"
+texto = "Entrou o cowsay, uma vaca que fala."
 paginas = ["comandos", "comandos/basico"]
 ```
 
@@ -51,13 +51,13 @@ Se faltar uma aspa, o gerador diz o arquivo e a linha do erro.
 
 ```toml
 [[comando]]
-nome = "tree"
-busca = "árvore ver pastas"
+nome = "cowsay"
+busca = "vaca diversão"
 nivel = "basico"
-significa = "árvore"
-faz = "Mostra pastas e arquivos em forma de árvore."
-analogia = "É a árvore genealógica das suas pastas."
-exemplos = [['tree', 'Desenha a pasta atual'], ['tree -L 1', 'Só o primeiro nível']]
+significa = "a vaca diz"
+faz = "Desenha uma vaca que fala o seu texto."
+analogia = "É um balão de gibi dentro do terminal."
+exemplos = [['sudo apt install cowsay', 'Instala'], ['cowsay "Olá"', 'A vaca diz Olá']]
 cuidado = "Opcional: apague esta linha se não houver."
 ```
 

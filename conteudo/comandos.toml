@@ -163,6 +163,98 @@ faz = "Limpa a tela."
 analogia = "É passar o apagador na lousa. Os arquivos continuam intactos."
 exemplos = [['clear', 'Limpa. O atalho Ctrl+L faz o mesmo']]
 
+[[comando]]
+nome = "* (curinga)"
+busca = "todos vários asterisco coringa"
+nivel = "basico"
+significa = "qualquer coisa"
+faz = "Representa qualquer texto no nome de um arquivo."
+analogia = "É o coringa do baralho: vale por qualquer carta."
+exemplos = [['ls *.jpg', 'Todos os que terminam em .jpg'], ['ls foto*', 'Todos os que começam com foto'], ['ls foto?.jpg', 'O ? vale por uma letra só: foto1.jpg, fotoA.jpg']]
+cuidado = "Antes de usar com rm, teste com ls: assim você vê o que o curinga alcança."
+
+[[comando]]
+nome = "rmdir"
+busca = "apagar excluir remover pasta vazia"
+nivel = "basico"
+significa = "remove directory"
+faz = "Apaga uma pasta, só se estiver vazia."
+analogia = "É desmontar uma caixa: se ainda houver algo dentro, ele se recusa."
+exemplos = [['rmdir rascunhos', 'Apaga a pasta vazia. É mais seguro que rm -r']]
+
+[[comando]]
+nome = "tree"
+busca = "árvore ver mostrar pastas"
+nivel = "basico"
+significa = "árvore"
+faz = "Desenha pastas e arquivos em forma de árvore."
+analogia = "É a árvore genealógica das suas pastas."
+exemplos = [['sudo apt install tree', 'Instala, se ainda não tiver'], ['tree -L 2', 'Mostra dois níveis']]
+
+[[comando]]
+nome = "file"
+busca = "tipo formato extensão descobrir"
+nivel = "basico"
+significa = "arquivo"
+faz = "Descobre o tipo de um arquivo pelo conteúdo, e não pelo nome."
+analogia = "É provar o que há no pote, em vez de confiar na etiqueta."
+exemplos = [['file foto.jpg', 'Diz se é mesmo uma imagem']]
+
+[[comando]]
+nome = "date"
+busca = "data hora relógio dia"
+nivel = "basico"
+significa = "data"
+faz = "Mostra a data e a hora."
+analogia = "É olhar o relógio e o calendário da parede."
+exemplos = [['date', 'Data e hora de agora'], ['date +%d/%m/%Y', 'Só a data, no formato brasileiro']]
+
+[[comando]]
+nome = "xdg-open"
+busca = "abrir programa padrão clique"
+nivel = "basico"
+significa = "abrir, no padrão XDG dos desktops"
+faz = "Abre um arquivo no programa certo, como um clique duplo."
+analogia = "É entregar a carta na recepção: ela sabe a quem encaminhar."
+exemplos = [['xdg-open foto.jpg', 'Abre a foto no visualizador'], ['xdg-open .', 'Abre a pasta atual no gerenciador de arquivos']]
+
+[[comando]]
+nome = "type"
+busca = "existe instalado onde fica which"
+nivel = "basico"
+significa = "tipo"
+faz = "Diz o que é um comando e onde ele está."
+analogia = "É perguntar na portaria quem é e em que sala trabalha."
+exemplos = [['type ls', 'Mostra se é atalho, função ou programa'], ['type -a python3', 'Mostra todos os lugares em que existe']]
+
+[[comando]]
+nome = "uname"
+busca = "versão kernel sistema"
+nivel = "basico"
+significa = "Unix name"
+faz = "Mostra dados do kernel."
+analogia = "É ler a plaquinha com o modelo do motor."
+exemplos = [['uname -r', 'A versão do kernel'], ['cat /etc/os-release', 'Para ver a distribuição, leia este arquivo']]
+
+[[comando]]
+nome = "poweroff e reboot"
+busca = "desligar reiniciar computador shutdown"
+nivel = "basico"
+significa = "desligar e reiniciar"
+faz = "Desligam ou reiniciam o computador."
+analogia = "É fechar a loja direito, avisando todo mundo, em vez de puxar a tomada."
+exemplos = [['systemctl poweroff', 'Desliga'], ['systemctl reboot', 'Reinicia'], ['sudo shutdown +10', 'Desliga em 10 minutos. Para desistir: sudo shutdown -c']]
+cuidado = "Salve o seu trabalho antes."
+
+[[comando]]
+nome = "exit"
+busca = "sair fechar terminal encerrar"
+nivel = "basico"
+significa = "sair"
+faz = "Encerra o terminal ou a sessão atual."
+analogia = "É sair da sala e fechar a porta."
+exemplos = [['exit', 'Sai. O atalho Ctrl+D faz o mesmo']]
+
 # --------------------------------------------------------- INTERMEDIÁRIO
 
 [[comando]]
@@ -331,6 +423,253 @@ faz = "Abre o terminal de outro computador, com a conversa embaralhada para quem
 analogia = "É um túnel particular até a sala de controle de outra estação."
 exemplos = [['ssh ana@192.168.0.10', 'Entra no computador como ana'], ['exit', 'Volta para o seu']]
 
+[[comando]]
+nome = "&& e ;"
+busca = "juntar vários comandos sequência depois"
+nivel = "intermediario"
+significa = "e; em seguida"
+faz = "Encadeiam comandos na mesma linha."
+analogia = "Com &&, você só come a sobremesa se terminar o prato. Com ;, come de qualquer jeito."
+exemplos = [['mkdir base && cd base', 'Só entra se a pasta foi criada'], ['date; pwd', 'Roda os dois, dê certo ou não']]
+
+[[comando]]
+nome = "2>"
+busca = "erros redirecionar esconder saída"
+nivel = "intermediario"
+significa = "saída de erros"
+faz = "Separa as mensagens de erro do resultado."
+analogia = "São duas bandejas: uma para as cartas, outra para as reclamações."
+exemplos = [['find /etc -name "*.conf" 2> erros.txt', 'Guarda os erros em um arquivo'], ['find /etc -name "*.conf" 2> /dev/null', 'Joga os erros fora'], ['ls /etc /nada > tudo.txt 2>&1', 'Resultado e erros no mesmo arquivo']]
+
+[[comando]]
+nome = "tee"
+busca = "salvar e mostrar gravar ao mesmo tempo"
+nivel = "intermediario"
+significa = "peça em T do encanamento"
+faz = "Mostra na tela e grava no arquivo ao mesmo tempo."
+analogia = "É uma conexão em T: a água segue pelos dois lados."
+exemplos = [['ls -l | tee lista.txt', 'Mostra e grava'], ['date | tee -a diario.txt', 'Acrescenta no fim do arquivo']]
+
+[[comando]]
+nome = "cut"
+busca = "coluna recortar pedaço"
+nivel = "intermediario"
+significa = "cortar"
+faz = "Recorta uma coluna de cada linha."
+analogia = "É passar a tesoura na vertical em uma lista."
+exemplos = [["cut -d: -f1 /etc/passwd", 'Só os nomes dos usuários. O -d diz o que separa as colunas']]
+
+[[comando]]
+nome = "tr"
+busca = "trocar letras maiúsculas minúsculas"
+nivel = "intermediario"
+significa = "translate"
+faz = "Troca ou apaga caracteres."
+analogia = "É um carimbo que substitui uma letra por outra."
+exemplos = [["echo linux | tr 'a-z' 'A-Z'", 'Mostra LINUX']]
+
+[[comando]]
+nome = "diff"
+busca = "comparar diferença arquivos"
+nivel = "intermediario"
+significa = "difference"
+faz = "Mostra o que mudou entre dois arquivos."
+analogia = "É o jogo dos sete erros, já resolvido."
+exemplos = [['diff -u antigo.txt novo.txt', 'O - marca o que saiu e o + o que entrou']]
+
+[[comando]]
+nome = "zip e unzip"
+busca = "compactar zipar descompactar extrair"
+nivel = "intermediario"
+significa = "fechar e abrir o zíper"
+faz = "Criam e abrem arquivos .zip."
+analogia = "É fechar a mala com zíper. O Windows e o Mac também sabem abrir."
+exemplos = [['sudo apt install zip unzip', 'Instala os dois'], ['zip -r fotos.zip fotos/', 'Compacta a pasta'], ['unzip -l fotos.zip', 'Lista o conteúdo sem abrir'], ['unzip fotos.zip -d destino', 'Extrai na pasta destino']]
+
+[[comando]]
+nome = "wget"
+busca = "baixar download arquivo internet"
+nivel = "intermediario"
+significa = "web get"
+faz = "Baixa arquivos da internet."
+analogia = "É um entregador persistente: se a ligação cair, ele continua de onde parou."
+exemplos = [['wget https://exemplo.org/arquivo.iso', 'Baixa para a pasta atual'], ['wget -c https://exemplo.org/arquivo.iso', 'Continua um download interrompido']]
+
+[[comando]]
+nome = "ping"
+busca = "testar internet conexão rede caiu"
+nivel = "intermediario"
+significa = "som do sonar"
+faz = "Testa se outro computador responde pela rede."
+analogia = "É gritar “tem alguém aí?” e medir quanto demora a resposta."
+exemplos = [['ping -c 4 debian.org', 'Pergunta quatro vezes']]
+cuidado = "Falta de resposta nem sempre é defeito: alguns servidores ignoram o ping de propósito."
+
+[[comando]]
+nome = "scp"
+busca = "copiar enviar arquivo outro computador servidor"
+nivel = "intermediario"
+significa = "secure copy"
+faz = "Copia arquivos entre computadores, usando a conexão do SSH."
+analogia = "É mandar a encomenda pelo mesmo túnel particular do ssh."
+exemplos = [['scp foto.jpg ana@192.168.0.10:/home/ana/', 'Envia'], ['scp ana@192.168.0.10:notas.txt .', 'Traz para a pasta atual']]
+
+[[comando]]
+nome = "free"
+busca = "memória ram livre uso"
+nivel = "intermediario"
+significa = "livre"
+faz = "Mostra o uso da memória RAM."
+analogia = "É ver quanto da bancada ainda está livre."
+exemplos = [['free -h', 'Olhe a coluna “disponível”: é o que os programas ainda podem usar']]
+
+[[comando]]
+nome = "htop"
+busca = "monitor tarefas lento memória cpu gerenciador"
+nivel = "intermediario"
+significa = "top com mais recursos"
+faz = "Mostra os processos em um painel colorido, com setas e atalhos."
+analogia = "É o painel do carro do ano: a mesma informação do top, mais fácil de ler."
+exemplos = [['sudo apt install htop', 'Instala'], ['htop', 'Abre. F9 encerra um processo e q sai']]
+
+[[comando]]
+nome = "uptime"
+busca = "tempo ligado carga"
+nivel = "intermediario"
+significa = "tempo no ar"
+faz = "Mostra há quanto tempo o computador está ligado e quanto está trabalhando."
+analogia = "É perguntar ao plantonista há quantas horas ele não dorme."
+exemplos = [['uptime', 'Os três números finais são a carga em 1, 5 e 15 minutos']]
+
+[[comando]]
+nome = "jobs, bg e fg"
+busca = "segundo plano pausar continuar ctrl+z"
+nivel = "intermediario"
+significa = "tarefas, fundo e frente"
+faz = "Controlam o que roda em segundo plano neste terminal."
+analogia = "É deixar uma panela no fogo baixo enquanto você corta a salada."
+exemplos = [['sleep 60 &', 'O & deixa rodando em segundo plano. Aqui, uma espera de 60 segundos'], ['jobs', 'Lista o que está no fundo'], ['fg', 'Traz de volta para a frente'], ['bg', 'Continua no fundo o que você pausou com Ctrl+Z']]
+
+[[comando]]
+nome = "pkill"
+busca = "fechar programa travado nome encerrar"
+nivel = "intermediario"
+significa = "process kill"
+faz = "Encerra programas pelo nome."
+analogia = "É chamar pelo nome, em vez de procurar o número do crachá."
+exemplos = [['pgrep -l firefox', 'Confere quais seriam encerrados'], ['pkill firefox', 'Pede que fechem']]
+cuidado = "Ele alcança todos os processos cujo nome combina. Confira antes com pgrep."
+
+[[comando]]
+nome = "alias"
+busca = "atalho apelido comando abreviar"
+nivel = "intermediario"
+significa = "apelido"
+faz = "Cria um apelido para um comando longo."
+analogia = "É salvar um contato como “Mãe” em vez de decorar o número."
+exemplos = [["alias ll='ls -lah'", 'Daqui em diante, ll faz tudo isso'], ['alias', 'Lista os apelidos']]
+cuidado = "O apelido some ao fechar o terminal. Para manter, escreva a linha no arquivo ~/.bashrc."
+
+[[comando]]
+nome = "export"
+busca = "variável ambiente path"
+nivel = "intermediario"
+significa = "exportar"
+faz = "Cria uma variável que os programas abertos neste terminal conseguem ler."
+analogia = "É colar um recado no mural: quem chegar depois vai ler."
+exemplos = [['export EDITOR=nano', 'Escolhe o editor padrão'], ['echo "$PATH"', 'As pastas em que o shell procura comandos'], ['env', 'Mostra todo o mural']]
+
+[[comando]]
+nome = "id"
+busca = "usuário grupo groups quem"
+nivel = "intermediario"
+significa = "identidade"
+faz = "Mostra o seu número de usuário e os seus grupos."
+analogia = "É a carteirinha com todos os clubes de que você é sócio."
+exemplos = [['id', 'Os seus dados'], ['id ana', 'Os dados da ana']]
+
+[[comando]]
+nome = "adduser"
+busca = "criar novo usuário conta"
+nivel = "intermediario"
+significa = "add user"
+faz = "Cria um usuário, com pasta pessoal e senha."
+analogia = "É cadastrar um morador e entregar a chave do quarto dele."
+exemplos = [['sudo adduser ana', 'Cria a conta e faz as perguntas'], ['sudo deluser ana', 'Remove a conta e mantém a pasta pessoal']]
+
+[[comando]]
+nome = "usermod"
+busca = "adicionar usuário grupo alterar conta"
+nivel = "intermediario"
+significa = "user modify"
+faz = "Altera uma conta que já existe."
+analogia = "É atualizar a ficha do morador na portaria."
+exemplos = [['sudo usermod -aG sudo ana', 'Inclui a ana no grupo que pode usar sudo. Vale no próximo login']]
+cuidado = "Não esqueça o -a, de acrescentar. Só com -G, a pessoa sai de todos os outros grupos."
+
+[[comando]]
+nome = "su"
+busca = "trocar mudar usuário root"
+nivel = "intermediario"
+significa = "substitute user"
+faz = "Troca de usuário no terminal."
+analogia = "É vestir o crachá de outra pessoa, sabendo a senha dela."
+exemplos = [['su - ana', 'Passa a ser a ana. exit volta'], ['sudo -i', 'Vira root usando a sua própria senha']]
+
+[[comando]]
+nome = "stat"
+busca = "detalhes data tamanho permissão arquivo"
+nivel = "intermediario"
+significa = "status"
+faz = "Mostra a ficha completa de um arquivo."
+analogia = "É a certidão de nascimento, com datas e dono."
+exemplos = [['stat lista.txt', 'Tamanho, permissões e datas']]
+
+[[comando]]
+nome = "dpkg"
+busca = "instalar deb pacote listar"
+nivel = "intermediario"
+significa = "Debian package"
+faz = "Consulta os pacotes instalados no Debian e derivados."
+analogia = "O apt é a loja. O dpkg é o estoquista, que sabe o que já está na prateleira."
+exemplos = [['dpkg -l', 'Lista tudo o que está instalado'], ['dpkg -S /bin/ls', 'De qual pacote veio este arquivo'], ['sudo apt install ./programa.deb', 'Para instalar um .deb baixado, prefira o apt: ele busca o que faltar']]
+
+[[comando]]
+nome = "flatpak"
+busca = "instalar programa aplicativo flathub"
+nivel = "intermediario"
+significa = "pacote plano, como o de móvel desmontado"
+faz = "Instala aplicativos que funcionam em qualquer distribuição."
+analogia = "É um trailer: leva a própria cozinha e estaciona em qualquer cidade."
+exemplos = [['sudo apt install flatpak', 'Instala o Flatpak'], ['flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo', 'Liga a loja Flathub'], ['flatpak install flathub org.videolan.VLC', 'Instala o VLC'], ['flatpak update', 'Atualiza os aplicativos']]
+
+[[comando]]
+nome = "lscpu, lsusb e lspci"
+busca = "hardware peças processador usb placa listar"
+nivel = "intermediario"
+significa = "listar CPU, USB e PCI"
+faz = "Listam as peças do computador."
+analogia = "É abrir o capô e ler as etiquetas, sem sujar a mão."
+exemplos = [['lscpu', 'O processador'], ['lsusb', 'O que está nas portas USB'], ['lspci', 'Placas internas, como vídeo e rede']]
+
+[[comando]]
+nome = "timedatectl"
+busca = "fuso horário relógio hora errada"
+nivel = "intermediario"
+significa = "time and date control"
+faz = "Ajusta o relógio e o fuso horário."
+analogia = "É acertar o relógio ao chegar de viagem."
+exemplos = [['timedatectl', 'Mostra a situação'], ['sudo timedatectl set-timezone America/Sao_Paulo', 'Usa o horário de Brasília']]
+
+[[comando]]
+nome = "hostnamectl"
+busca = "nome computador máquina mudar"
+nivel = "intermediario"
+significa = "hostname control"
+faz = "Mostra ou muda o nome do computador."
+analogia = "É trocar a placa na frente da casa."
+exemplos = [['hostnamectl', 'Nome, sistema e kernel'], ['sudo hostnamectl set-hostname estacao', 'Muda o nome']]
+
 # -------------------------------------------------------------- AVANÇADO
 
 [[comando]]
@@ -467,6 +806,200 @@ faz = "Repete uma ação para cada item de uma lista."
 analogia = "É um carimbo passando folha por folha da pilha."
 exemplos = [['for f in *.txt; do echo "Arquivo: $f"; done', 'Mostra o nome de cada .txt']]
 
+[[comando]]
+nome = "vim"
+busca = "editar editor texto vi sair"
+nivel = "avancado"
+significa = "vi improved"
+faz = "Edita textos só com o teclado, com muitos atalhos."
+analogia = "É um carro de câmbio manual: estranho no começo, rápido depois do treino."
+exemplos = [['sudo apt install vim', 'Instala a versão completa'], ['vim notas.txt', 'Aperte i para escrever e Esc para parar. :wq salva e sai, :q! sai sem salvar'], ['vimtutor', 'Aula prática de meia hora']]
+
+[[comando]]
+nome = "bash"
+busca = "script executar automatizar programa sh"
+nivel = "avancado"
+significa = "Bourne-again shell"
+faz = "Executa um arquivo com uma lista de comandos, o script."
+analogia = "É uma receita: você escreve os passos uma vez e repete quando quiser."
+exemplos = [['bash backup.sh', 'Executa o script'], ['bash -n backup.sh', 'Só confere a escrita, sem executar'], ['bash -x backup.sh', 'Mostra cada passo, para achar o erro']]
+
+[[comando]]
+nome = "if"
+busca = "se condição script testar"
+nivel = "avancado"
+significa = "se"
+faz = "Executa algo só quando uma condição é verdadeira."
+analogia = "Se estiver chovendo, leve o guarda-chuva. Senão, deixe em casa."
+exemplos = [['if [ -f lista.txt ]; then echo "existe"; else echo "não existe"; fi', 'O -f pergunta: este arquivo existe?']]
+
+[[comando]]
+nome = "while"
+busca = "enquanto repetir laço script ler linhas"
+nivel = "avancado"
+significa = "enquanto"
+faz = "Repete enquanto a condição for verdadeira."
+analogia = "Enquanto houver louça na pia, lave mais um prato."
+exemplos = [['while read -r nome; do echo "Olá, $nome"; done < nomes.txt', 'Lê o arquivo linha por linha']]
+cuidado = "Se a condição nunca mudar, ele não para. Ctrl+C interrompe."
+
+[[comando]]
+nome = "git"
+busca = "versão código github commit push"
+nivel = "avancado"
+significa = "nome dado por Linus Torvalds"
+faz = "Guarda o histórico de um projeto e permite trabalhar em grupo."
+analogia = "São pontos de salvamento de um jogo: se algo der errado, você volta."
+exemplos = [['git status', 'O que mudou desde o último ponto'], ['git add -A', 'Escolhe o que vai entrar na foto'], ['git commit -m "Corrige o texto"', 'Tira a foto, com legenda'], ['git log --oneline', 'Mostra o álbum'], ['git push', 'Envia para o servidor, como o GitHub']]
+
+[[comando]]
+nome = "watch"
+busca = "repetir acompanhar ao vivo intervalo"
+nivel = "avancado"
+significa = "observar"
+faz = "Repete um comando de tempos em tempos e mostra o resultado."
+analogia = "É abrir o forno a cada dois minutos para ver o bolo."
+exemplos = [['watch -n 5 df -h', 'Atualiza a cada 5 segundos. Ctrl+C sai']]
+
+[[comando]]
+nome = "nohup"
+busca = "continuar rodando depois fechar terminal"
+nivel = "avancado"
+significa = "no hang up"
+faz = "Mantém um comando rodando depois que você fecha o terminal."
+analogia = "É dizer: pode desligar o telefone, eu continuo o serviço."
+exemplos = [['nohup ./backup.sh > backup.log 2>&1 &', 'Roda no fundo e grava as mensagens']]
+
+[[comando]]
+nome = "nice e renice"
+busca = "prioridade processo lento"
+nivel = "avancado"
+significa = "gentil"
+faz = "Mudam a prioridade de um programa."
+analogia = "É deixar os outros passarem na frente na fila: quanto maior o número, mais gentil."
+exemplos = [['nice -n 10 tar -czf backup.tar.gz fotos/', 'Compacta sem travar o resto'], ['renice -n 5 -p 1234', 'Muda a de um processo já aberto']]
+
+[[comando]]
+nome = "lsof"
+busca = "arquivo aberto em uso ocupado porta"
+nivel = "avancado"
+significa = "list open files"
+faz = "Mostra qual programa está usando um arquivo ou uma porta."
+analogia = "É descobrir quem está com o livro que sumiu da estante."
+exemplos = [['sudo lsof /mnt', 'Quem impede o pendrive de ser desmontado'], ['sudo lsof -i :80', 'Quem usa a porta 80']]
+
+[[comando]]
+nome = "nmcli"
+busca = "wifi conectar rede sem fio"
+nivel = "avancado"
+significa = "NetworkManager command line"
+faz = "Gerencia Wi-Fi e conexões pelo terminal."
+analogia = "É o ícone de rede do canto da tela, por escrito."
+exemplos = [['nmcli device wifi list', 'Redes ao alcance'], ['nmcli --ask device wifi connect MinhaRede', 'Conecta e pede a senha, sem deixá-la no histórico']]
+
+[[comando]]
+nome = "dig"
+busca = "dns domínio endereço site"
+nivel = "avancado"
+significa = "domain information groper"
+faz = "Descobre qual número de rede está por trás de um nome de site."
+analogia = "É consultar a lista telefônica da internet."
+exemplos = [['sudo apt install bind9-dnsutils', 'Instala'], ['dig +short debian.org', 'Só os endereços']]
+
+[[comando]]
+nome = "mtr"
+busca = "caminho rota rede traceroute lenta"
+nivel = "avancado"
+significa = "my traceroute"
+faz = "Mostra cada parada entre você e um site, e onde há demora."
+analogia = "É rastrear a encomenda cidade por cidade."
+exemplos = [['sudo apt install mtr-tiny', 'Instala'], ['mtr debian.org', 'Abre o rastreio. q sai']]
+
+[[comando]]
+nome = "fdisk"
+busca = "partição disco dividir particionar"
+nivel = "avancado"
+significa = "fixed disk"
+faz = "Mostra e altera as partições de um disco."
+analogia = "É a planta da casa e, ao mesmo tempo, a marreta que muda as paredes."
+exemplos = [['sudo fdisk -l', 'Só mostra, sem mudar nada'], ['sudo fdisk /dev/sdb', 'Abre para alterar. w grava e q sai sem gravar']]
+cuidado = "Gravar no disco errado pode custar todos os seus arquivos. Confira o nome com lsblk e treine em uma máquina virtual."
+
+[[comando]]
+nome = "mkfs"
+busca = "formatar pendrive disco"
+nivel = "avancado"
+significa = "make filesystem"
+faz = "Formata uma partição."
+analogia = "É esvaziar o galpão e pintar vagas novas no chão."
+exemplos = [['sudo mkfs.ext4 /dev/sdb1', 'Formata no padrão do Linux']]
+cuidado = "Apaga o que havia na partição, sem perguntar duas vezes. Confira o nome com lsblk."
+
+[[comando]]
+nome = "fsck"
+busca = "reparar corrigir disco erro verificar"
+nivel = "avancado"
+significa = "filesystem check"
+faz = "Verifica e conserta a organização dos arquivos em uma partição."
+analogia = "É o bibliotecário conferindo se cada livro está onde o catálogo diz."
+exemplos = [['sudo fsck -n /dev/sdb1', 'Só verifica'], ['sudo fsck /dev/sdb1', 'Verifica e propõe consertos']]
+cuidado = "A partição precisa estar desmontada. Consertar uma em uso pode danificá-la."
+
+[[comando]]
+nome = "dd"
+busca = "gravar iso pendrive clonar copiar disco"
+nivel = "avancado"
+significa = "data definition"
+faz = "Copia dados brutos, byte por byte, como gravar uma ISO em um pendrive."
+analogia = "É uma copiadora que reproduz até as manchas do papel, por cima do que houver."
+exemplos = [['sudo dd if=debian.iso of=/dev/sdX bs=4M status=progress conv=fsync', 'Grava a ISO. Troque sdX pelo seu pendrive']]
+cuidado = "Ele obedece sem perguntar: um of= errado apaga o disco inteiro. Confira com lsblk antes e depois de digitar."
+
+[[comando]]
+nome = "blkid"
+busca = "uuid identificador partição fstab"
+nivel = "avancado"
+significa = "block ID"
+faz = "Mostra o identificador único de cada partição."
+analogia = "É o número do chassi: não muda, mesmo que a vaga mude."
+exemplos = [['sudo blkid', 'Os UUID, usados no arquivo /etc/fstab']]
+
+[[comando]]
+nome = "lsmod e modprobe"
+busca = "driver módulo kernel carregar"
+nivel = "avancado"
+significa = "listar e testar módulos"
+faz = "Mostram e carregam módulos do kernel, como drivers."
+analogia = "É ver quais intérpretes estão de plantão, e chamar mais um."
+exemplos = [['lsmod', 'Os módulos em uso'], ['modinfo e1000', 'O que é este módulo. O e1000 é uma placa de rede'], ['sudo modprobe e1000', 'Carrega o módulo']]
+
+[[comando]]
+nome = "sysctl"
+busca = "ajuste parâmetro kernel configuração"
+nivel = "avancado"
+significa = "system control"
+faz = "Lê e muda ajustes do kernel com o sistema ligado."
+analogia = "É girar os botões do motor sem parar o carro."
+exemplos = [['sysctl vm.swappiness', 'Quanto o sistema recorre ao disco como memória'], ['sudo sysctl -w vm.swappiness=10', 'Muda até reiniciar']]
+
+[[comando]]
+nome = "systemd-analyze"
+busca = "inicialização lenta demora ligar boot"
+nivel = "avancado"
+significa = "análise do systemd"
+faz = "Mostra o que demora quando o computador liga."
+analogia = "É cronometrar cada etapa da sua manhã."
+exemplos = [['systemd-analyze', 'O tempo total'], ['systemd-analyze blame', 'Do serviço mais lento ao mais rápido']]
+
+[[comando]]
+nome = "podman"
+busca = "contêiner container docker"
+nivel = "avancado"
+significa = "pod manager"
+faz = "Cria e roda contêineres. Os comandos são quase iguais aos do Docker."
+analogia = "É esquentar uma marmita completa sem sujar a sua cozinha."
+exemplos = [['sudo apt install podman', 'Instala'], ['podman run --rm -it docker.io/library/debian bash', 'Abre um Debian descartável. exit sai e apaga'], ['podman ps -a', 'Lista os contêineres']]
+
 # ------------------------------------------------------------- SEGURANÇA
 
 [[comando]]
@@ -584,3 +1117,145 @@ faz = "Examina o seu sistema e sugere melhorias."
 analogia = "É um check-up médico: aponta o que cuidar, mas não opera ninguém."
 exemplos = [['sudo apt install lynis', 'Instala'], ['sudo lynis audit system', 'Faz o exame e mostra as sugestões']]
 cuidado = "Examine só computadores seus ou que você tem autorização para testar."
+
+[[comando]]
+nome = "w e who"
+busca = "quem está conectado logado usuários"
+nivel = "seguranca"
+significa = "who"
+faz = "Mostram quem está conectado agora."
+analogia = "É olhar quem está na sala neste momento."
+exemplos = [['w', 'Quem está e o que está fazendo'], ['who', 'Só a lista']]
+
+[[comando]]
+nome = "chage"
+busca = "senha validade expirar conta"
+nivel = "seguranca"
+significa = "change age"
+faz = "Controla a validade das senhas."
+analogia = "É o prazo de validade do crachá."
+exemplos = [['sudo chage -l ana', 'Mostra os prazos'], ['sudo chage -d 0 ana', 'Obriga a trocar a senha no próximo login']]
+
+[[comando]]
+nome = "passwd -l"
+busca = "bloquear travar conta usuário senha"
+nivel = "seguranca"
+significa = "lock"
+faz = "Bloqueia a senha de uma conta sem apagar nada."
+analogia = "É suspender o crachá de quem saiu de férias."
+exemplos = [['sudo passwd -l ana', 'Bloqueia'], ['sudo passwd -u ana', 'Desbloqueia']]
+cuidado = "Quem usa chave SSH ainda consegue entrar. Para fechar tudo: sudo usermod --expiredate 1 ana."
+
+[[comando]]
+nome = "getfacl e setfacl"
+busca = "permissão acl acesso pessoa específica"
+nivel = "seguranca"
+significa = "file access control list"
+faz = "Dão permissão a uma pessoa específica, além de dono e grupo."
+analogia = "É pôr um nome a mais na lista da festa, sem abrir a porta para a rua."
+exemplos = [['sudo apt install acl', 'Instala, se faltar'], ['setfacl -m u:ana:r relatorio.txt', 'A ana pode ler'], ['getfacl relatorio.txt', 'Mostra a lista']]
+
+[[comando]]
+nome = "chattr"
+busca = "proteger arquivo imutável impedir apagar"
+nivel = "seguranca"
+significa = "change attribute"
+faz = "Trava um arquivo contra alterações."
+analogia = "É colocar o documento atrás de um vidro: nem o dono altera sem abrir antes."
+exemplos = [['sudo chattr +i importante.txt', 'Trava'], ['lsattr importante.txt', 'Confere'], ['sudo chattr -i importante.txt', 'Destrava']]
+
+[[comando]]
+nome = "sshd -t"
+busca = "configurar servidor ssh proteger root"
+nivel = "seguranca"
+significa = "test"
+faz = "Confere a configuração do servidor SSH antes de aplicar."
+analogia = "É testar a chave nova com a porta ainda aberta."
+exemplos = [['sudo nano /etc/ssh/sshd_config', 'Use PermitRootLogin no para impedir a entrada direta do root'], ['sudo sshd -t', 'Sem mensagem, está certo'], ['sudo systemctl reload ssh', 'Aplica']]
+cuidado = "Mantenha a sessão atual aberta e teste a entrada em outra janela. Se algo falhar, você ainda está dentro."
+
+[[comando]]
+nome = "openssl"
+busca = "certificado https validade senha aleatória"
+nivel = "seguranca"
+significa = "open secure sockets layer"
+faz = "Trabalha com certificados e criptografia."
+analogia = "É o cartório digital: gera, lê e confere documentos."
+exemplos = [['openssl rand -base64 24', 'Gera uma senha aleatória'], ['openssl x509 -in site.crt -noout -dates', 'Mostra a validade de um certificado']]
+
+[[comando]]
+nome = "cryptsetup"
+busca = "criptografar disco pendrive luks"
+nivel = "seguranca"
+significa = "crypt setup"
+faz = "Gerencia discos criptografados com LUKS."
+analogia = "É transformar a gaveta em cofre: sem a senha, só há rabiscos."
+exemplos = [['sudo cryptsetup luksDump /dev/sdb1', 'Mostra os dados do cofre'], ['sudo cryptsetup open /dev/sdb1 cofre', 'Abre, pedindo a senha'], ['sudo cryptsetup close cofre', 'Fecha']]
+cuidado = "Criar um cofre com luksFormat apaga a partição. E, sem a senha, não há recuperação."
+
+[[comando]]
+nome = "nft"
+busca = "firewall regras nftables iptables"
+nivel = "seguranca"
+significa = "nftables"
+faz = "Mostra e edita as regras do firewall do kernel."
+analogia = "O ufw é o porteiro simpático. O nft é o regulamento completo que ele segue."
+exemplos = [['sudo nft list ruleset', 'Mostra todas as regras']]
+cuidado = "Para o dia a dia, prefira o ufw. Regras erradas em um servidor remoto deixam você do lado de fora."
+
+[[comando]]
+nome = "nmap"
+busca = "portas abertas varredura escanear rede"
+nivel = "seguranca"
+significa = "network mapper"
+faz = "Descobre quais portas um computador deixa abertas."
+analogia = "É dar a volta na sua casa conferindo portas e janelas."
+exemplos = [['sudo apt install nmap', 'Instala'], ['nmap localhost', 'Examina o seu próprio computador']]
+cuidado = "Use só em máquinas suas ou com autorização por escrito. Examinar a rede dos outros pode ser crime."
+
+[[comando]]
+nome = "tcpdump"
+busca = "capturar tráfego pacotes rede analisar"
+nivel = "seguranca"
+significa = "TCP dump"
+faz = "Mostra os dados que passam pela sua placa de rede."
+analogia = "É observar os envelopes que passam pela esteira do correio."
+exemplos = [['sudo apt install tcpdump', 'Instala'], ['sudo tcpdump -i any -c 10 port 53', 'Dez pacotes de consultas de nomes de sites']]
+cuidado = "Capture só na sua rede ou com autorização: pode haver dados de outras pessoas."
+
+[[comando]]
+nome = "clamscan"
+busca = "antivírus vírus malware"
+nivel = "seguranca"
+significa = "ClamAV scan"
+faz = "Procura vírus conhecidos em arquivos."
+analogia = "É o detector de metais da entrada. Ajuda bastante quem troca arquivos com Windows."
+exemplos = [['sudo apt install clamav', 'Instala'], ['clamscan -r --infected ~/Downloads', 'Examina a pasta e mostra só o que achar']]
+
+[[comando]]
+nome = "debsums"
+busca = "integridade arquivos alterados pacotes verificar"
+nivel = "seguranca"
+significa = "Debian sums"
+faz = "Confere se os arquivos instalados continuam iguais aos originais."
+analogia = "É comparar os móveis da casa com as fotos do dia da mudança."
+exemplos = [['sudo apt install debsums', 'Instala'], ['sudo debsums -s', 'Mostra só o que está diferente']]
+
+[[comando]]
+nome = "auditctl"
+busca = "auditoria vigiar monitorar arquivo registro"
+nivel = "seguranca"
+significa = "audit control"
+faz = "Registra quem mexeu em arquivos importantes."
+analogia = "É instalar uma câmera apontada para o cofre."
+exemplos = [['sudo apt install auditd', 'Instala'], ['sudo auditctl -w /etc/passwd -p wa -k contas', 'Vigia alterações nas contas'], ['sudo ausearch -k contas', 'Mostra o que a câmera gravou']]
+
+[[comando]]
+nome = "shred"
+busca = "apagar definitivo destruir arquivo irrecuperável"
+nivel = "seguranca"
+significa = "triturar"
+faz = "Sobrescreve um arquivo antes de apagar, para dificultar a recuperação."
+analogia = "É picar a carta em vez de só amassar."
+exemplos = [['shred -u segredo.txt', 'Sobrescreve e apaga']]
+cuidado = "Não há volta. Em SSD e pendrive ele pode deixar cópias para trás: nesses casos, o caminho seguro é criptografar o disco desde o início."

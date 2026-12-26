@@ -5,6 +5,12 @@
 
 [[atualizacao]]
 data = 2026-12-26
+titulo = "Mais 73 comandos"
+texto = "A lista passou de 63 para 136 comandos. Entraram temas como curingas, usuários e grupos, hardware, discos, scripts, Git, contêineres e firewall."
+paginas = ["comandos", "comandos/basico", "comandos/intermediario", "comandos/avancado", "comandos/seguranca"]
+
+[[atualizacao]]
+data = 2026-12-26
 titulo = "Lançamento do Terminal Estelar"
 texto = "Primeira versão no ar: terminal com missões, máquina em 3D, comandos em quatro níveis, história, distribuições, glossário e links da comunidade."
 paginas = ["maquina", "comandos", "comandos/basico", "comandos/intermediario", "comandos/avancado", "comandos/seguranca", "historia", "distros", "glossario", "links"]
