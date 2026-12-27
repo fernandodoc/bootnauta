@@ -4,6 +4,12 @@
 # comandos/avancado, comandos/seguranca, historia, distros, glossario, links
 
 [[atualizacao]]
+data = 2026-12-27
+titulo = "O site agora se chama Bootnauta"
+texto = "O Terminal Estelar mudou de nome. Boot é o momento em que o computador liga, e nauta é quem navega: bootnauta é quem embarca nessa viagem. O conteúdo continua o mesmo."
+paginas = []
+
+[[atualizacao]]
 data = 2026-12-26
 titulo = "Mais 73 comandos"
 texto = "A lista passou de 63 para 136 comandos. Entraram temas como curingas, usuários e grupos, hardware, discos, scripts, Git, contêineres e firewall."

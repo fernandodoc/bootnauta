@@ -84,6 +84,8 @@ progress::-moz-progress-bar { background: var(--hidrogenio) }
 .saida .pasta { color: var(--oxigenio) }
 .entrada { display: flex; align-items: center; gap: .6rem; padding: .5rem .5rem .5rem 1rem; border-top: 1px solid var(--borda) }
 .entrada label { color: var(--oxigenio); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55% }
+.entrada label b { font-weight: inherit }
+@media (max-width: 44rem) { .entrada label span { display: none } }
 .entrada input { flex: 1; min-width: 0; background: none; border: 0; padding: .5rem 0; caret-color: var(--hidrogenio); font-size: 1rem }
 .entrada input:focus { outline: 0 }
 .entrada:focus-within { box-shadow: inset 0 0 0 2px var(--hidrogenio) }

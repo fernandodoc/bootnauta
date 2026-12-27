@@ -2,7 +2,7 @@
 (() => {
   const { pastas, manual } = JSON.parse(document.getElementById('dados-terminal').textContent);
   const $ = id => document.getElementById(id);
-  const saida = $('saida'), linha = $('linha'), prompt = $('prompt');
+  const saida = $('saida'), linha = $('linha'), pasta = $('pasta');
   const CASA = '/home/visitante';
   const dir = (c = {}, url) => ({ c, url }), arq = x => ({ x });
   const casa = dir({ 'leia-me.txt': arq('Terminais parecem difíceis porque ninguém mostra o mapa.\nAqui, cada pasta é uma parte do site. Entre com cd e abra com: abrir') });
@@ -10,7 +10,7 @@
     casa.c[nome] = dir({ 'sobre.txt': arq(p.d) }, nome + '/');
     for (const f of p.filhos || []) casa.c[nome].c[f] = dir({}, `${nome}/${f}/`);
   }
-  const raiz = dir({ home: dir({ visitante: casa }), etc: dir({ hostname: arq('estelar') }), tmp: dir() });
+  const raiz = dir({ home: dir({ visitante: casa }), etc: dir({ hostname: arq('bootnauta') }), tmp: dir() });
   let aqui = CASA, anterior = CASA;
   const passado = []; let cursor = 0;
 
@@ -41,9 +41,9 @@
     ajuda: () => 'Para se mover: pwd, ls, cd\nPara ler: cat, man, history\nPara criar: mkdir, touch, echo, cp, mv, rm\nOutros: whoami, date, uname, clear\nPara visitar a página da pasta em que você está: abrir\n\nSeta para cima repete o último comando. Tab completa nomes.',
     pwd: () => aqui,
     whoami: () => 'visitante',
-    hostname: () => 'estelar',
+    hostname: () => 'bootnauta',
     date: () => new Date().toLocaleString('pt-BR'),
-    uname: a => (a.includes('-a') ? 'Linux estelar (simulado no seu navegador) GNU/Linux' : 'Linux'),
+    uname: a => (a.includes('-a') ? 'Linux bootnauta (simulado no seu navegador) GNU/Linux' : 'Linux'),
     clear: () => { saida.replaceChildren(); },
     history: () => passado.map((c, i) => `${String(i + 1).padStart(4)}  ${c}`).join('\n'),
     echo: a => a.join(' '),
@@ -207,7 +207,7 @@
     if (!t) return;
     passado.push(t); cursor = passado.length;
     try { executar(t); } catch (e) { escrever(e.message, 'falha'); }
-    prompt.textContent = `visitante@estelar:${curto(aqui)}$`;
+    pasta.textContent = `${curto(aqui)}$`;
   });
   linha.addEventListener('keydown', ev => {
     if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {

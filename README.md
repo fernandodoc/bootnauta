@@ -1,4 +1,4 @@
-# Terminal Estelar
+# Bootnauta
 
 Site para aprender Linux com comparações simples. Você edita textos em `conteudo/`, e o Python monta as páginas em `publico/`.
 
@@ -72,7 +72,7 @@ python gerar.py
 
 ## Publicar
 
-Cada envio (push) para a branch `main` gera, confere e publica o site sozinho no GitHub Pages: https://fernandodoc.github.io/terminal-estelar/
+Cada envio (push) para a branch `main` gera, confere e publica o site sozinho no GitHub Pages: https://fernandodoc.github.io/bootnauta/
 
 O roteiro está em `.github/workflows/publicar.yml`. Se algo falhar, a aba **Actions** do repositório mostra o motivo, e o site antigo continua no ar.
 

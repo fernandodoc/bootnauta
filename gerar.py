@@ -1,4 +1,4 @@
-"""Gera o site Terminal Estelar na pasta publico/.
+"""Gera o site Bootnauta na pasta publico/.
 
     python gerar.py            gera o site
     python gerar.py --servir   gera e abre em http://localhost:8000
@@ -237,7 +237,7 @@ class Site:
 <div class="console" id="console">
 <div class="missao" aria-live="polite"><p id="missao-texto">Missão 1 de 7: descubra em que pasta você está. Digite <code>pwd</code>.</p><progress id="missao-barra" max="7" value="0" aria-label="Missões concluídas"></progress></div>
 <div class="saida" id="saida" role="log" aria-label="Saída do terminal" tabindex="0"><p>Bem-vindo a bordo. Digite <b>ajuda</b> para ver o que este terminal entende.</p></div>
-<form class="entrada" id="entrada"><label for="linha" id="prompt">visitante@estelar:~$</label><input id="linha" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">Enter</button></form>
+<form class="entrada" id="entrada"><label for="linha" id="prompt"><span>visitante@bootnauta:</span><b id="pasta">~$</b></label><input id="linha" type="text" aria-label="Linha de comando" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">Enter</button></form>
 <div class="teclas" id="teclas" aria-label="Atalhos"></div>
 </div>
 </section>
@@ -263,7 +263,7 @@ class Site:
         for a in itens:
             pag = ", ".join(f'<a href="{fundo}{p}/">{nomes[p]}</a>' for p in a["paginas"])
             saida += (f'<li>{tempo(a["data"])}<div><h3>{escape(a["titulo"])}</h3><p>{rico(a["texto"])}</p>'
-                      f'<p class="onde">Páginas: {pag}</p></div></li>')
+                      + (f'<p class="onde">Páginas: {pag}</p>' if pag else "") + "</div></li>")
         return f'<ol class="diario">{saida}</ol>'
 
     def pag_maquina(self):
@@ -418,7 +418,7 @@ class Site:
                 vias.append(f'por <a href="{escape(self.cfg["contato"])}">mensagem</a>')
             convite = f'<section class="faixa"><h2>Quer ajudar?</h2><p>Mande correções, comparações melhores e links novos {" ou ".join(vias)}.</p></section>'
         feed = '<p><a href="../feed.xml">Acompanhe por RSS</a></p>' if self.url else ""
-        self.pagina("atualizacoes", "Atualizações do site", "O que mudou no Terminal Estelar, com data e páginas afetadas.",
+        self.pagina("atualizacoes", "Atualizações do site", "O que mudou no Bootnauta, com data e páginas afetadas.",
                     self.lista_diario(self.diario, "../") + feed + convite, h1="Diário de bordo",
                     abre="Tudo o que mudou no site, do mais novo para o mais antigo.")
 
