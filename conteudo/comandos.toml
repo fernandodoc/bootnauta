@@ -255,6 +255,15 @@ faz = "Encerra o terminal ou a sessão atual."
 analogia = "É sair da sala e fechar a porta."
 exemplos = [['exit', 'Sai. O atalho Ctrl+D faz o mesmo']]
 
+[[comando]]
+nome = "whatis e apropos"
+busca = "o que é descobrir procurar comando ajuda manual"
+nivel = "basico"
+significa = "o que é; a respeito de"
+faz = "O whatis resume um comando em uma linha. O apropos procura comandos por assunto."
+analogia = "O whatis é a legenda da foto. O apropos é o índice no fim do livro."
+exemplos = [['whatis ls', 'Uma linha dizendo para que serve'], ['apropos password', 'Comandos ligados a senhas. Em geral, a busca funciona melhor em inglês']]
+
 # --------------------------------------------------------- INTERMEDIÁRIO
 
 [[comando]]
@@ -274,7 +283,7 @@ nivel = "intermediario"
 significa = "advanced package tool"
 faz = "Instala, atualiza e remove programas no Debian, no Ubuntu e no Mint."
 analogia = "É a loja de aplicativos do celular, só que por escrito."
-exemplos = [['sudo apt update', 'Atualiza a lista do que existe na loja'], ['sudo apt upgrade', 'Atualiza os programas instalados'], ['sudo apt install vlc', 'Instala o VLC'], ['apt search editor', 'Procura programas']]
+exemplos = [['sudo apt update', 'Atualiza a lista do que existe na loja'], ['sudo apt upgrade', 'Atualiza os programas instalados'], ['sudo apt install vlc', 'Instala o VLC'], ['sudo apt remove vlc', 'Desinstala, mas guarda as configurações'], ['apt search editor', 'Procura programas']]
 
 [[comando]]
 nome = "|"
@@ -670,6 +679,128 @@ faz = "Mostra ou muda o nome do computador."
 analogia = "É trocar a placa na frente da casa."
 exemplos = [['hostnamectl', 'Nome, sistema e kernel'], ['sudo hostnamectl set-hostname estacao', 'Muda o nome']]
 
+[[comando]]
+nome = "apt purge"
+busca = "purge desinstalar remover apagar programa configuração completo limpar"
+nivel = "intermediario"
+significa = "expurgar, limpar por completo"
+faz = "Desinstala um programa e apaga também as configurações dele no sistema."
+analogia = "O `apt remove` é o inquilino que sai e deixa os móveis. O `apt purge` leva tudo e entrega a casa vazia."
+exemplos = [['sudo apt purge cups', 'Remove o cups, que cuida das impressoras, e as configurações dele'], ["apt list '~c'", 'Mostra programas já removidos que deixaram configurações para trás'], ["sudo apt purge '~c'", 'Limpa essas sobras']]
+cuidado = "O purge não é um comando sozinho: ele vem depois do apt. Leia a lista do que será removido antes de confirmar. Os arquivos da sua pasta pessoal ficam."
+
+[[comando]]
+nome = "apt autoremove"
+busca = "limpar dependências sobras espaço desnecessário"
+nivel = "intermediario"
+significa = "remover automaticamente"
+faz = "Remove pacotes que vieram junto com outros e não são mais usados."
+analogia = "É devolver as cadeiras extras depois que a festa acabou."
+exemplos = [['sudo apt autoremove', 'Mostra a lista e pede confirmação'], ['sudo apt autoremove --purge', 'Remove também as configurações']]
+cuidado = "Leia a lista antes de confirmar. Se aparecer algo que você usa, responda n."
+
+[[comando]]
+nome = "apt show"
+busca = "informações detalhes pacote versão tamanho apt-cache"
+nivel = "intermediario"
+significa = "mostrar"
+faz = "Mostra a ficha de um programa antes de você instalar."
+analogia = "É ler o rótulo antes de pôr no carrinho."
+exemplos = [['apt show vlc', 'Descrição, versão e tamanho'], ['apt-cache depends vlc', 'Do que ele precisa para funcionar']]
+
+[[comando]]
+nome = "gzip, bzip2 e xz"
+busca = "comprimir compactar descompactar gz bz2 gunzip zcat"
+nivel = "intermediario"
+significa = "três formatos de compressão"
+faz = "Comprimem um arquivo por vez."
+analogia = "São três marcas de saco a vácuo: o gzip é o mais rápido, e o xz costuma apertar mais. Já o tar é a mala que junta tudo."
+exemplos = [['gzip lista.txt', 'Vira lista.txt.gz'], ['zcat lista.txt.gz', 'Lê sem descomprimir'], ['gunzip lista.txt.gz', 'Volta ao normal'], ['xz -k lista.txt', 'Cria lista.txt.xz e mantém o original']]
+cuidado = "Sem o -k, de keep, o arquivo original é trocado pelo comprimido."
+
+[[comando]]
+nome = "locate"
+busca = "achar procurar encontrar arquivo rápido plocate"
+nivel = "intermediario"
+significa = "localizar"
+faz = "Acha arquivos pelo nome, muito rápido."
+analogia = "O find procura de porta em porta. O locate olha uma lista pronta, que pode estar um pouco desatualizada."
+exemplos = [['sudo apt install plocate', 'Instala'], ['sudo updatedb', 'Atualiza a lista agora'], ['locate relatorio', 'Mostra os caminhos com esse nome']]
+
+[[comando]]
+nome = "pstree"
+busca = "processos árvore pai filho"
+nivel = "intermediario"
+significa = "process tree"
+faz = "Desenha quais programas abriram quais."
+analogia = "É a árvore genealógica dos processos: todos descendem do primeiro, o systemd."
+exemplos = [['sudo apt install psmisc', 'Instala, se faltar'], ['pstree -p', 'Mostra também o número de cada processo']]
+
+[[comando]]
+nome = "unset"
+busca = "apagar remover variável ambiente"
+nivel = "intermediario"
+significa = "desfazer a definição"
+faz = "Apaga uma variável do terminal."
+analogia = "É tirar o recado do mural."
+exemplos = [['unset EDITOR', 'A variável deixa de existir neste terminal']]
+
+[[comando]]
+nome = "useradd"
+busca = "criar usuário conta userdel"
+nivel = "intermediario"
+significa = "user add"
+faz = "Cria um usuário e existe em praticamente toda distribuição."
+analogia = "O adduser é o corretor que cuida da papelada. O useradd é o formulário em branco: só faz o que você escrever."
+exemplos = [['sudo useradd -m -s /bin/bash ana', 'O -m cria a pasta pessoal e o -s escolhe o shell'], ['sudo passwd ana', 'Define a senha'], ['sudo userdel ana', 'Remove a conta e mantém a pasta pessoal']]
+cuidado = "No Debian e no Ubuntu, prefira o adduser no dia a dia. O userdel -r apaga também a pasta pessoal."
+
+[[comando]]
+nome = "groupadd"
+busca = "criar grupo usuários groupdel"
+nivel = "intermediario"
+significa = "group add"
+faz = "Cria um grupo de usuários."
+analogia = "É fundar um clube. Depois, você escolhe os sócios."
+exemplos = [['sudo groupadd fotografia', 'Cria o grupo'], ['sudo usermod -aG fotografia ana', 'Põe a ana no grupo'], ['getent group fotografia', 'Mostra quem participa'], ['sudo groupdel fotografia', 'Remove o grupo']]
+
+[[comando]]
+nome = "chgrp"
+busca = "mudar trocar grupo arquivo dono"
+nivel = "intermediario"
+significa = "change group"
+faz = "Troca o grupo de um arquivo."
+analogia = "É passar a chave do armário de um clube para outro."
+exemplos = [['sudo chgrp fotografia album.zip', 'O arquivo passa para o grupo fotografia'], ['sudo chgrp -R fotografia fotos/', 'A pasta e tudo dentro dela']]
+
+[[comando]]
+nome = "dnf"
+busca = "fedora red hat rocky instalar programa yum"
+nivel = "intermediario"
+significa = "Dandified YUM, sucessor do yum"
+faz = "Instala e remove programas no Fedora, no Red Hat, no Rocky e no AlmaLinux."
+analogia = "É a loja de outra rede: os produtos são parecidos, mas o balcão é outro."
+exemplos = [['sudo dnf install vlc', 'Instala'], ['sudo dnf remove vlc', 'Remove'], ['sudo dnf upgrade', 'Atualiza tudo']]
+cuidado = "No Debian, no Ubuntu e no Mint, use o apt."
+
+[[comando]]
+nome = "rpm"
+busca = "fedora red hat suse pacote consultar"
+nivel = "intermediario"
+significa = "RPM Package Manager"
+faz = "Consulta os pacotes instalados no Fedora, no Red Hat e no openSUSE."
+analogia = "É o estoquista da outra rede: faz lá o que o dpkg faz no Debian."
+exemplos = [['rpm -qa', 'Lista tudo o que está instalado'], ['rpm -qf /usr/bin/ls', 'De qual pacote veio este arquivo'], ['rpm -qi bash', 'A ficha do pacote']]
+
+[[comando]]
+nome = "zypper"
+busca = "opensuse suse instalar programa"
+nivel = "intermediario"
+significa = "nome do gerenciador do openSUSE"
+faz = "Instala e remove programas no openSUSE e no SUSE."
+analogia = "É mais uma rede de lojas. Quem conhece o apt se acha rápido nela."
+exemplos = [['sudo zypper refresh', 'Atualiza a lista da loja'], ['sudo zypper install vlc', 'Instala'], ['sudo zypper remove vlc', 'Remove']]
+
 # -------------------------------------------------------------- AVANÇADO
 
 [[comando]]
@@ -999,6 +1130,44 @@ significa = "pod manager"
 faz = "Cria e roda contêineres. Os comandos são quase iguais aos do Docker."
 analogia = "É esquentar uma marmita completa sem sujar a sua cozinha."
 exemplos = [['sudo apt install podman', 'Instala'], ['podman run --rm -it docker.io/library/debian bash', 'Abre um Debian descartável. exit sai e apaga'], ['podman ps -a', 'Lista os contêineres']]
+
+[[comando]]
+nome = "test e [ ]"
+busca = "testar condição comparar script colchetes"
+nivel = "avancado"
+significa = "testar"
+faz = "Responde se algo é verdadeiro ou falso, sem mostrar nada na tela."
+analogia = "É o fiscal que só acena com a cabeça: sim ou não. O if decide o que fazer com a resposta."
+exemplos = [['test -f lista.txt && echo "existe"', 'O arquivo existe?'], ['[ -d fotos ] && echo "é uma pasta"', 'Os colchetes fazem o mesmo que test'], ['[ 5 -gt 3 ] && echo "5 é maior"', 'O -gt significa maior que']]
+cuidado = "Deixe espaço depois do [ e antes do ]. Sem eles, dá erro."
+
+[[comando]]
+nome = "read"
+busca = "ler perguntar digitar entrada script variável"
+nivel = "avancado"
+significa = "ler"
+faz = "Espera a pessoa digitar algo e guarda a resposta."
+analogia = "É o atendente que pergunta o seu nome e anota no copo."
+exemplos = [['read -r -p "Seu nome: " nome; echo "Olá, $nome"', 'Pergunta, guarda e usa a resposta']]
+
+[[comando]]
+nome = "host"
+busca = "dns domínio endereço ip site descobrir"
+nivel = "avancado"
+significa = "computador na rede"
+faz = "Mostra o número de rede de um site, em uma resposta curta."
+analogia = "O dig entrega a página inteira da lista telefônica. O host só diz o número."
+exemplos = [['sudo apt install bind9-host', 'Instala, se faltar'], ['host debian.org', 'Mostra os endereços']]
+
+[[comando]]
+nome = "resolvectl"
+busca = "dns servidor nomes systemd-resolved"
+nivel = "avancado"
+significa = "resolve control"
+faz = "Mostra quais servidores de nomes o computador consulta."
+analogia = "É descobrir em qual lista telefônica o seu computador procura."
+exemplos = [['resolvectl status', 'Os servidores de cada conexão'], ['resolvectl query debian.org', 'Faz uma consulta de teste']]
+cuidado = "Já vem ativo no Ubuntu e no Fedora. No Debian, normalmente não: ali, veja os servidores com cat /etc/resolv.conf."
 
 # ------------------------------------------------------------- SEGURANÇA
 
