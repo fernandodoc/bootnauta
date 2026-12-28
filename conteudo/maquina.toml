@@ -1,4 +1,4 @@
-# Textos da página da máquina em 3D. A comparação é sempre a mesma: um restaurante.
+# Textos da página da máquina em 3D. A comparação é um restaurante; só em root e usuário é um prédio.
 # Os "id" ligam cada texto à peça do modelo 3D. Mude os textos à vontade, mas não os ids.
 
 # ---- Camadas do sistema, de baixo para cima
@@ -159,3 +159,119 @@ nome = "Arch Linux"
 pacotes = "pacman"
 gnome = "Nenhum: você escolhe e monta"
 ideia = "Você constrói o sistema peça por peça. Não tem versões: atualiza sempre."
+
+# ---- Root e usuário comum: quem tem a chave de quê. A comparação é um prédio.
+[[quem]]
+id = "comum"
+nome = "Usuário comum"
+botao = "$ Usuário"
+papel = "É a sua conta do dia a dia. Você manda nos seus arquivos e usa os programas instalados."
+analogia = "É o morador: a chave dele abre o próprio apartamento, e só."
+detalhe = "Os seus arquivos ficam em `/home/ana`, se o seu usuário for ana. No terminal, a linha termina com `$`."
+
+[[quem]]
+id = "root"
+nome = "Root"
+botao = "# Root"
+papel = "É a conta de administração do Linux. Pode ler, mudar e apagar praticamente tudo."
+analogia = "É quem tem a chave-mestra: ela abre todos os apartamentos e a casa de máquinas, sem perguntar o motivo."
+detalhe = "Root quer dizer raiz, em inglês. No terminal, a linha termina com `#`."
+
+[[quem]]
+id = "sudo"
+nome = "Usuário com sudo"
+botao = "$ com sudo"
+papel = "É a sua conta comum pedindo permissão de root para um comando só."
+analogia = "O sudo é o porteiro: confere quem é você, abre aquela porta, anota no caderno e tranca de novo."
+detalhe = "A senha que ele pede é a sua, não a do root. A linha continua com `$`, porque você continua sendo você."
+
+# Cada tarefa tem um resultado por tipo de conta. "porta" é a sala do modelo 3D: casa, vizinho ou sistema.
+# "abre" diz se a porta abre; "estrago" mostra as máquinas quebrando.
+[[tarefa]]
+nome = "Escrever na sua pasta"
+porta = "casa"
+[tarefa.comum]
+linha = "nano lista.txt"
+saida = "O editor abre."
+abre = true
+resumo = "Pode"
+texto = "A pasta é sua, então a porta abre. Para o dia a dia, a conta comum basta."
+[tarefa.root]
+linha = "nano /home/ana/lista.txt"
+saida = "O editor abre."
+abre = true
+resumo = "Pode, mas atrapalha"
+texto = "O root entra na sua casa sem pedir. E um arquivo novo criado por ele fica no nome dele: depois, você pode não conseguir alterar."
+[tarefa.sudo]
+linha = "nano lista.txt"
+saida = "O editor abre."
+abre = true
+resumo = "Não precisa de sudo"
+texto = "Você não chama o porteiro para abrir a sua própria porta. Nos seus arquivos, não use sudo."
+
+[[tarefa]]
+nome = "Abrir a pasta do Beto"
+porta = "vizinho"
+[tarefa.comum]
+linha = "ls /home/beto"
+saida = "Permissão negada"
+abre = false
+resumo = "Barrado"
+texto = "Beto usa o mesmo computador, mas a pasta é dele. A sua chave não serve ali, e a dele não serve na sua. Isso protege os dois."
+[tarefa.root]
+linha = "ls /home/beto"
+saida = "cartas.txt  fotos"
+abre = true
+resumo = "Pode, sem avisar o Beto"
+texto = "A chave-mestra abre a casa de qualquer pessoa. Por isso, só quem cuida do computador deve ter esse poder."
+[tarefa.sudo]
+linha = "sudo ls /home/beto"
+saida = "[sudo] senha para ana:\ncartas.txt  fotos"
+abre = true
+resumo = "Pode, com senha e registro"
+texto = "O porteiro abre, mas anota: foi a ana, nesta hora, com este comando. Poder não é o mesmo que dever."
+
+[[tarefa]]
+nome = "Instalar um programa"
+porta = "sistema"
+[tarefa.comum]
+linha = "apt install vlc"
+saida = "Permissão negada"
+abre = false
+resumo = "Barrado"
+texto = "Um programa novo mexe na casa de máquinas, que serve ao prédio inteiro. Morador não entra lá sozinho. O erro não é defeito: é a proteção funcionando."
+[tarefa.root]
+linha = "apt install vlc"
+saida = "Instalando vlc... pronto."
+abre = true
+resumo = "Pode, sem conferência"
+texto = "Funciona. O problema vem depois: a linha continua com `#`, e o próximo comando, certo ou errado, também terá poder total."
+[tarefa.sudo]
+linha = "sudo apt install vlc"
+saida = "[sudo] senha para ana:\nInstalando vlc... pronto."
+abre = true
+resumo = "Pode, com senha e registro"
+texto = "É o jeito recomendado. A porta abre para este comando e tranca de novo. O próximo volta a ser um comando comum."
+
+[[tarefa]]
+nome = "Apagar a pasta errada"
+porta = "sistema"
+[tarefa.comum]
+linha = "rm -r /etc"
+saida = "Permissão negada"
+abre = false
+resumo = "Barrado: nada se perde"
+texto = "Você errou o endereço, e a porta trancada salvou o computador. A pasta `/etc` guarda as configurações do sistema. Só veja aqui no modelo: não teste isso de verdade."
+[tarefa.root]
+linha = "rm -r /etc"
+saida = "(nenhuma pergunta, nenhum aviso)"
+abre = true
+estrago = true
+resumo = "Apaga e quebra o sistema"
+texto = "O Linux entende que o root sabe o que faz e obedece. As configurações somem, e o computador pode não ligar mais. Só veja aqui no modelo: não teste isso de verdade."
+[tarefa.sudo]
+linha = "sudo rm -r /etc"
+saida = "[sudo] senha para ana:"
+abre = false
+resumo = "Uma chance de desistir"
+texto = "O pedido de senha é a hora de reler a linha. Percebeu o erro? Aperte Ctrl+C e nada acontece. Mas atenção: se você digitar a senha, o estrago é o mesmo. O sudo ajuda a pensar, mas não corrige o comando."

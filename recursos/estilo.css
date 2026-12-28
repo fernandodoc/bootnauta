@@ -198,6 +198,28 @@ details li { padding: .25rem 0; max-width: 68ch }
   .modos { grid-column: 1 / -1 }
 }
 
+/* Root e usuário comum */
+.s-comum { color: var(--oxigenio) }
+.s-root { color: var(--enxofre) }
+.painel .pergunta { font-size: .95rem; color: var(--poeira); margin: 0 0 .4rem }
+.painel .opcoes button { text-align: left }
+.mini { background: var(--vazio); border: 1px solid var(--borda); border-radius: 6px; padding: .7rem .9rem; margin-bottom: 1rem; font: .95rem/1.6 var(--mono) }
+.mini p { margin: 0; overflow-wrap: anywhere; white-space: pre-line }
+.mini .resposta { color: var(--poeira) }
+.painel .analogia + .opcoes { margin: 1rem 0 0 }
+.acao { background: var(--luz); color: var(--vazio); border: 1px solid var(--luz); border-radius: 6px; min-height: 2.75rem; padding: .3rem 1.1rem }
+.titulo { font-size: 1.25rem; padding-top: 2.25rem }
+.crachas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; margin-top: 1.25rem }
+.crachas figure { margin: 0; background: rgb(4 16 24 / .94); border-top: 3px solid var(--oxigenio); padding: 1.25rem }
+.crachas .perigo { border-color: var(--enxofre) }
+.linha-prompt { margin: 0 0 .9rem; font: 1.375rem/1.2 var(--mono); color: var(--poeira) }
+.linha-prompt b { font-size: 3rem; font-weight: 600; margin-left: .5rem; vertical-align: -.18em }
+.p-quem { color: var(--luz) }
+.motivos, .passos { margin-top: .5rem; padding-left: 1.4rem; max-width: 68ch }
+.motivos { list-style: disc }
+.passos { list-style: decimal }
+.motivos li, .passos li { padding: .3rem 0 }
+
 @media (max-width: 61.99rem) {
   .topo { flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 0 }
   .topo nav { margin: 0 -.65rem; mask-image: linear-gradient(90deg, #000 88%, transparent) }
@@ -211,6 +233,13 @@ details li { padding: .25rem 0; max-width: 68ch }
   .pares dd { border: 0; padding-top: .2rem }
   .era li { grid-template-columns: 1fr }
   .saida { height: 15rem }
+  /* A cena fica presa no topo enquanto a pessoa toca nos botões */
+  [data-modo=acesso] .cena { position: sticky; top: 5.4rem; z-index: 1; height: clamp(13rem, 34vh, 17rem); background: #06141d; margin: 0 -1rem; padding: 0 .5rem }
+  [data-modo=acesso] .rotulos button { font-size: .8125rem; padding: .15rem .4rem }
+  [data-modo=acesso] .dica { display: none }
+  [data-modo=acesso] .opcoes { display: grid; grid-template-columns: 1fr 1fr }
+  [data-modo=acesso] .opcoes:first-of-type { grid-template-columns: repeat(3, auto) }
+  [data-modo=acesso] .opcoes button { padding: .3rem .6rem; line-height: 1.3 }
   .tabela thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden }
   .tabela, .tabela tbody, .tabela tr, .tabela th, .tabela td { display: block }
   .tabela tr { padding: .9rem 0; border-top: 1px solid var(--borda) }

@@ -5,6 +5,12 @@
 
 [[atualizacao]]
 data = 2026-12-28
+titulo = "Root e usuário comum, em 3D"
+texto = "A página da máquina ganhou um prédio em 3D que mostra quais portas cada conta abre, o que significam os símbolos $ e # no terminal e como o sudo ajuda."
+paginas = ["maquina"]
+
+[[atualizacao]]
+data = 2026-12-28
 titulo = "Mais 18 comandos, com o apt purge"
 texto = "Entraram a limpeza de programas com apt purge e autoremove, grupos de usuários, compressão e as lojas do Fedora e do openSUSE. São temas da prova Linux Essentials, da LPI. Agora são 154 comandos."
 paginas = ["comandos", "comandos/basico", "comandos/intermediario", "comandos/avancado"]

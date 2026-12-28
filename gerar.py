@@ -282,6 +282,12 @@ class Site:
         ricos = json.loads(json.dumps(m))
         for v in ricos["viagem"]:
             v["passos"] = [[p, rico(t)] for p, t in v["passos"]]
+        for t in ricos["tarefa"]:
+            for q in m["quem"]:
+                t[q["id"]]["texto"] = rico(t[q["id"]]["texto"])
+        chaves = "".join(
+            f'<tr><th scope="row">{escape(t["nome"])}</th>'
+            + "".join(f'<td data-r="{escape(q["nome"])}">{escape(t[q["id"]]["resumo"])}</td>' for q in m["quem"]) + "</tr>" for t in m["tarefa"])
         corpo = f"""<section class="simulador" id="simulador" hidden>
 <div class="modos" role="group" aria-label="O que mostrar"></div>
 <div class="cena"><canvas id="cena" tabindex="0" role="img" aria-label="Modelo 3D da máquina. Use as setas para girar. A mesma informação está em texto abaixo."></canvas><div class="rotulos"></div>
@@ -292,13 +298,58 @@ class Site:
 <p>Pense em um restaurante. Cada camada do computador faz o papel de alguém ou de algum lugar dele.</p>{fichas(m["camada"], "camada")}</section>
 <section class="faixa"><h2>As peças do computador</h2>{fichas(m["peca"], "peca")}</section>
 <section class="faixa"><h2>O caminho de uma ação</h2><p>Abra cada uma para acompanhar o pedido, da sua mão até a tela.</p>{viagens}</section>
+<section class="faixa" id="root-e-usuario"><h2>Root e usuário comum: quem tem a chave de quê</h2>
+<p>Agora pense em um prédio. Você mora em um apartamento e tem a chave dele. A casa de máquinas, com a bomba de água e a energia de todos, fica trancada. No Linux é igual: os seus arquivos são o apartamento, e o sistema é a casa de máquinas.</p>
+<p id="ver-acesso" hidden><button type="button" class="acao">Ver as portas em 3D</button></p>
+{fichas(m["quem"], "quem")}
+<h3 class="titulo">Olhe o fim da linha: $ ou #</h3>
+<p>Antes de cada comando, o terminal mostra uma linha que diz quem está no comando. O último símbolo é o crachá.</p>
+<div class="crachas">
+<figure><p class="linha-prompt"><span class="p-quem">ana</span>@<span class="p-maq">debian</span>:<span class="p-pasta">~</span><b class="s-comum">$</b></p>
+<figcaption><strong>Cifrão: usuário comum.</strong> Você mexe no que é seu. Pode explorar com calma.</figcaption></figure>
+<figure class="perigo"><p class="linha-prompt"><span class="p-quem">root</span>@<span class="p-maq">debian</span>:<span class="p-pasta">~</span><b class="s-root">#</b></p>
+<figcaption><strong>Cerquilha: root.</strong> Parece uma grade de proteção, e é um bom lembrete: pare, releia e só então aperte Enter.</figcaption></figure>
+</div>
+<dl class="pares">
+<dt>ana ou root</dt><dd>Quem está usando o terminal.</dd>
+<dt>debian</dt><dd>O nome do computador. O @ quer dizer “em”: ana, em debian.</dd>
+<dt>~</dt><dd>A pasta em que você está. O til é a sua pasta pessoal.</dd>
+<dt>$ ou #</dt><dd>O tipo de conta: comum ou root. Na dúvida, digite <code>whoami</code>, e o terminal responde quem é você.</dd>
+</dl>
+<p>Quando um tutorial começar a linha com <code>$</code> ou <code>#</code>, não digite o símbolo. Ele só avisa com qual conta o comando deve ser usado.</p>
+<h3 class="titulo">Por que não usar o root o tempo todo</h3>
+<p>Ninguém anda com a chave-mestra do prédio no bolso para ir à padaria. Se ela cair, o problema é de todos.</p>
+<ul class="motivos">
+<li><strong>Um erro de digitação vira desastre.</strong> Como usuário comum, o sistema barra o comando errado. Como root, ele obedece.</li>
+<li><strong>Todo programa aberto ganha o mesmo poder.</strong> Se um deles for malicioso, recebe a chave-mestra junto.</li>
+<li><strong>Fica difícil saber quem fez o quê.</strong> Se várias pessoas entram como root, todas parecem a mesma.</li>
+</ul>
+<h3 class="titulo">Como o sudo resolve</h3>
+<p>Você continua na sua conta e escreve <code>sudo</code> na frente só do comando que precisa. Por exemplo: <code>sudo apt update</code>.</p>
+<ol class="passos">
+<li>O sudo confere se você está na lista de quem pode pedir.</li>
+<li>Ele pede a sua senha. Nada aparece enquanto você digita, nem asteriscos: é normal.</li>
+<li>O comando roda com poder de root, e o pedido fica anotado.</li>
+<li>Quando o comando termina, você volta a ser um usuário comum.</li>
+</ol>
+<p>Por alguns minutos, ele não pede a senha de novo naquele terminal. Isso é prático, mas pede atenção.</p>
+<p class="cuidado"><strong>Cuidado:</strong> o sudo não torna um comando seguro. Nunca use sudo em algo que você copiou da internet e não entendeu.</p>
+<h3 class="titulo">A mesma tarefa, três contas</h3>
+<table class="tabela"><thead><tr><th scope="col">Tarefa</th>{"".join(f'<th scope="col">{escape(q["nome"])}</th>' for q in m["quem"])}</tr></thead><tbody>{chaves}</tbody></table>
+<details><summary>O meu Debian diz que não estou no arquivo sudoers</summary>
+<p>Isso acontece quando você cria uma senha para o root na instalação: o Debian então não coloca a sua conta na lista do porteiro. Para entrar nela:</p>
+<ol><li>Digite <code>su -</code> e informe a senha do root. A linha passa a terminar com <code>#</code>.</li>
+<li>Digite <code>usermod -aG sudo ana</code>, trocando ana pelo seu usuário.</li>
+<li>Digite <code>exit</code> para deixar de ser root.</li>
+<li>Saia da sua sessão e entre de novo, ou reinicie. Agora o sudo funciona.</li></ol></details>
+<p><a href="../comandos/intermediario/#sudo">Veja mais exemplos do comando sudo</a></p></section>
 <section class="faixa"><h2>O que muda entre as distribuições</h2>
 <p>O kernel é o mesmo projeto em todas. O que muda é o que vem em volta, como redes de restaurante que usam o mesmo modelo de cozinha.</p>
 <table class="tabela"><thead><tr><th scope="col">Distribuição</th><th scope="col">Ideia</th><th scope="col">Instala programas com</th><th scope="col">Visual que vem com ela</th></tr></thead><tbody>{linhas}</tbody></table>
 <p><a href="../distros/">Compare e escolha a sua</a></p></section>
 {bloco_json("dados-maquina", ricos)}"""
         self.pagina("maquina", "Como o computador funciona, em 3D",
-                    "Explore em 3D o que é hardware, kernel, Linux, shell, GNOME e distribuição, com a comparação de um restaurante.",
+                    "Explore em 3D o que é hardware, kernel, shell, GNOME e distribuição, e entenda a diferença entre root e usuário comum no Linux.",
                     corpo, ["maquina.js"], "O que acontece dentro da máquina",
                     "Gire o modelo, separe as camadas e siga um comando do teclado até o disco. Linux é uma dessas camadas, e aqui você descobre qual.")
 
