@@ -4,6 +4,7 @@
 # pede:      a situação, sem contar o nome do comando
 # respostas: a primeira é a que aparece em "Ver resposta". As outras também valem.
 #            Ordem de opções (-la ou -al), aspas e barra no fim já são tratadas pelo corretor.
+# livre:     opções que não atrapalham, aceitas sem reclamar, como '-v'. Opcional.
 # engano:    [o que a pessoa digitou, o que explicar]. Opcional.
 # dica:      troca a comparação de comandos.toml, se ela entregar a resposta. Opcional.
 # depois:    o que ela aprende ao acertar
@@ -15,7 +16,8 @@
 comando = "pwd"
 etapa = 1
 pede = "Você entrou em várias pastas e se perdeu. Mostre em qual delas você está agora."
-respostas = ['pwd']
+respostas = ['pwd', 'echo $PWD', 'echo "$PWD"']
+livre = ['-P', '-L']
 engano = [['ls', '`ls` mostra o que há dentro da pasta. Aqui você quer o endereço dela.']]
 depois = "A resposta é um caminho, como /home/ana: o endereço da pasta."
 
@@ -24,6 +26,7 @@ comando = "ls"
 etapa = 1
 pede = "Mostre o que existe na pasta em que você está."
 respostas = ['ls', 'ls .']
+livre = ['-l', '-a', '-A', '-h', '-1', '-F', '-t', '-r', '-S', '-s', '-i', '-R', '--color']
 engano = [['dir', '`dir` até existe no Linux, mas o costume, e o que você vai ver nos guias, é outro comando.']]
 depois = "Sem dizer mais nada, ele olha a pasta atual."
 
@@ -31,7 +34,8 @@ depois = "Sem dizer mais nada, ele olha a pasta atual."
 comando = "ls"
 etapa = 2
 pede = "Mostre o conteúdo da pasta incluindo os arquivos ocultos, aqueles cujo nome começa com ponto."
-respostas = ['ls -a', 'ls -A', 'ls -la', 'ls -lA', 'ls -lah', 'ls --all', 'ls --almost-all']
+respostas = ['ls -a', 'ls -A', 'ls -la', 'ls -lA', 'ls -lah', 'ls --all', 'ls --almost-all', 'ls -a .', 'ls -A .']
+livre = ['-l', '-h', '-1', '-F', '-t', '-r', '-S', '-s', '-i', '-R', '--color']
 engano = [['ls -l', 'A opção `-l` mostra detalhes, mas os ocultos continuam escondidos. Pense em “all”, que é “tudo” em inglês.'], ['ls -h', 'A opção `-h` só muda o jeito de mostrar tamanhos. Pense em “all”, que é “tudo” em inglês.']]
 depois = "O `-a` vem de all, “tudo”. No Linux, o ponto no começo do nome é o que esconde o arquivo."
 
@@ -47,7 +51,7 @@ depois = "Maiúsculas contam: Documentos e documentos seriam duas pastas diferen
 comando = "cd"
 etapa = 2
 pede = "Você está em Documentos/fotos. Volte uma pasta, para Documentos."
-respostas = ['cd ..']
+respostas = ['cd ..', 'cd ~/Documentos']
 engano = [['cd', 'Sozinho, ele volta para a sua pasta pessoal. Para subir só um andar, falta um sinal.'], ['cd .', 'Um ponto é “aqui mesmo”. Para a pasta de cima, falta mais um.'], ['cd -', 'Esse volta para a última pasta visitada, que nem sempre é a de cima.']]
 depois = "Dois pontos querem dizer “a pasta de cima”, como subir um andar."
 
@@ -56,6 +60,7 @@ comando = "mkdir"
 etapa = 2
 pede = "Crie uma pasta chamada fotos."
 respostas = ['mkdir fotos', 'mkdir -p fotos', 'mkdir -v fotos']
+livre = ['-p', '-v']
 engano = [['touch fotos', '`touch` cria um arquivo, não uma pasta.'], ['md fotos', '`md` é do Windows. No Linux, o nome é mais comprido.']]
 depois = "Se nada aparecer na tela, deu certo. No Linux, silêncio é boa notícia."
 
@@ -71,7 +76,8 @@ depois = "Se o arquivo já existir, o conteúdo fica intacto: só a data é reno
 comando = "cat"
 etapa = 2
 pede = "Mostre na tela, de uma vez só, tudo o que está escrito em compras.txt."
-respostas = ['cat compras.txt', 'cat -n compras.txt']
+respostas = ['cat compras.txt', 'cat -n compras.txt', 'cat < compras.txt']
+livre = ['-n', '-b']
 engano = [['less compras.txt', '`less` abre aos poucos, página por página. Aqui é para mostrar tudo de uma vez.'], ['nano compras.txt', '`nano` abre para editar. Aqui é só para ler.'], ['ls compras.txt', '`ls` mostra o nome do arquivo, não o que está escrito nele.']]
 depois = "Para arquivos compridos, prefira `less`, que mostra aos poucos."
 
@@ -80,6 +86,7 @@ comando = "cp"
 etapa = 2
 pede = "Faça uma cópia de foto.jpg com o nome copia.jpg."
 respostas = ['cp foto.jpg copia.jpg', 'cp -i foto.jpg copia.jpg', 'cp -v foto.jpg copia.jpg', 'cp -p foto.jpg copia.jpg', 'cp -a foto.jpg copia.jpg']
+livre = ['-i', '-v', '-p', '-a', '-n', '-u']
 engano = [['mv foto.jpg copia.jpg', '`mv` trocaria o nome, e você ficaria com um arquivo só. Aqui é para ter dois.']]
 depois = "A ordem é sempre origem e depois destino: “copie isto para cá”."
 
@@ -88,6 +95,7 @@ comando = "mv"
 etapa = 2
 pede = "O arquivo velho.txt precisa se chamar novo.txt. Troque o nome dele."
 respostas = ['mv velho.txt novo.txt', 'mv -i velho.txt novo.txt', 'mv -n velho.txt novo.txt', 'mv -v velho.txt novo.txt']
+livre = ['-i', '-v', '-n']
 engano = [['cp velho.txt novo.txt', '`cp` criaria uma cópia, e o velho.txt continuaria lá.'], ['rename velho.txt novo.txt', '`rename` existe, mas funciona de outro jeito. O comando que move também troca nomes.'], ['ren velho.txt novo.txt', '`ren` é do Windows. No Linux, o comando que move também troca nomes.']]
 depois = "Trocar o nome é mover para um nome novo. Por isso o mesmo comando faz as duas coisas."
 
@@ -96,6 +104,7 @@ comando = "rm"
 etapa = 2
 pede = "Apague o arquivo rascunho.txt."
 respostas = ['rm rascunho.txt', 'rm -i rascunho.txt', 'rm -v rascunho.txt', 'rm -f rascunho.txt']
+livre = ['-i', '-v', '-f']
 engano = [['rmdir rascunho.txt', '`rmdir` só remove pastas vazias.'], ['del rascunho.txt', '`del` é do Windows. No Linux, o nome vem de “remove”.'], ['rm -r rascunho.txt', 'Funcionaria, mas `-r` serve para pastas com tudo dentro. Para um arquivo, tire a opção: é um bom hábito de segurança.'], ['rm -rf rascunho.txt', 'Funcionaria, mas `-rf` apaga pastas inteiras sem perguntar. Para um arquivo só, tire a opção.']]
 depois = "Cuidado: pelo terminal, o arquivo não vai para a lixeira. Ele some."
 
@@ -119,7 +128,7 @@ depois = "`head` é cabeça e `tail` é rabo: o começo e o fim do arquivo."
 comando = "echo"
 etapa = 3
 pede = "Acrescente a palavra leite no fim de compras.txt, sem apagar o que já está lá."
-respostas = ['echo "leite" >> compras.txt']
+respostas = ['echo "leite" >> compras.txt', 'printf "leite\n" >> compras.txt', 'echo "leite" | tee -a compras.txt']
 engano = [['echo "leite" > compras.txt', 'Cuidado: um sinal só apaga o que havia e grava por cima. Para acrescentar, são dois.'], ['echo "leite"', 'O texto só apareceu na tela. Falta mandar para o arquivo.']]
 depois = "Um `>` troca a folha inteira. Dois `>>` escrevem na linha de baixo."
 
@@ -128,6 +137,7 @@ comando = "* (curinga)"
 etapa = 3
 pede = "Liste só os arquivos da pasta atual cujo nome termina em .jpg."
 respostas = ['ls *.jpg', 'ls ./*.jpg', 'ls -l *.jpg', 'ls -d *.jpg']
+livre = ['-l', '-a', '-A', '-h', '-1', '-F', '-d', '-t', '-r', '-S', '--color']
 engano = [['ls .jpg', 'Assim ele procura um arquivo chamado exatamente .jpg. Falta o sinal que vale por “qualquer coisa”.'], ['find . -name "*.jpg"', 'Esse também entra nas pastas de dentro. Aqui é só a pasta atual, com algo mais curto.'], ['ls | grep .jpg', 'Chega perto, mas dá para resolver com um comando só e um sinal que vale por “qualquer coisa”.']]
 depois = "O `*` vale por qualquer texto, como o curinga do baralho."
 
@@ -137,7 +147,7 @@ depois = "O `*` vale por qualquer texto, como o curinga do baralho."
 comando = "top"
 etapa = 1
 pede = "O computador ficou lento. Abra o painel que mostra, ao vivo, quais programas mais usam o processador."
-respostas = ['top', 'htop']
+respostas = ['top', 'htop', 'btop']
 engano = [['ps aux', '`ps` tira uma foto do momento. Aqui você quer o filme, ao vivo.']]
 depois = "Para sair do painel, aperte q."
 
@@ -146,6 +156,7 @@ comando = "apt"
 etapa = 2
 pede = "Antes de instalar programas no Debian, atualize a lista do que existe na loja."
 respostas = ['sudo apt update', 'sudo apt-get update']
+livre = ['-y']
 engano = [['sudo apt upgrade', '`upgrade` troca os programas por versões novas. Antes dele, é preciso renovar a lista.']]
 depois = "`update` renova o catálogo. `upgrade` instala as novidades do catálogo."
 
@@ -154,6 +165,7 @@ comando = "apt"
 etapa = 2
 pede = "Instale o programa vlc no Debian."
 respostas = ['sudo apt install vlc', 'sudo apt install -y vlc', 'sudo apt-get install vlc', 'sudo apt-get install -y vlc']
+livre = ['-y', '--yes']
 depois = "O `sudo` é necessário porque instalar mexe no sistema inteiro, não só na sua pasta."
 
 [[pergunta]]
@@ -162,6 +174,7 @@ etapa = 2
 dica = "Um inquilino sai e deixa os móveis. Outro leva tudo e entrega a casa vazia. Você quer o segundo."
 pede = "Remova o programa cups e também os arquivos de configuração dele no sistema."
 respostas = ['sudo apt purge cups', 'sudo apt remove --purge cups', 'sudo apt-get purge cups', 'sudo apt-get remove --purge cups', 'sudo apt purge -y cups', 'sudo apt autoremove --purge cups']
+livre = ['-y', '--yes']
 engano = [['sudo apt remove cups', '`remove` tira o programa, mas deixa as configurações. Existe uma palavra mais forte.'], ['sudo apt autoremove cups', 'Falta pedir que as configurações também sejam apagadas.']]
 depois = "`remove` tira o móvel e deixa as marcas no chão. `purge` limpa as marcas também."
 
@@ -169,7 +182,8 @@ depois = "`remove` tira o móvel e deixa as marcas no chão. `purge` limpa as ma
 comando = "df"
 etapa = 2
 pede = "O disco está enchendo. Veja quanto espaço livre resta, com tamanhos fáceis de ler, como 20G."
-respostas = ['df -h', 'df -H', 'df -h /', 'df -hT', 'df --human-readable']
+respostas = ['df -h', 'df -H', 'df -h /', 'df -hT', 'df --human-readable', 'df -h .', 'df -h ~']
+livre = ['-T']
 engano = [['df', 'O comando é esse, mas os números saem em blocos difíceis de ler. Falta a opção “para humanos”.'], ['du -h', '`du` mede o tamanho das pastas. Você quer o espaço livre do disco.']]
 depois = "O `-h` vem de human: números que gente entende."
 
@@ -186,6 +200,7 @@ comando = "grep"
 etapa = 2
 pede = "Ache, no arquivo registro.log, as linhas que têm a palavra erro."
 respostas = ['grep "erro" registro.log', 'grep -i erro registro.log', 'grep -n erro registro.log', 'grep -in erro registro.log', 'grep -w erro registro.log', 'cat registro.log | grep erro']
+livre = ['-i', '-n', '-w', '-r', '-R', '-H', '-E', '-F', '--color']
 engano = [['grep registro.log erro', 'A ordem é ao contrário: primeiro o que procurar, depois onde.'], ['find erro registro.log', '`find` procura arquivos pelo nome. Aqui você procura um texto dentro do arquivo.']]
 depois = "`grep` olha dentro dos arquivos. `find` procura os próprios arquivos."
 
@@ -193,7 +208,7 @@ depois = "`grep` olha dentro dos arquivos. `find` procura os próprios arquivos.
 comando = "find"
 etapa = 3
 pede = "Procure, a partir da pasta atual e em todas as pastas de dentro, os arquivos cujo nome termina em .jpg."
-respostas = ['find . -name "*.jpg"', 'find -name "*.jpg"', 'find . -iname "*.jpg"', 'find -iname "*.jpg"', 'find . -type f -name "*.jpg"', 'find . -type f -iname "*.jpg"', 'find . -name "*.jpg" -type f']
+respostas = ['find . -name "*.jpg"', 'find -name "*.jpg"', 'find . -iname "*.jpg"', 'find -iname "*.jpg"', 'find . -type f -name "*.jpg"', 'find . -type f -iname "*.jpg"', 'find . -name "*.jpg" -type f', 'find . -name "*.jpg" -print', 'find . -type f -name "*.jpg" -print']
 engano = [['ls *.jpg', 'Esse olha só a pasta atual. Você quer entrar também nas de dentro.'], ['find "*.jpg"', 'Falta dizer onde procurar e que a busca é pelo nome.'], ['find . "*.jpg"', 'Falta avisar que a busca é pelo nome.']]
 depois = "As aspas protegem o `*`, para o `find` recebê-lo inteiro."
 
@@ -202,6 +217,7 @@ comando = "chmod"
 etapa = 2
 pede = "Você escreveu script.sh, mas ele não roda porque falta permissão. Torne-o executável."
 respostas = ['chmod +x script.sh', 'chmod u+x script.sh', 'chmod a+x script.sh', 'chmod ug+x script.sh', 'chmod 755 script.sh', 'chmod 700 script.sh', 'chmod 744 script.sh', 'chmod 750 script.sh']
+livre = ['-v']
 engano = [['chmod 777 script.sh', 'Funcionaria, mas 777 deixa qualquer pessoa alterar o arquivo. É deixar a porta aberta. Dê só o direito de executar.'], ['chmod x script.sh', 'Falta o sinal que diz se é para dar ou tirar a permissão.'], ['bash script.sh', 'Isso roda o script uma vez, mas não dá a permissão a ele.']]
 depois = "`+x` é dar o direito de executar. `-x` tira."
 
@@ -226,6 +242,7 @@ comando = "tar"
 etapa = 3
 pede = "Junte e comprima a pasta fotos em um arquivo chamado backup.tar.gz."
 respostas = ['tar -czf backup.tar.gz fotos', 'tar -czvf backup.tar.gz fotos', 'tar -caf backup.tar.gz fotos', 'tar -cavf backup.tar.gz fotos']
+livre = ['-v']
 engano = [['tar -xzf backup.tar.gz fotos', 'O `x` tira da caixa. Para criar a caixa, a letra é outra.'], ['tar -cf backup.tar.gz fotos', 'Assim ele junta, mas não comprime. Falta a letra do gzip.'], ['tar -czf fotos backup.tar.gz', 'A ordem está trocada: depois do `f` vem o nome da caixa, e só então o que vai dentro.']]
 depois = "`c` cria, `z` comprime e `f` diz o nome do arquivo. Por isso o `f` fica por último."
 
@@ -234,6 +251,7 @@ comando = "tar"
 etapa = 3
 pede = "Agora abra: retire tudo o que está em backup.tar.gz para a pasta atual."
 respostas = ['tar -xzf backup.tar.gz', 'tar -xf backup.tar.gz', 'tar -xvf backup.tar.gz', 'tar -xzvf backup.tar.gz', 'tar -xaf backup.tar.gz']
+livre = ['-v']
 engano = [['tar -tzf backup.tar.gz', 'O `t` só lista o que há dentro, sem tirar nada.'], ['tar -czf backup.tar.gz', 'O `c` cria a caixa. Para tirar as coisas dela, a letra é outra.'], ['unzip backup.tar.gz', '`unzip` abre arquivos .zip. Este é um .tar.gz.'], ['gunzip backup.tar.gz', 'Isso tira só a compressão e sobra um .tar fechado. Um único comando faz as duas coisas.']]
 depois = "`x` é de extract, extrair."
 
@@ -242,6 +260,7 @@ comando = "ssh"
 etapa = 2
 pede = "Entre, pela rede, no computador 192.168.0.10 usando a conta ana."
 respostas = ['ssh ana@192.168.0.10', 'ssh -l ana 192.168.0.10', 'ssh -p 22 ana@192.168.0.10']
+livre = ['-v']
 engano = [['ssh 192.168.0.10', 'Assim ele tenta entrar com o nome da sua conta atual. Falta dizer que é a ana.'], ['ssh 192.168.0.10@ana', 'A ordem é ao contrário: pessoa, arroba e endereço, como no e-mail.'], ['ping 192.168.0.10', '`ping` só pergunta se o outro computador responde. Aqui você quer entrar nele.']]
 depois = "Leia o @ como “em”: ana em 192.168.0.10."
 
@@ -260,6 +279,7 @@ comando = "lsblk"
 etapa = 1
 pede = "Você conectou um pendrive. Mostre os discos e as partições em forma de árvore."
 respostas = ['lsblk', 'lsblk -f', 'lsblk -a', 'lsblk -p']
+livre = ['-f', '-a', '-p', '-o', '-m']
 engano = [['df -h', '`df` mostra só o que já está montado. O pendrive pode ainda não estar.'], ['sudo fdisk -l', 'Esse lista os discos, mas não em árvore. Há um mais curto, que nem pede sudo.'], ['lsusb', '`lsusb` mostra os aparelhos USB, mas não as partições.']]
 depois = "O nome vem de list block devices: listar os aparelhos que guardam dados em blocos."
 
@@ -308,6 +328,7 @@ comando = "ip"
 etapa = 2
 pede = "Descubra o endereço IP deste computador."
 respostas = ['ip a', 'ip addr', 'ip address', 'ip a show', 'ip a s', 'ip addr show', 'ip address show', 'ip -br a', 'ip -4 a', 'hostname -I']
+livre = ['-c', '-4', '-b']
 engano = [['ipconfig', '`ipconfig` é do Windows. No Linux, o nome é mais curto.'], ['ifconfig', '`ifconfig` é o jeito antigo, e muitos sistemas nem trazem mais. O atual é mais curto.'], ['ip r', 'O `r` mostra as rotas, o caminho de saída. Você quer os endereços.'], ['ip', 'Falta dizer o que ele deve mostrar: os endereços.']]
 depois = "O `a` é de address, endereço."
 
@@ -324,6 +345,7 @@ comando = "sed"
 etapa = 3
 pede = "Mostre cores.txt com todos os azul trocados por verde, sem alterar o arquivo."
 respostas = ["sed 's/azul/verde/g' cores.txt", "sed -e 's/azul/verde/g' cores.txt", "cat cores.txt | sed 's/azul/verde/g'"]
+livre = ['-E']
 engano = [["sed 's/azul/verde/' cores.txt", 'Assim ele troca só o primeiro azul de cada linha. Falta a letra de “global” no fim.'], ["sed -i 's/azul/verde/g' cores.txt", 'O `-i` altera o arquivo de verdade. Aqui é só para mostrar.'], ["sed 's/verde/azul/g' cores.txt", 'A ordem é ao contrário: primeiro o que sai, depois o que entra.']]
 depois = "Leia assim: substitua azul por verde, em toda parte (g, de global)."
 
@@ -332,6 +354,7 @@ comando = "rsync"
 etapa = 3
 pede = "Copie o conteúdo da pasta fotos/ para /mnt/backup/fotos/, mantendo datas e permissões e levando só o que mudou."
 respostas = ['rsync -av fotos/ /mnt/backup/fotos/', 'rsync -a fotos/ /mnt/backup/fotos/', 'rsync -avh fotos/ /mnt/backup/fotos/', 'rsync -avz fotos/ /mnt/backup/fotos/', 'rsync -avP fotos/ /mnt/backup/fotos/', 'rsync -av fotos/ /mnt/backup/fotos', 'rsync -a fotos/ /mnt/backup/fotos', 'rsync -av fotos /mnt/backup/', 'rsync -a fotos /mnt/backup/', 'rsync -av fotos /mnt/backup', 'rsync -a fotos /mnt/backup']
+livre = ['-v', '-h', '-z', '-P', '--progress', '--stats']
 engano = [['rsync -av fotos /mnt/backup/fotos/', 'Sem a barra no fim da origem, ele criaria uma pasta fotos dentro da outra fotos. A barra quer dizer “o que está dentro”.'], ['rsync -a fotos /mnt/backup/fotos/', 'Sem a barra no fim da origem, ele criaria uma pasta fotos dentro da outra fotos. A barra quer dizer “o que está dentro”.'], ['rsync fotos/ /mnt/backup/fotos/', 'Sem a opção de arquivo (archive), ele pula as pastas e não guarda datas nem permissões.'], ['rsync -av --dry-run fotos/ /mnt/backup/fotos/', 'Isso é só o ensaio, uma ótima ideia antes. Agora faça a cópia de verdade.'], ['cp -r fotos/ /mnt/backup/fotos/', '`cp` copia tudo de novo toda vez. Você quer levar só o que mudou.']]
 depois = "O `-a` vem de archive: guarda datas, donos e permissões. A barra no fim da origem quer dizer “o que está dentro”."
 
@@ -340,6 +363,7 @@ comando = "mount"
 etapa = 2
 pede = "Ligue a partição /dev/sdb1 à pasta /mnt, para poder abrir os arquivos dela."
 respostas = ['sudo mount /dev/sdb1 /mnt']
+livre = ['-t', '-v']
 engano = [['sudo mount /mnt /dev/sdb1', 'A ordem é ao contrário: primeiro a partição, depois a pasta.'], ['sudo umount /mnt', 'Esse desliga. Aqui é para ligar.']]
 depois = "Antes de tirar o pendrive, desligue com `sudo umount /mnt`. Repare: é umount, sem o n de unmount."
 
@@ -381,7 +405,7 @@ depois = "`$1` é a primeira coluna, `$2` a segunda, e `$0` a linha inteira."
 comando = "passwd"
 etapa = 1
 pede = "Troque a senha da sua própria conta."
-respostas = ['passwd']
+respostas = ['passwd', 'passwd ana']
 engano = [['sudo passwd', 'Cuidado: com sudo, você trocaria a senha do root, não a sua.'], ['password', 'Quase: no Linux, o nome é encurtado, sem duas das letras.']]
 depois = "Nada aparece enquanto você digita a senha. É proteção contra quem olha por cima do ombro."
 
@@ -390,7 +414,7 @@ comando = "w e who"
 etapa = 1
 pede = "Desconfiou que há mais alguém conectado. Veja quem está usando este computador agora."
 respostas = ['w', 'who', 'who -a', 'who -u', 'who -H']
-engano = [['whoami', '`whoami` responde quem é você. Você quer saber quem mais está aí.'], ['last', '`last` mostra quem entrou no passado. Você quer saber quem está agora.'], ['users', '`users` mostra só os nomes. Treine o que também mostra de onde e desde quando.']]
+engano = [['who am i', 'Assim ele mostra só a sua própria sessão. Tire o resto da linha para ver todo mundo.'], ['whoami', '`whoami` responde quem é você. Você quer saber quem mais está aí.'], ['last', '`last` mostra quem entrou no passado. Você quer saber quem está agora.'], ['users', '`users` mostra só os nomes. Treine o que também mostra de onde e desde quando.']]
 depois = "`who` lista quem está conectado. `w` conta também o que cada um está fazendo."
 
 [[pergunta]]
@@ -398,6 +422,7 @@ comando = "apt upgrade"
 etapa = 3
 pede = "No Debian, em uma linha só: renove a lista de programas e, se der certo, instale as correções."
 respostas = ['sudo apt update && sudo apt upgrade', 'sudo apt update && sudo apt upgrade -y', 'sudo apt update && sudo apt full-upgrade', 'sudo apt-get update && sudo apt-get upgrade', 'sudo apt-get update && sudo apt-get upgrade -y']
+livre = ['-y', '--yes']
 engano = [['sudo apt update; sudo apt upgrade', 'O `;` continua mesmo se a primeira parte falhar. Use o sinal de “só se der certo”.'], ['sudo apt update && apt upgrade', 'O `sudo` vale só até o sinal do meio. A segunda parte também precisa dele.'], ['sudo apt update', 'A lista foi renovada. Falta instalar as correções.'], ['sudo apt upgrade', 'Falta renovar a lista antes. Sem isso, ele não sabe das novidades.'], ['sudo apt upgrade && sudo apt update', 'A ordem está trocada: primeiro renove a lista.']]
 depois = "Manter o sistema atualizado é o escudo que mais protege, e o mais simples."
 
@@ -430,6 +455,7 @@ comando = "ssh-keygen"
 etapa = 2
 pede = "Crie um par de chaves SSH do tipo ed25519, para entrar em servidores sem digitar a senha deles."
 respostas = ['ssh-keygen -t ed25519']
+livre = ['-C', '-f']
 engano = [['ssh-keygen', 'O comando é esse. Falta dizer o tipo da chave.'], ['ssh-keygen ed25519', 'Falta a opção que avisa que isso é o tipo.'], ['ssh-keygen -t rsa', 'Funciona, mas a tarefa pede o tipo ed25519, mais moderno e curto.']]
 depois = "A chave pública pode ser distribuída, como um cadeado. A privada nunca sai do seu computador."
 
@@ -454,6 +480,7 @@ comando = "gpg"
 etapa = 2
 pede = "Crie uma versão de diario.txt trancada com uma senha."
 respostas = ['gpg -c diario.txt', 'gpg --symmetric diario.txt']
+livre = ['-o', '-a', '-v']
 engano = [['gpg diario.txt', 'Falta a opção que tranca com senha.'], ['gpg -e diario.txt', 'O `-e` tranca para a chave de uma pessoa. Aqui é com senha.'], ['chmod 600 diario.txt', 'Isso controla quem abre neste computador, mas o texto continua legível no disco.']]
 depois = "Surge o diario.txt.gpg. O original continua lá, aberto: cuide dele também."
 
@@ -486,6 +513,7 @@ comando = "nmap"
 etapa = 2
 pede = "Bata em todas as portas mais comuns do seu próprio computador (localhost) para ver quais respondem, como faria alguém de fora."
 respostas = ['nmap localhost', 'nmap 127.0.0.1', 'sudo nmap localhost', 'sudo nmap 127.0.0.1', 'nmap -sV localhost', 'nmap -sT localhost']
+livre = ['-p', '-v', '-F']
 engano = [['sudo ss -tulpn', 'Esse olha por dentro da casa, e é ótimo. A tarefa é bater nas portas, como alguém de fora.'], ['ping localhost', '`ping` só pergunta se há alguém em casa. Não testa as portas.']]
 depois = "Use só em computadores seus ou com autorização. Sem permissão, isso pode dar problema."
 
@@ -494,5 +522,6 @@ comando = "shred"
 etapa = 2
 pede = "Embaralhe o conteúdo de segredo.txt e depois apague o arquivo."
 respostas = ['shred -u segredo.txt', 'shred -zu segredo.txt', 'shred -uv segredo.txt', 'shred -uvz segredo.txt', 'shred --remove segredo.txt']
+livre = ['-v', '-z', '-f']
 engano = [['shred segredo.txt', 'Assim ele embaralha, mas o arquivo continua na pasta. Falta a opção de remover.'], ['rm segredo.txt', '`rm` só tira o nome da lista. O conteúdo pode ser recuperado. Aqui é para embaralhar antes.']]
 depois = "Em SSD e pendrive, isso não garante nada. Neles, o melhor é criptografar desde o começo."

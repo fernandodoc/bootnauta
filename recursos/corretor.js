@@ -6,7 +6,7 @@
 //   errado  outro comando
 window.corretor = (() => {
   // Opções que levam um valor junto: em "-n 5", o 5 pertence ao -n
-  const VALOR = { head: 'nc', tail: 'nc', tar: 'f', ping: 'c', ssh: 'pl', usermod: 'G', journalctl: 'pu', 'ssh-keygen': 'tfC', 'ssh-copy-id': 'i', git: 'm', du: 'd', nice: 'n', watch: 'n', sed: 'e', kill: 's' };
+  const VALOR = { head: 'nc', tail: 'nc', tar: 'f', ping: 'c', ssh: 'pl', usermod: 'G', journalctl: 'pu', 'ssh-keygen': 'tfC', 'ssh-copy-id': 'i', git: 'm', du: 'd', nice: 'n', watch: 'n', sed: 'e', kill: 's', mount: 't', lsblk: 'o', gpg: 'o', nmap: 'p' };
   const LITERAL = new Set(['find', 'nmcli', 'openssl', 'dd']); // opções com uma palavra só, como -name: a ordem importa
   const BARRA = new Set(['sed', 'rsync', 'awk', 'grep']);      // aqui a barra no fim muda o sentido
   const SINAIS = ['2>&1', '&&', '||', '>>', '2>', '|', ';', '>', '<', '&'];
@@ -32,6 +32,10 @@ window.corretor = (() => {
         if (/[*?]/.test(dentro)) peca.marca += 'g';
         if (/\$/.test(dentro)) peca.marca += c === "'" ? 's' : '';
         peca.t += dentro; peca.aspas = true; i = fim + 1;
+      } else if (c === '\\' && i + 1 < t.length) { // a barra invertida protege só o próximo sinal
+        if (/[*?]/.test(t[i + 1])) peca.marca += 'g';
+        if (t[i + 1] === '$') peca.marca += 's';
+        peca.t += t[i + 1]; i += 2;
       } else { peca.t += c; i++; }
     }
     fechar();
@@ -44,7 +48,7 @@ window.corretor = (() => {
     if (p[0]?.t === 'sudo' && p[1] && !p[1].t.startsWith('-')) { s.sudo = true; p.shift(); }
     if (!p.length) return s;
     if (arquivo) { s.cmd = '→'; } else s.cmd = p.shift().t;
-    const com = VALOR[s.cmd] || '';
+    const com = Object.hasOwn(VALOR, s.cmd) ? VALOR[s.cmd] : '';
     if (s.cmd === 'tar' && p[0] && /^[a-zA-Z]+$/.test(p[0].t)) { // estilo antigo: tar czf
       const l = p[0].t; p[0] = { ...p[0], t: '-' + l.replace('f', '') + (l.includes('f') ? 'f' : '') };
     }
@@ -54,7 +58,7 @@ window.corretor = (() => {
       if (t.startsWith('--') || /^-\d+$/.test(t) || (s.cmd === 'kill' && /^-[A-Z]{2,}$/.test(t))) { s.flags.push(t); continue; }
       for (let k = 1; k < t.length; k++) {
         if (!com.includes(t[k])) { s.flags.push('-' + t[k]); continue; }
-        const resto = t.slice(k + 1), v = resto || p[++i]?.t || '';
+        const resto = t.slice(k + 1), v = (resto || p[++i]?.t || '').replace(/\.service$/, '');
         s.flags.push(`-${t[k]} ${v}`);
         break;
       }
@@ -73,13 +77,15 @@ window.corretor = (() => {
     s.args.push(t + (aberto ? '\u0001' + aberto : '')); s.crus.push(t);
   }
 
-  function ler(texto) {
+  // livre: opções que não atrapalham a tarefa e por isso são deixadas de lado
+  function ler(texto, livre = []) {
     const pecas = partir(limpar(texto));
     if (!pecas) return null;
     const grupos = [[]], ops = [];
     for (const p of pecas) p.op ? (ops.push(p.op), grupos.push([])) : grupos.at(-1).push(p);
     if (grupos.length > 1 && !grupos[0].length) { /* linha que começa com > */ }
     const partes = grupos.map((g, i) => parte(g, i > 0 && /[<>]$/.test(ops[i - 1])));
+    for (const x of partes) x.flags = x.flags.filter(f => !livre.includes(f.startsWith('--') ? f.split('=')[0] : f.slice(0, 2)));
     const chave = s => JSON.stringify([partes.map(x => [s && x.sudo, x.cmd, x.flags, x.args]), ops]);
     return { partes, ops, chave: chave(true), semSudo: chave(false), cmd: partes[0].cmd };
   }
@@ -135,11 +141,15 @@ window.corretor = (() => {
   function corrigir(p, texto, dic) {
     const t = ler(texto);
     if (!t) return { tipo: 'grafia', texto: 'Você abriu aspas e não fechou. Aspas andam em pares. Não custou nada.' };
-    const alvos = p.r.map(ler), cmds = [...new Set(alvos.map(a => a.cmd))];
+    const alvos = p.r.map(r => ler(r)), cmds = [...new Set(alvos.map(a => a.cmd))];
     if (alvos.some(a => a.chave === t.chave)) return { tipo: 'certo', texto: '' };
     const tipo = cmds.includes(t.cmd) ? 'quase' : 'errado';
     const exato = p.e.find(([e]) => ler(e)?.chave === t.chave);
     if (exato) return { tipo, texto: exato[1] };
+    if (p.o.length) {
+      const solto = ler(texto, p.o).chave;
+      if (p.r.some(r => ler(r, p.o).chave === solto)) return { tipo: 'certo', texto: '' };
+    }
     const gemeo = alvos.find(a => a.semSudo === t.semSudo);
     if (gemeo) return { tipo: 'quase', texto: t.partes.some((x, i) => x.sudo && !gemeo.partes[i].sudo)
       ? 'O comando está certo, mas aqui o `sudo` sobra. Peça a chave-mestra só quando for mexer no sistema.'

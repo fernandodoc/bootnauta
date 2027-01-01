@@ -414,7 +414,7 @@ class Site:
             c = por_nome[p["comando"]]
             k = apelido(c["nome"])
             perguntas.append({"i": p["respostas"][0], "k": k, "n": c["nivel"], "g": p["etapa"], "q": p["pede"], "r": p["respostas"],
-                              "e": p.get("engano", []), "d": p["depois"], "a": p.get("dica", c["analogia"]), "l": f'../{c["nivel"]}/#{k}'})
+                              "o": p.get("livre", []), "e": p.get("engano", []), "d": p["depois"], "a": p.get("dica", c["analogia"]), "l": f'../{c["nivel"]}/#{k}'})
             if c not in estrelas[c["nivel"]]:
                 estrelas[c["nivel"]].append(c)
         mapa = ""
