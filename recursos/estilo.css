@@ -251,3 +251,55 @@ details li { padding: .25rem 0; max-width: 68ch }
   #ceu, .topo, .simulador, .console { display: none }
   body, code, a { color: #000 }
 }
+
+/* Treino */
+.convite { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; border: 1px solid var(--hidrogenio); border-radius: 10px; background: rgb(4 16 24 / .9); padding: 1.25rem; margin-bottom: 2rem }
+.convite p { margin: 0; flex: 1 1 20rem }
+a.acao { display: inline-flex; align-items: center; text-decoration: none }
+.acao:hover { background: var(--hidrogenio) }
+.partidas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; margin-top: 1.25rem }
+.partidas button { text-align: left; background: rgb(4 16 24 / .94); border: 1px solid var(--borda); border-left: 4px solid var(--cor); border-radius: 6px; padding: .9rem 1rem; min-height: 5.25rem }
+.partidas .todos { --cor: var(--luz) }
+.partidas b { display: block; font: 600 1.1rem/1.4 var(--mono); color: var(--cor) }
+.partidas small { font-size: .95rem; color: var(--poeira) }
+#jogo, #fim, #escolha { scroll-margin-top: 5rem }
+#jogo .missao { border-top: 3px solid var(--cor) }
+#jogo .saida { height: 11.5rem }
+.placar { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; align-items: baseline; color: var(--poeira); font-size: .9rem }
+.placar b { color: var(--luz); font-weight: 600 }
+.placar button { margin-left: auto; background: none; border: 0; color: var(--poeira); text-decoration: underline; min-height: 2.75rem; padding: 0 .25rem }
+.missao .pede { font: 1.1875rem/1.5 var(--texto); margin: .35rem 0 .9rem; min-height: 3em }
+.saida .sugestao { color: var(--hidrogenio) }
+.saida .resposta code { color: var(--luz); font-weight: 600 }
+.saida p + .digitado { margin-top: .5rem }
+#jogo .teclas { padding-top: .75rem }
+.entrada input[readonly] { caret-color: transparent }
+#fim-titulo:focus { outline: 0 }
+.rever { margin: 1rem 0 1.5rem }
+.rever li { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: .1rem 1.5rem; padding: .7rem 0; border-top: 1px solid var(--borda) }
+.rever a { font-family: var(--mono); overflow-wrap: anywhere }
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem }
+.secundaria { background: none; border: 1px solid var(--borda); border-radius: 6px; min-height: 2.75rem; padding: .3rem 1.1rem }
+.mapa { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.5rem; margin-top: 1.5rem }
+.constelacao h3 { color: var(--cor) }
+.constelacao .conta { color: var(--poeira); font-size: .95rem; margin: 0 }
+.constelacao svg { display: block; width: 100%; height: auto }
+.constelacao path { fill: none; stroke: var(--cor); stroke-opacity: .28 }
+.constelacao text { font: 12px var(--mono); fill: var(--poeira); text-anchor: middle; paint-order: stroke; stroke: var(--vazio); stroke-width: 4px }
+.constelacao a:hover text { fill: var(--luz); text-decoration: underline }
+.constelacao .alvo { fill: transparent }
+.constelacao .astro { fill: var(--vazio); stroke: var(--poeira); stroke-width: 1.2; transform: scale(.7); transform-box: fill-box; transform-origin: center; transition: transform .6s }
+.constelacao [data-b="1"] .astro { stroke: var(--cor); transform: scale(.75) }
+.constelacao [data-b="2"] .astro { stroke: var(--cor); fill: var(--cor); fill-opacity: .45; transform: scale(.85) }
+.constelacao [data-b="3"] .astro { stroke: var(--cor); fill: var(--cor); transform: scale(1.15) }
+.constelacao [data-b="3"] text { fill: var(--luz) }
+.legenda { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; color: var(--poeira); margin-top: 1rem }
+@media (prefers-reduced-motion: no-preference) { .subiu .astro { animation: subir 1s } }
+@media (prefers-reduced-motion: reduce) { .constelacao .astro { transition: none } }
+@keyframes subir { 40% { transform: scale(2.2) } }
+@media (max-width: 44rem) {
+  #jogo, #fim, #escolha { scroll-margin-top: 6rem }
+  #jogo .saida { height: 11rem }
+  .missao .pede { font-size: 1.0625rem; min-height: 0 }
+  .rever li { grid-template-columns: 1fr }
+}

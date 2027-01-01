@@ -87,6 +87,7 @@ class Site:
         self.cfg = ler("site.toml")
         self.url = (os.environ.get("SITE_URL") or self.cfg["url"]).rstrip("/")
         self.comandos = ler("comandos.toml")["comando"]
+        self.treino = ler("treino.toml")["pergunta"]
         self.maquina = ler("maquina.toml")
         self.historia = ler("historia.toml")
         self.distros = ler("distros.toml")
@@ -104,7 +105,17 @@ class Site:
         for m in self.historia["marco"]:
             if m["era"] not in ERAS:
                 raise SystemExit(f"Marco {m['titulo']}: era desconhecida “{m['era']}”.")
-        validas = {m[0] for m in MENU} | {f"comandos/{n}" for n in NIVEIS}
+        nomes, ids = {c["nome"] for c in self.comandos}, set()
+        for p in self.treino:
+            onde = f"Treino, pergunta “{p.get('pede', '?')}”"
+            if p.get("comando") not in nomes:
+                raise SystemExit(f"{onde}: o comando “{p.get('comando')}” não existe em comandos.toml.")
+            if p.get("etapa") not in (1, 2, 3) or not p.get("respostas") or not p.get("depois"):
+                raise SystemExit(f"{onde}: confira etapa (1, 2 ou 3), respostas e depois.")
+            if p["respostas"][0] in ids:
+                raise SystemExit(f"{onde}: já existe outra pergunta com a resposta “{p['respostas'][0]}”.")
+            ids.add(p["respostas"][0])
+        validas = {m[0] for m in MENU} | {f"comandos/{n}" for n in NIVEIS} | {"comandos/treino"}
         for a in self.diario:
             for p in a["paginas"]:
                 if p not in validas:
@@ -229,7 +240,7 @@ class Site:
             for c, n, d in MENU
         )
         arvore = {c: {"d": d} for c, _, d in MENU}
-        arvore["comandos"]["filhos"] = list(NIVEIS)
+        arvore["comandos"]["filhos"] = [*NIVEIS, "treino"]
         manual = {c["nome"]: [c["faz"], c["analogia"], c["exemplos"][0][0]] for c in self.comandos}
         corpo = f"""<section class="heroi">
 <div class="chamada"><h1>O espaço parece complicado até alguém explicar. Linux também.</h1>
@@ -248,7 +259,7 @@ class Site:
 <ol>
 <li><h3><a href="maquina/">Entenda a máquina</a></h3><p>Veja em 3D onde o Linux entra e o que é kernel, shell e GNOME.</p></li>
 <li><h3><a href="distros/">Escolha uma distribuição</a></h3><p>Teste em uma máquina virtual, sem tocar no sistema que você já tem.</p></li>
-<li><h3><a href="comandos/basico/">Aprenda os comandos básicos</a></h3><p>Com {sum(c["nivel"] == "basico" for c in self.comandos)} deles, você já anda pelo sistema com segurança.</p></li>
+<li><h3><a href="comandos/basico/">Aprenda os comandos básicos</a></h3><p>Com {sum(c["nivel"] == "basico" for c in self.comandos)} deles, você já anda pelo sistema com segurança. Depois, fixe no <a href="comandos/treino/">treino</a>.</p></li>
 <li><h3><a href="links/">Encontre a comunidade</a></h3><p>Todo mundo já foi iniciante. Pergunte, e depois ajude o próximo.</p></li>
 </ol></section>
 <section class="faixa"><h2>Mudanças recentes</h2>{self.lista_diario(self.diario[:3], "")}
@@ -258,7 +269,7 @@ class Site:
                     corpo, ["terminal.js"], classe="inicio")
 
     def lista_diario(self, itens, fundo):
-        nomes = {m[0]: m[1] for m in MENU} | {f"comandos/{n}": f"comandos/{n}" for n in NIVEIS}
+        nomes = {m[0]: m[1] for m in MENU} | {f"comandos/{n}": f"comandos/{n}" for n in NIVEIS} | {"comandos/treino": "comandos/treino"}
         saida = ""
         for a in itens:
             pag = ", ".join(f'<a href="{fundo}{p}/">{nomes[p]}</a>' for p in a["paginas"])
@@ -361,7 +372,8 @@ class Site:
                 f'<code>{escape(c["nome"])}</code><span>{escape(c["faz"])}</span></a></li>'
                 for c in self.comandos if c["nivel"] == n)
             blocos += (f'<section class="nivel {n}"><h2><a href="{n}/">{rotulo}</a></h2><p>{desc}</p><ul class="indice">{itens}</ul></section>')
-        corpo = f"""<div class="busca"><label for="filtro">O que você quer fazer?</label><input type="search" id="filtro" placeholder="copiar, senha, rede" autocomplete="off"><p id="contagem" role="status"></p></div>
+        corpo = f"""<div class="convite"><p>Ler ajuda, mas é digitando que se aprende. No treino, você recebe uma situação e responde com o comando.</p><a class="acao" href="treino/">Começar o treino</a></div>
+<div class="busca"><label for="filtro">O que você quer fazer?</label><input type="search" id="filtro" placeholder="copiar, senha, rede" autocomplete="off"><p id="contagem" role="status"></p></div>
 {blocos}"""
         self.pagina("comandos", "Comandos Linux explicados para leigos",
                     f"{len(self.comandos)} comandos Linux em quatro níveis, do básico à segurança, com exemplos e comparações do dia a dia.",
@@ -382,12 +394,74 @@ class Site:
             if i + 1 < len(ordem):
                 p = ordem[i + 1]
                 seguinte = f'<p class="seguinte">Terminou? Siga para <a href="../{p}/">{NIVEIS[p][0].lower()}</a>.</p>'
+            seguinte = f'<p class="seguinte">Hora de praticar: <a href="../treino/#treinar-{n}">treine estes comandos</a>.</p>' + seguinte
             dica = ("Só teste em computadores seus ou com autorização. " if n == "seguranca" else "")
             self.pagina(f"comandos/{n}", f"Comandos Linux: {rotulo.lower()}",
                         f"{rotulo}: {', '.join(c['nome'] for c in lista[:8])} e outros comandos Linux, com exemplos prontos e comparações simples.",
                         f'<div class="{n}"><ul class="atalhos" aria-label="Comandos desta página">{atalhos}</ul>{itens}{seguinte}</div>',
                         h1=f"{etapa}: comandos de nível {rotulo.lower()}" if n != "seguranca" else "Escudos: comandos de segurança",
                         abre=desc + " " + dica + "Os exemplos valem para Debian, Ubuntu e Mint.")
+
+    def pag_treino(self):
+        por_nome = {c["nome"]: c for c in self.comandos}
+        # Dicionário para explicar o que faz um comando digitado no lugar de outro
+        dicionario = {c["nome"]: c["faz"] for c in self.comandos if " " not in c["nome"]}
+        for c in self.comandos:
+            for parte in re.findall(r"[a-z][a-z0-9-]+", c["nome"].split("(")[0]) if re.search(r"[ ,]", c["nome"]) else ():
+                dicionario.setdefault(parte, c["faz"])
+        perguntas, estrelas = [], {n: [] for n in NIVEIS}
+        for p in self.treino:
+            c = por_nome[p["comando"]]
+            k = apelido(c["nome"])
+            perguntas.append({"i": p["respostas"][0], "k": k, "n": c["nivel"], "g": p["etapa"], "q": p["pede"], "r": p["respostas"],
+                              "e": p.get("engano", []), "d": p["depois"], "a": p.get("dica", c["analogia"]), "l": f'../{c["nivel"]}/#{k}'})
+            if c not in estrelas[c["nivel"]]:
+                estrelas[c["nivel"]].append(c)
+        mapa = ""
+        for n, lista in estrelas.items():
+            pontos, astros = [], ""
+            for i, c in enumerate(lista):
+                lin, col = divmod(i, 3)
+                col = 2 - col if lin % 2 else col  # vai e volta, para a linha ligar vizinhas
+                sorte = hashlib.sha256(c["nome"].encode()).digest()
+                x, y, k = 66 + col * 124 + sorte[0] % 17 - 8, 30 + lin * 62 + sorte[1] % 21 - 10, apelido(c["nome"])
+                pontos.append(f"{x} {y}")
+                nome = c["nome"].replace(" (curinga)", "")
+                astros += (f'<a href="../{n}/#{k}" data-k="{k}" data-nome="{escape(nome)}"><rect class="alvo" x="{x - 50}" y="{y - 20}" width="100" height="48"/>'
+                           f'<path class="astro" d="M{x} {y - 11}Q{x + 2} {y - 2} {x + 11} {y}Q{x + 2} {y + 2} {x} {y + 11}Q{x - 2} {y + 2} {x - 11} {y}Q{x - 2} {y - 2} {x} {y - 11}Z"/>'
+                           f'<text x="{x}" y="{y + 24}">{escape(nome)}</text></a>')
+            altura = (len(lista) + 2) // 3 * 62 + 14
+            mapa += (f'<div class="constelacao {n}"><h3>{NIVEIS[n][0]}</h3><p class="conta">{len(lista)} comandos</p>'
+                     f'<svg viewBox="0 0 380 {altura}" role="group" aria-label="Estrelas do nível {NIVEIS[n][0].lower()}"><path d="M{"L".join(pontos)}"/>{astros}</svg></div>')
+        botoes = "".join(f'<button type="button" class="{n}" id="treinar-{n}" data-nivel="{n}"><b>{r[0]}</b><small>{sum(p["n"] == n for p in perguntas)} perguntas</small></button>' for n, r in NIVEIS.items())
+        corpo = f"""<noscript><p>O treino precisa de JavaScript ligado no navegador. As <a href="../">explicações dos comandos</a> funcionam sem ele.</p></noscript>
+<div id="treino" hidden>
+<section id="escolha"><h2>O que você quer treinar?</h2><p>Cada rodada tem 10 perguntas. Nunca usou Linux? Comece pelo básico.</p>
+<div class="partidas">{botoes}<button type="button" class="todos" id="treinar-tudo" data-nivel="todos"><b>Misturado</b><small>{len(perguntas)} perguntas</small></button></div></section>
+<section class="console" id="jogo" aria-label="Rodada de treino" hidden>
+<div class="missao"><div class="placar"><span id="t-numero"></span><span>Vale <b id="t-vale">0</b></span><span>Pontos <b id="t-pontos">0</b></span><span>Sequência <b id="t-seq">0</b></span><button type="button" id="t-sair">Sair</button></div>
+<p class="pede" id="t-pede" aria-live="polite"></p><progress id="t-barra" max="10" value="0" aria-label="Andamento da rodada"></progress></div>
+<div class="saida" id="t-saida" role="log" aria-label="Suas respostas" tabindex="0"></div>
+<form class="entrada" id="t-entrada"><label for="t-linha"><span>ana@bootnauta:</span><b>~$</b></label><input id="t-linha" type="text" aria-label="Digite o comando" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit" id="t-enviar">Enter</button></form>
+<div class="teclas" id="t-teclas"></div></section>
+<section id="fim" hidden><h2 id="fim-titulo" tabindex="-1"><span id="fim-pontos"></span></h2><p id="fim-resumo"></p><ul class="rever" id="fim-rever"></ul>
+<p id="guardado" hidden>Este navegador não deixou guardar o progresso. Isso acontece em janelas anônimas.</p>
+<div class="acoes"><button type="button" class="acao" id="fim-outra">Jogar outra rodada</button><button type="button" class="secundaria" id="fim-nivel">Trocar de nível</button></div></section>
+</div>
+<section class="faixa"><h2>Seu mapa de estrelas</h2><p>Cada estrela é um comando. Ela acende por completo quando você acerta de primeira em pelo menos três dias diferentes. Toque em uma para ler a explicação.</p>
+<p class="legenda"><span>Total de pontos: <b id="total">0</b></span><span>Maior sequência: <b id="recorde">0</b></span></p>
+<div class="mapa">{mapa}</div></section>
+<section class="faixa"><h2>Como funciona</h2><dl class="pares">
+<dt>Pontos</dt><dd>Uma pergunta vale de 10 a 20 pontos. Cada dica ou erro diminui o valor dela, mas você nunca perde o que já ganhou. Acertos seguidos dão bônus.</dd>
+<dt>Errou?</dt><dd>A pergunta volta na mesma rodada, um pouco depois. Trocar uma letra sem querer não custa nada.</dd>
+<dt>Revisão</dt><dd>O que você acerta volta depois de 1, 3, 7 e 21 dias. É como regar uma planta antes que ela seque: a memória fica mais forte.</dd>
+<dt>Segurança</dt><dd>Nada do que você digita é executado. Dá para treinar até os comandos perigosos.</dd>
+<dt>Seus dados</dt><dd>Não há cadastro. O progresso fica guardado só neste navegador. Se você trocar de aparelho, começa de novo.</dd>
+</dl><p><button type="button" class="secundaria" id="apagar" hidden>Apagar meu progresso</button></p></section>
+{bloco_json("dados-treino", {"perguntas": perguntas, "dicionario": dicionario})}"""
+        self.pagina("comandos/treino", "Treino de comandos Linux", "Treine comandos Linux digitando: situações reais, dicas, correção que explica o erro e revisão no tempo certo. Grátis e sem cadastro.",
+                    corpo, ["corretor.js", "treino.js"], h1="Treino: você no comando",
+                    abre="Leia a situação, digite o comando e veja na hora se acertou. Se errar, o treino explica o porquê.")
 
     def pag_historia(self):
         corpo_marcos = ""
@@ -491,7 +565,7 @@ class Site:
 
     def gerar(self):
         self.preparar()
-        for pagina in (self.inicio, self.pag_maquina, self.pag_comandos, self.pag_historia, self.pag_distros,
+        for pagina in (self.inicio, self.pag_maquina, self.pag_comandos, self.pag_treino, self.pag_historia, self.pag_distros,
                        self.pag_glossario, self.pag_links, self.pag_atualizacoes, self.extras):
             pagina()
         print(f"{len(self.paginas)} páginas geradas em {SAIDA}")

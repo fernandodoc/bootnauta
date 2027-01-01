@@ -1,7 +1,13 @@
 # Diário do site. A entrada mais nova fica em cima.
 # "paginas" diz quais páginas mudaram: a data de "Atualizado em" delas vem daqui.
 # Nomes válidos: maquina, comandos, comandos/basico, comandos/intermediario,
-# comandos/avancado, comandos/seguranca, historia, distros, glossario, links
+# comandos/avancado, comandos/seguranca, comandos/treino, historia, distros, glossario, links
+
+[[atualizacao]]
+data = 2027-01-01
+titulo = "Treino de comandos"
+texto = "Agora dá para praticar: leia uma situação, digite o comando e receba uma explicação na hora. São 60 perguntas em quatro níveis, com pontos, dicas, revisão no tempo certo e um mapa de estrelas."
+paginas = ["comandos/treino", "comandos"]
 
 [[atualizacao]]
 data = 2026-12-28

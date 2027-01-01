@@ -21,6 +21,7 @@ Abra http://localhost:8000. Para parar, aperte Ctrl+C.
 | Quero mudar | Arquivo |
 |---|---|
 | Comandos | `comandos.toml` |
+| Perguntas do treino | `treino.toml` |
 | Linha do tempo e pessoas | `historia.toml` |
 | Textos da máquina em 3D | `maquina.toml` |
 | Distribuições, usos e encerradas | `distros.toml` |
